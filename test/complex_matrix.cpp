@@ -114,4 +114,13 @@ TEST_F(CalcTestMatrixComplex, vectors)
     ASSERT_TRUE(res.ToStdString(3, 3) == "[[1.571E+0]]") << res.ToStdString(3, 3);
 }
 
+//The vertical bar brackets mean the determinant of a matrix
+TEST_F(CalcTestMatrixComplex, module1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[[1,2i],[0,1]]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[1.E+0]]") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|[[i,0],[0,i]]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[-1.E+0]]") << res.ToStdString(3, 3);
+}
+
 }

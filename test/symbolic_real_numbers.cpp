@@ -367,4 +367,18 @@ TEST_F(CalcTestSymbolicReal, implicit_mul_div)
     ASSERT_TRUE(r.ToStdString(10) == "sin(x)*x") << r.ToStdString(10);
 }
 
+//The vertical bar brackets mean the absolute value
+TEST_F(CalcTestSymbolicReal, module1)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|-5.2|;");
+    ASSERT_TRUE(res.ToStdString(10) == "5.2") << res.ToStdString(10);
+    Symbolic<Real> var = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|x|;");
+    std::string s = var.ToStdString(10);
+    ASSERT_TRUE(s == "abs(x)") << s;
+    Symbolic<Real> nested = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"||-2||;");
+    ASSERT_TRUE(nested.ToStdString(10) == "2.") << nested.ToStdString(10);
+    //an unclosed module is a syntax error
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"|-5;"), yutovo_calculator::SyntaxException);
+}
+
 }

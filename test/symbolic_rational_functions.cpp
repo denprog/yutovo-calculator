@@ -431,11 +431,19 @@ TEST_F(CalcTestSymbolicRational, errors1)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"sin(x;"), yutovo_calculator::SyntaxException);
 }
 
-
 TEST_F(CalcTestSymbolicRational, errors2)
 {
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"sinx);"), yutovo_calculator::SyntaxException);
 }
 
+//The vertical bar brackets mean the absolute value
+TEST_F(CalcTestSymbolicRational, module1)
+{
+    Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|-(1)/(2)|;");
+    ASSERT_TRUE(res.ToStdString(10) == "1/2") << res.ToStdString(10);
+    Symbolic<Rational> var = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|x|;");
+    std::string s = var.ToStdString(10);
+    ASSERT_TRUE(s == "abs(x)") << s;
+}
 
 }

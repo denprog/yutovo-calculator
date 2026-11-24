@@ -87,5 +87,13 @@ TEST_F(CalcTestArrayReal, errors1)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"(1)/(0);"), yutovo_calculator::MathException);
 }
 
+//The vertical bar brackets mean the elementwise absolute value of an array
+TEST_F(CalcTestArrayReal, module1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[1,-2,3]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[1.E+0,2.E+0,3.E+0]") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|[-1.5,2.5]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[1.5E+0,2.5E+0]") << res.ToStdString(3, 3);
+}
 
 }

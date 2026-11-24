@@ -75,6 +75,8 @@ struct EvaluateAtPointNode;
 template<typename Number>
 struct LimitAtPointNode;
 template<typename Number>
+struct ModuleNode;
+template<typename Number>
 struct DegreeMinuteSecondNode;
 template<typename Number>
 struct NoFencesFunctionCallNode;
@@ -153,6 +155,7 @@ struct UnaryOperationNode : public ExpressionPosition
         boost::recursive_wrapper<DerivativeAtPointNode<Number>>,
         boost::recursive_wrapper<EvaluateAtPointNode<Number>>,
         boost::recursive_wrapper<LimitAtPointNode<Number>>,
+        boost::recursive_wrapper<ModuleNode<Number>>,
         boost::recursive_wrapper<DegreeMinuteSecondNode<Number>>,
         boost::recursive_wrapper<NoFencesFunctionCallNode<Number>>, 
         boost::recursive_wrapper<CompareNode<Number>>, 
@@ -190,6 +193,7 @@ struct OperationNode : ExpressionPosition
         boost::recursive_wrapper<DerivativeAtPointNode<Number>>,
         boost::recursive_wrapper<EvaluateAtPointNode<Number>>,
         boost::recursive_wrapper<LimitAtPointNode<Number>>,
+        boost::recursive_wrapper<ModuleNode<Number>>,
         boost::recursive_wrapper<DegreeMinuteSecondNode<Number>>,
         boost::recursive_wrapper<NoFencesFunctionCallNode<Number>>, 
         boost::recursive_wrapper<CompareNode<Number>>, 
@@ -227,6 +231,7 @@ struct PostfixOperationNode : ExpressionPosition
         boost::recursive_wrapper<DerivativeAtPointNode<Number>>,
         boost::recursive_wrapper<EvaluateAtPointNode<Number>>,
         boost::recursive_wrapper<LimitAtPointNode<Number>>,
+        boost::recursive_wrapper<ModuleNode<Number>>,
         boost::recursive_wrapper<DegreeMinuteSecondNode<Number>>,
         boost::recursive_wrapper<NoFencesFunctionCallNode<Number>>, 
         boost::recursive_wrapper<CompareNode<Number>>, 
@@ -401,6 +406,12 @@ struct LimitAtPointNode : ExpressionPosition
 };
 
 template<typename Number>
+struct ModuleNode : ExpressionPosition
+{
+    ExpressionNode<Number> operand;
+};
+
+template<typename Number>
 struct DegreeMinuteSecondNode : ExpressionPosition
 {
     NumberNode<Number> degrees;
@@ -507,6 +518,7 @@ struct ExpressionNode : ExpressionPosition
         boost::recursive_wrapper<DerivativeAtPointNode<Number>>,
         boost::recursive_wrapper<EvaluateAtPointNode<Number>>,
         boost::recursive_wrapper<LimitAtPointNode<Number>>,
+        boost::recursive_wrapper<ModuleNode<Number>>,
         boost::recursive_wrapper<DegreeMinuteSecondNode<Number>>,
         boost::recursive_wrapper<NoFencesFunctionCallNode<Number>>, 
         boost::recursive_wrapper<CompareNode<Number>>, 
@@ -535,6 +547,11 @@ struct ExpressionNode : ExpressionPosition
     }
 
     ExpressionNode(const LimitAtPointNode<Number>& node) :
+        first(node)
+    {
+    }
+
+    ExpressionNode(const ModuleNode<Number>& node) :
         first(node)
     {
     }
@@ -762,6 +779,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::SurfaceGraphNode<yutovo_calculator:
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Integer>, 
     (yutovo_calculator::GraphNode<yutovo_calculator::Integer>::Graph, graph))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Integer>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Integer>, operand))
+
 //Real adaptors
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::UnaryOperationNode<yutovo_calculator::Real>, 
@@ -866,6 +886,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::LimitAtPointNode<yutovo_calculator:
     (yutovo_calculator::LimitAtPointNode<yutovo_calculator::Real>::FunctionType, function)
     (std::list<yutovo_calculator::DerivativeVariableNode<yutovo_calculator::Real>>, variables)
     (yutovo_calculator::ExpressionNode<yutovo_calculator::Real>, direction))
+
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Real>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Real>, operand))
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::DegreeMinuteSecondNode<yutovo_calculator::Real>, 
     (yutovo_calculator::NumberNode<yutovo_calculator::Real>, degrees)
@@ -1043,6 +1066,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::LimitAtPointNode<yutovo_calculator:
     (std::list<yutovo_calculator::DerivativeVariableNode<yutovo_calculator::Rational>>, variables)
     (yutovo_calculator::ExpressionNode<yutovo_calculator::Rational>, direction))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Rational>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Rational>, operand))
+
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::NoFencesFunctionCallNode<yutovo_calculator::Rational>, 
     (yutovo_calculator::IdentifierNode<yutovo_calculator::Rational>, name)
     (std::list<yutovo_calculator::ExpressionNode<yutovo_calculator::Rational>>, arguments)
@@ -1214,6 +1240,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::LimitAtPointNode<yutovo_calculator:
     (std::list<yutovo_calculator::DerivativeVariableNode<yutovo_calculator::Complex>>, variables)
     (yutovo_calculator::ExpressionNode<yutovo_calculator::Complex>, direction))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Complex>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Complex>, operand))
+
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::NoFencesFunctionCallNode<yutovo_calculator::Complex>, 
     (yutovo_calculator::IdentifierNode<yutovo_calculator::Complex>, name)
     (std::list<yutovo_calculator::ExpressionNode<yutovo_calculator::Complex>>, arguments)
@@ -1379,6 +1408,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::LimitAtPointNode<yutovo_calculator:
     (std::list<yutovo_calculator::DerivativeVariableNode<yutovo_calculator::Symbolic<Real>>>, variables)
     (yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Real>>, direction))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Symbolic<Real>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Real>>, operand))
+
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::NoFencesFunctionCallNode<yutovo_calculator::Symbolic<Real>>, 
     (yutovo_calculator::IdentifierNode<yutovo_calculator::Symbolic<Real>>, name)
     (std::list<yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Real>>>, arguments)
@@ -1542,6 +1574,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::LimitAtPointNode<yutovo_calculator:
     (std::list<yutovo_calculator::DerivativeVariableNode<yutovo_calculator::Symbolic<Rational>>>, variables)
     (yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Rational>>, direction))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Symbolic<Rational>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Rational>>, operand))
+
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::NoFencesFunctionCallNode<yutovo_calculator::Symbolic<Rational>>, 
     (yutovo_calculator::IdentifierNode<yutovo_calculator::Symbolic<Rational>>, name)
     (std::list<yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Rational>>>, arguments)
@@ -1704,6 +1739,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::LimitAtPointNode<yutovo_calculator:
     (yutovo_calculator::LimitAtPointNode<yutovo_calculator::Symbolic<Complex>>::FunctionType, function)
     (std::list<yutovo_calculator::DerivativeVariableNode<yutovo_calculator::Symbolic<Complex>>>, variables)
     (yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Complex>>, direction))
+
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Symbolic<Complex>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Symbolic<Complex>>, operand))
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::NoFencesFunctionCallNode<yutovo_calculator::Symbolic<Complex>>, 
     (yutovo_calculator::IdentifierNode<yutovo_calculator::Symbolic<Complex>>, name)
@@ -1930,6 +1968,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::SurfaceGraphNode<yutovo_calculator:
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Array<yutovo_calculator::Real>>, 
     (yutovo_calculator::GraphNode<yutovo_calculator::Array<yutovo_calculator::Real>>::Graph, graph))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Array<yutovo_calculator::Real>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Array<yutovo_calculator::Real>>, operand))
+
 //Matrix<Real> adaptors
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::UnaryOperationNode<yutovo_calculator::Matrix<yutovo_calculator::Real>>, 
@@ -2089,6 +2130,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::SurfaceGraphNode<yutovo_calculator:
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Matrix<yutovo_calculator::Real>>, 
     (yutovo_calculator::GraphNode<yutovo_calculator::Matrix<yutovo_calculator::Real>>::Graph, graph))
 
+
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Matrix<yutovo_calculator::Real>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Matrix<yutovo_calculator::Real>>, operand))
 
 //Matrix<Rational> adaptors
 
@@ -2250,6 +2294,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Matrix
     (yutovo_calculator::GraphNode<yutovo_calculator::Matrix<yutovo_calculator::Rational>>::Graph, graph))
 
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Matrix<yutovo_calculator::Rational>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Matrix<yutovo_calculator::Rational>>, operand))
+
 //Matrix<Complex> adaptors
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::UnaryOperationNode<yutovo_calculator::Matrix<yutovo_calculator::Complex>>, 
@@ -2408,6 +2455,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::SurfaceGraphNode<yutovo_calculator:
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Matrix<yutovo_calculator::Complex>>, 
     (yutovo_calculator::GraphNode<yutovo_calculator::Matrix<yutovo_calculator::Complex>>::Graph, graph))
+
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Matrix<yutovo_calculator::Complex>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Matrix<yutovo_calculator::Complex>>, operand))
 
 //Vector<Real> adaptors
 
@@ -2568,6 +2618,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::SurfaceGraphNode<yutovo_calculator:
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Vector<yutovo_calculator::Real>>, 
     (yutovo_calculator::GraphNode<yutovo_calculator::Vector<yutovo_calculator::Real>>::Graph, graph))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Vector<yutovo_calculator::Real>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Vector<yutovo_calculator::Real>>, operand))
+
 //Vector<Rational> adaptors
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::UnaryOperationNode<yutovo_calculator::Vector<yutovo_calculator::Rational>>, 
@@ -2727,6 +2780,9 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::SurfaceGraphNode<yutovo_calculator:
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Vector<yutovo_calculator::Rational>>, 
     (yutovo_calculator::GraphNode<yutovo_calculator::Vector<yutovo_calculator::Rational>>::Graph, graph))
 
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Vector<yutovo_calculator::Rational>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Vector<yutovo_calculator::Rational>>, operand))
+
 //Vector<Complex> adaptors
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::UnaryOperationNode<yutovo_calculator::Vector<yutovo_calculator::Complex>>, 
@@ -2885,5 +2941,8 @@ BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::SurfaceGraphNode<yutovo_calculator:
 
 BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::GraphNode<yutovo_calculator::Vector<yutovo_calculator::Complex>>, 
     (yutovo_calculator::GraphNode<yutovo_calculator::Vector<yutovo_calculator::Complex>>::Graph, graph))
+
+BOOST_FUSION_ADAPT_STRUCT(yutovo_calculator::ModuleNode<yutovo_calculator::Vector<yutovo_calculator::Complex>>, 
+    (yutovo_calculator::ExpressionNode<yutovo_calculator::Vector<yutovo_calculator::Complex>>, operand))
 
 #endif

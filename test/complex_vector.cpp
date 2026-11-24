@@ -103,4 +103,13 @@ TEST_F(CalcTestVectorComplex, element_access1)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"v{3};"), yutovo_calculator::SyntaxException);
 }
 
+//The vertical bar brackets mean the norm (the length) of a vector
+TEST_F(CalcTestVectorComplex, module1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[3,4i]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[5.E+0]]") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|[1+i,1-i]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[2.E+0]]") << res.ToStdString(3, 3);
+}
+
 }

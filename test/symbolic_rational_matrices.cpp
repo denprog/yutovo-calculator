@@ -52,4 +52,13 @@ TEST_F(CalcTestSymbolicRational, vectors3)
     ASSERT_TRUE(res.ToStdString(10) == "3/2") << res.ToStdString(10);
 }
 
+//The vertical bar brackets mean the determinant of a square matrix
+TEST_F(CalcTestSymbolicRational, module_matrix1)
+{
+    Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[[1,2],[3,4]]|;");
+    ASSERT_TRUE(res.ToStdString(10) == "-2") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|[[x,2],[3,4]]|;");
+    ASSERT_TRUE(res.ToStdString(10) == "-6+4*x") << res.ToStdString(10);
+}
+
 }

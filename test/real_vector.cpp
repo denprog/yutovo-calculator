@@ -250,4 +250,15 @@ TEST_F(CalcTestVectorReal, threads_dot)
     }
 }
 
+//The vertical bar brackets mean the norm (the length) of a vector
+TEST_F(CalcTestVectorReal, module1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[3,4]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[5.E+0]]") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|[1,2,2]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[3.E+0]]") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"|5|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[5.E+0]]") << res.ToStdString(3, 3);
+}
+
 }

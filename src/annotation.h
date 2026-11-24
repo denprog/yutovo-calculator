@@ -36,6 +36,7 @@ struct Annotation
 		boost::recursive_wrapper<DerivativeAtPointNode<Number>>, 
 		boost::recursive_wrapper<EvaluateAtPointNode<Number>>,
 		boost::recursive_wrapper<LimitAtPointNode<Number>>,
+		boost::recursive_wrapper<ModuleNode<Number>>,
 		boost::recursive_wrapper<DegreeMinuteSecondNode<Number>>,
 		boost::recursive_wrapper<NoFencesFunctionCallNode<Number>>, 
 		boost::recursive_wrapper<CompareNode<Number>>, 
@@ -347,6 +348,35 @@ struct Annotation
 		op.size = static_cast<int>(op.name.name.length());
 	}
 
+	void operator()(ModuleNode<Number>& op, std::u32string::iterator pos) const
+	{
+		UpdatePosition(pos, op);
+		op.size = 1;
+		bool opened = false;
+		int depth = 0;
+		for (auto it = pos; it != last; ++it)
+		{
+			if (*it != U'|')
+				continue;
+			if (!opened)
+			{
+				opened = true;
+				depth = 1;
+			}
+			else if (depth > 0)
+			{
+				--depth;
+				if (depth == 0)
+				{
+					op.size = static_cast<int>(std::distance(pos, it)) + 1;
+					return;
+				}
+			}
+			else
+				++depth;
+		}
+	}
+
 	void operator()(DegreeMinuteSecondNode<Number>& op, std::u32string::iterator pos) const
 	{
 		UpdatePosition(pos, op);
@@ -500,6 +530,11 @@ struct Annotation
 		}
 
 		void operator()(LimitAtPointNode<Num> const& op) const
+		{
+			annotation->UpdatePosition(iter, op);
+		}
+
+		void operator()(ModuleNode<Num> const& op) const
 		{
 			annotation->UpdatePosition(iter, op);
 		}

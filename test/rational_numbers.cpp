@@ -305,5 +305,15 @@ TEST_F(CalcTestRational, errors9)
     ASSERT_FALSE(true);
 }
 
+//The vertical bar brackets mean the absolute value of a number
+TEST_F(CalcTestRational, module1)
+{
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"|-2/3|;");
+    ASSERT_TRUE(r.ToString() == U"2/3") << r.ToStdString();
+    r = parser.Parse(LogicalId{0, 0, 2}, U"|(1/2)-(5/4)|;");
+    ASSERT_TRUE(r.ToString() == U"3/4") << r.ToStdString();
+    //an unclosed module is a syntax error
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 3}, U"|-2;"), yutovo_calculator::SyntaxException);
+}
 
 }

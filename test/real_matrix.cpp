@@ -337,4 +337,15 @@ TEST_F(CalcTestMatrixReal, matrix_vector_product)
     ASSERT_TRUE(res.ToStdString(3, 3) == "[[14.E+0]]") << res.ToStdString(3, 3);
 }
 
+//The vertical bar brackets mean the determinant of a matrix
+TEST_F(CalcTestMatrixReal, module1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[[1,2],[3,4]]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[-2.E+0]]") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|[[1,2,3],[4,5,6],[7,8,10]]|;");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "[[-3.E+0]]") << res.ToStdString(3, 3);
+    //the determinant of a non-square matrix is not defined
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"|[[1,2,3],[4,5,6]]|;"), yutovo_calculator::MathException);
+}
+
 }

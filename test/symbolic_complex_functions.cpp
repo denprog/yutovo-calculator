@@ -445,11 +445,19 @@ TEST_F(CalcTestSymbolicComplex, errors1)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"sin(x;"), yutovo_calculator::SyntaxException);
 }
 
-
 TEST_F(CalcTestSymbolicComplex, errors2)
 {
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"sinx);"), yutovo_calculator::SyntaxException);
 }
 
+//The vertical bar brackets mean the modulus of a complex value
+TEST_F(CalcTestSymbolicComplex, module1)
+{
+    Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|3+4*i|;");
+    ASSERT_TRUE(res.ToStdString(10) == "5") << res.ToStdString(10);
+    Symbolic<Complex> var = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|x|;");
+    std::string s = var.ToStdString(10);
+    ASSERT_TRUE(s == "abs(x)") << s;
+}
 
 }

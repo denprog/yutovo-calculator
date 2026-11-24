@@ -178,4 +178,18 @@ TEST_F(CalcTestSymbolicReal, vectors5)
     ASSERT_TRUE(res.ToStdString(10) == "[[x],[y*2]]") << res.ToStdString(10);
 }
 
+//The vertical bar brackets mean the determinant of a square matrix
+TEST_F(CalcTestSymbolicReal, module_matrix1)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[[1,2],[3,4]]|;");
+    ASSERT_TRUE(res.ToStdString(10) == "-2.") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"|[[x,2],[3,4]]|;");
+    ASSERT_TRUE(res.ToStdString(10) == "-6.+4.*x") << res.ToStdString(10);
+    parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"A=[[x,y],[z,w]];");
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"|A|;");
+    ASSERT_TRUE(res.ToStdString(10) == "x*w-y*z") << res.ToStdString(10);
+    //the determinant of a non-square matrix is not defined
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 5}, U"|[[x,y]]|;"), yutovo_calculator::MathException);
+}
+
 }

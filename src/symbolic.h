@@ -962,6 +962,16 @@ public:
         return expr->is_constant();
     }
 
+    bool IsSquareMatrix() const
+    {
+        return giac::is_squarematrix(*expr);
+    }
+
+    bool IsMatrix() const
+    {
+        return giac::ckmatrix(*expr);
+    }
+
 public:
     giac::gen ToExpression(const Number& num) const;
 

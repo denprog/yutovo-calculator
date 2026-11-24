@@ -424,6 +424,33 @@ struct Solver : public boost::static_visitor<Number>
         }
     }
 
+    Number operator()(ModuleNode<Number> const& op) const
+    {
+        CheckBreak(parser_context);
+        Number value = (*this)(op.operand);
+        try
+        {
+            if constexpr (is_symbolic_v<Number>)
+            {
+                //a square matrix is a determinant, a non-square matrix has no module, everything else is the absolute value
+                if (value.IsSquareMatrix())
+                    return det(value);
+                if (value.IsMatrix())
+                    throw MathException(IncorrectOperation);
+                return abs(value);
+            }
+            else if constexpr (std::is_same_v<Number, Matrix<Real>> || std::is_same_v<Number, Matrix<Rational>> || 
+                std::is_same_v<Number, Matrix<Complex>>)
+                return det(value);
+            else
+                return abs(value);
+        }
+        catch (const MathException& e)
+        {
+            throw MathException(op.id, e.ex_id, op.pos, op.line);
+        }
+    }
+
     Number operator()(PostfixOperationNode<Number> const& op) const
     {
         CheckBreak(parser_context);

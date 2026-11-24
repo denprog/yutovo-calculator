@@ -272,5 +272,19 @@ TEST_F(CalcTestInteger, errors6)
     ASSERT_FALSE(true);
 }
 
+//The vertical bar brackets mean the absolute value of a number
+TEST_F(CalcTestInteger, module1)
+{
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"|-3|;");
+    ASSERT_TRUE(r.ToStdString(10) == "3") << r.ToStdString(10);
+    r = parser.Parse(LogicalId{0, 0, 2}, U"|3-5|;");
+    ASSERT_TRUE(r.ToStdString(10) == "2") << r.ToStdString(10);
+    r = parser.Parse(LogicalId{0, 0, 3}, U"2*|-3|;");
+    ASSERT_TRUE(r.ToStdString(10) == "6") << r.ToStdString(10);
+    r = parser.Parse(LogicalId{0, 0, 4}, U"||-2||;");
+    ASSERT_TRUE(r.ToStdString(10) == "2") << r.ToStdString(10);
+    //an unclosed module is a syntax error
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 5}, U"|-3;"), yutovo_calculator::SyntaxException);
+}
 
 }

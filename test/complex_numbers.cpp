@@ -360,5 +360,17 @@ TEST_F(CalcTestComplex, errors4)
     ASSERT_FALSE(true);
 }
 
+//The vertical bar brackets mean the modulus of a complex number
+TEST_F(CalcTestComplex, module1)
+{
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"|3+4i|;");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "5.E+0") << r.ToStdString(3, 3);
+    r = parser.Parse(LogicalId{0, 0, 2}, U"|3-5i|;");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "5.831E+0") << r.ToStdString(3, 3);
+    r = parser.Parse(LogicalId{0, 0, 3}, U"||3+4i||;");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "5.E+0") << r.ToStdString(3, 3);
+    //an unclosed module is a syntax error
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 4}, U"|3+4i;"), yutovo_calculator::SyntaxException);
+}
 
 }

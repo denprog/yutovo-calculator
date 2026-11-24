@@ -22,7 +22,7 @@
 ### Code Style
 Always place braces on their own line for control structures.
 
-Never leave two blank lines in a row — use at most one blank line between definitions or statements.
+Never leave two blank lines in a row — use at most one blank line between definitions or statements. This rule only collapses runs of two or more blank lines: do not remove blank lines down to zero where the code separates definitions or statement blocks with a single blank line — that blank line stays.
 
 Comments that precede a function, method, or class (header/descriptive comments above the definition) start with a capital letter, e.g. `//The shared body of the identifier resolution for the vector parsers`. Comments inside a function body start with a lowercase letter, e.g. `//a zero column makes the determinant zero`.
 

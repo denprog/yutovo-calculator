@@ -144,4 +144,11 @@ TEST_F(CalcTestMatrixRational, vectors_exact)
     ASSERT_TRUE(res.ToString() == U"[[-3],[6],[-3]]") << res.ToStdString(3, 3);
 }
 
+//The vertical bar brackets mean the determinant of a matrix
+TEST_F(CalcTestMatrixRational, module1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[[1/2,1/3],[1/4,1/5]]|;");
+    ASSERT_TRUE(res.ToString() == U"[[1/60]]") << res.ToStdString(3, 3);
+}
+
 }

@@ -46,4 +46,11 @@ TEST_F(CalcTestSymbolicComplex, vectors3)
     ASSERT_TRUE(res.ToStdString(10) == "[[i],[2]]") << res.ToStdString(10);
 }
 
+//The vertical bar brackets mean the determinant of a square matrix
+TEST_F(CalcTestSymbolicComplex, module_matrix1)
+{
+    Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"|[[i,0],[0,i]]|;");
+    ASSERT_TRUE(res.ToStdString(10) == "-1") << res.ToStdString(10);
+}
+
 }
