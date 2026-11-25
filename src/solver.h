@@ -2454,12 +2454,38 @@ struct Solver : public boost::static_visitor<Number>
             if (op.array.empty())
                 throw MathException(op.id, IncorrectOperation, op.pos, 1, op.line);
 
+            bool h = false;
+            for (auto& operand : op.array)
+            {
+                const typename ExpressionNode<Number>::Operand* current = &operand.first;
+                while (true)
+                {
+                    if (current->type() == typeid(ArrayNode<Number>))
+                    {
+                        h = true;
+                        break;
+                    }
+                    if (current->type() == typeid(ExpressionNode<Number>))
+                    {
+                        current = &boost::get<ExpressionNode<Number>>(*current).first;
+                        continue;
+                    }
+                    break;
+                }
+                if (h)
+                    break;
+            }
+
             std::vector<Number> values;
             for (auto& operand : op.array)
             {
                 CheckBreak(parser_context);
                 values.push_back((*this)(operand));
             }
+
+            //a single plain operand is a parenthesized expression like (x), not a one-element matrix
+            if (!h && values.size() == 1)
+                return values[0];
 
             bool all_scalars = true;
             for (auto& value : values)
@@ -2472,7 +2498,7 @@ struct Solver : public boost::static_visitor<Number>
             }
 
             giac::vecteur rows;
-            if (all_scalars)
+            if (!h && all_scalars)
             {
                 giac::vecteur row;
                 for (auto& value : values)

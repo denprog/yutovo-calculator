@@ -106,7 +106,7 @@ TEST_F(CalcTestSymbolicRational, variables6)
     Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 4}, U"b;");
     ASSERT_TRUE(res.ToStdString(0) == "b") << res.ToStdString(0);
 
-    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 3}, U"b=(3)/();"), yutovo_calculator::SyntaxException);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 3}, U"b=(3)/();"), yutovo_calculator::MathException);
     res = parser.Parse(LogicalId{0, 0, 4}, U"b;");
     ASSERT_TRUE(res.ToStdString(0) == "b") << res.ToStdString(0);
 

@@ -832,45 +832,51 @@ public:
 public:
     std::u32string ToString() const
     {
-        std::u32string res = U"[";
+        //a matrix is a complex of vectors: a single row prints flat, several rows print nested
+        std::u32string res = U"(";
         for (int row = 0; row < rows; ++row)
         {
-            res += U"[";
+            if (row > 0)
+                res += U",";
+            if (rows > 1)
+                res += U"(";
             for (int column = 0; column < columns; ++column)
             {
-                res += numbers[(size_t)row * columns + column].ToString();
-                if (column < columns - 1)
+                if (column > 0)
                     res += U",";
+                res += numbers[(size_t)row * columns + column].ToString();
             }
-            res += U"]";
-            if (row < rows - 1)
-                res += U",";
+            if (rows > 1)
+                res += U")";
         }
-        res += U"]";
+        res += U")";
         return res;
     }
 
     std::string ToStdString(int exp, int accuracy) const
     {
-        std::string res = "[";
+        //a matrix is a complex of vectors: a single row prints flat, several rows print nested
+        std::string res = "(";
         for (int row = 0; row < rows; ++row)
         {
-            res += "[";
+            if (row > 0)
+                res += ",";
+            if (rows > 1)
+                res += "(";
             for (int column = 0; column < columns; ++column)
             {
+                if (column > 0)
+                    res += ",";
                 const Number& element = numbers[(size_t)row * columns + column];
                 if constexpr (std::is_same_v<Number, Rational>)
                     res += element.ToStdString();
                 else
                     res += element.ToStdString(exp, accuracy);
-                if (column < columns - 1)
-                    res += ",";
             }
-            res += "]";
-            if (row < rows - 1)
-                res += ",";
+            if (rows > 1)
+                res += ")";
         }
-        res += "]";
+        res += ")";
         return res;
     }
 

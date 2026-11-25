@@ -625,6 +625,9 @@ private:
 //Prints a giac::gen to a string in the C locale (giac formats doubles with the current LC_NUMERIC, so a comma decimal locale corrupts the printed decimals)
 std::string PrintGen(const giac::gen& value, const giac::context* context);
 
+//Rewrites a giac-printed matrix from square brackets to round ones: a single row prints flat
+std::string MatrixToRoundBrackets(const std::string& matrix_text);
+
 giac::gen ParseGen(const char* str, const giac::context* ctx);
 giac::gen ParseGen(const std::string& str, const giac::context* ctx);
 

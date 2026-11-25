@@ -44,6 +44,38 @@ std::string PrintGen(const giac::gen& value, const giac::context* context)
     return value.print(context);
 }
 
+std::string MatrixToRoundBrackets(const std::string& matrix_text)
+{
+    std::string res;
+    res.reserve(matrix_text.size());
+    for (char c : matrix_text)
+    {
+        if (c == '[')
+            res += '(';
+        else if (c == ']')
+            res += ')';
+        else
+            res += c;
+    }
+    //a single row prints flat: ((a,b)) becomes (a,b); a comma between the outer brackets means several rows
+    if (res.size() > 3 && res.front() == '(' && res.back() == ')' && res[1] == '(' && res[res.size() - 2] == ')')
+    {
+        int depth = 0;
+        for (size_t i = 1; i + 1 < res.size(); ++i)
+        {
+            char c = res[i];
+            if (c == '(')
+                ++depth;
+            else if (c == ')')
+                --depth;
+            else if (c == ',' && depth == 0)
+                return res;
+        }
+        return res.substr(1, res.size() - 2);
+    }
+    return res;
+}
+
 bool IsClonableSingleLetterIdentifier(const char* name)
 {
     if (!name || !name[0] || name[1])

@@ -1032,9 +1032,9 @@ Expression<Matrix<Real>>::Expression(LogicalId id, std::u32string& expr, Solver<
 
     multiply = char_('*') > unary | char_('/') > unary;
 
-    unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul |
+    unary = recursion_guard >> (loop | for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul |
         implicit_div_mul | implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number |
-        function_call | no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        function_call | no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -1092,7 +1092,7 @@ Expression<Matrix<Real>>::Expression(LogicalId id, std::u32string& expr, Solver<
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -1198,9 +1198,9 @@ Expression<Matrix<Rational>>::Expression(LogicalId id, std::u32string& expr, Sol
 
     multiply = char_('*') > unary | char_('/') > unary;
 
-    unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul |
+    unary = recursion_guard >> (loop | for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul |
         implicit_div_mul | implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number |
-        function_call | no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        function_call | no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -1245,7 +1245,7 @@ Expression<Matrix<Rational>>::Expression(LogicalId id, std::u32string& expr, Sol
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -1346,9 +1346,9 @@ Expression<Matrix<Complex>>::Expression(LogicalId id, std::u32string& expr, Solv
 
     multiply = char_('*') > unary | char_('/') > unary;
 
-    unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul |
+    unary = recursion_guard >> (loop | for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul |
         implicit_div_mul | implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number |
-        function_call | no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        function_call | no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -1399,7 +1399,7 @@ Expression<Matrix<Complex>>::Expression(LogicalId id, std::u32string& expr, Solv
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -1506,9 +1506,9 @@ Expression<Vector<Real>>::Expression(LogicalId id, std::u32string& expr, Solver<
 
     multiply = char_('*') > unary | char_('/') > unary;
 
-    unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul |
+    unary = recursion_guard >> (loop | for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul |
         implicit_div_mul | implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number | function_call | 
-        no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -1566,7 +1566,7 @@ Expression<Vector<Real>>::Expression(LogicalId id, std::u32string& expr, Solver<
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -1672,9 +1672,9 @@ Expression<Vector<Rational>>::Expression(LogicalId id, std::u32string& expr, Sol
 
     multiply = char_('*') > unary | char_('/') > unary;
 
-    unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul |
+    unary = recursion_guard >> (loop | for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul |
         implicit_div_mul | implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number |
-        function_call | no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        function_call | no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -1719,7 +1719,7 @@ Expression<Vector<Rational>>::Expression(LogicalId id, std::u32string& expr, Sol
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -1820,9 +1820,9 @@ Expression<Vector<Complex>>::Expression(LogicalId id, std::u32string& expr, Solv
 
     multiply = char_('*') > unary | char_('/') > unary;
 
-    unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul |
+    unary = recursion_guard >> (loop | for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul |
         implicit_div_mul | implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number |
-        function_call | no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        function_call | no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -1873,7 +1873,7 @@ Expression<Vector<Complex>>::Expression(LogicalId id, std::u32string& expr, Solv
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -1983,9 +1983,9 @@ Expression<Symbolic<Real>>::Expression(LogicalId id, std::u32string& expr, Solve
     multiply = char_('*') > unary | char_('/') > unary | char_('%') >> unary;
     
     unary = recursion_guard >> (hold[derivative_at_point] | hold[evaluate_at_point] | hold[limit_at_point] | loop | 
-        for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul | postfix_operation | implicit_div_mul | 
+        for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul | postfix_operation | implicit_div_mul | 
         implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number | function_call | 
-        no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -2023,7 +2023,8 @@ Expression<Symbolic<Real>>::Expression(LogicalId id, std::u32string& expr, Solve
 
     module = '|' >> expression > '|';
 
-    postfix_operation = (identifier >> char_(U'!')) | ((number | '(' > expression > ')') >> char_(U'!'));
+    //the parenthesized base backtracks softly: a round matrix literal must reach the array rule standing later in unary
+    postfix_operation = (identifier >> char_(U'!')) | ((number | '(' >> expression >> ')') >> char_(U'!'));
 
     function_call = identifier >> '(' >> -(expression % ',') > ')';
 
@@ -2060,7 +2061,7 @@ Expression<Symbolic<Real>>::Expression(LogicalId id, std::u32string& expr, Solve
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -2243,9 +2244,9 @@ Expression<Symbolic<Rational>>::Expression(LogicalId id, std::u32string& expr, S
     multiply = char_('*') > unary | char_('/') > unary | char_('%') >> unary;
 
     unary = recursion_guard >> (hold[derivative_at_point] | hold[evaluate_at_point] | hold[limit_at_point] | loop | 
-        for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul | postfix_operation | implicit_div_mul | 
+        for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul | postfix_operation | implicit_div_mul | 
         implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number | function_call | 
-        no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -2283,7 +2284,8 @@ Expression<Symbolic<Rational>>::Expression(LogicalId id, std::u32string& expr, S
 
     module = '|' >> expression > '|';
 
-    postfix_operation = (identifier >> char_(U'!')) | ((number | '(' > expression > ')') >> char_(U'!'));
+    //the parenthesized base backtracks softly: a round matrix literal must reach the array rule standing later in unary
+    postfix_operation = (identifier >> char_(U'!')) | ((number | '(' >> expression >> ')') >> char_(U'!'));
 
     function_call = identifier >> '(' >> -(expression % ',') > ')';
 
@@ -2320,7 +2322,7 @@ Expression<Symbolic<Rational>>::Expression(LogicalId id, std::u32string& expr, S
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 
@@ -2455,9 +2457,9 @@ Expression<Symbolic<Complex>>::Expression(LogicalId id, std::u32string& expr, So
     multiply = char_('*') > unary | char_('/') > unary | char_('%') >> unary;
 
     unary = recursion_guard >> (hold[derivative_at_point] | hold[evaluate_at_point] | hold[limit_at_point] | loop | 
-        for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul | postfix_operation | implicit_div_mul | 
+        for_loop | if_expression | compare | implicit_function_mul | implicit_post_function_mul | postfix_operation | implicit_div_mul | 
         implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number | function_call | 
-        no_fences_function_call | identifier | unary_operation | module | '(' > expression > ')');
+        no_fences_function_call | identifier | unary_operation | module | array | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
 
@@ -2495,7 +2497,8 @@ Expression<Symbolic<Complex>>::Expression(LogicalId id, std::u32string& expr, So
 
     module = '|' >> expression > '|';
 
-    postfix_operation = (identifier >> char_(U'!')) | ((number | '(' > expression > ')') >> char_(U'!'));
+    //the parenthesized base backtracks softly: a round matrix literal must reach the array rule standing later in unary
+    postfix_operation = (identifier >> char_(U'!')) | ((number | '(' >> expression >> ')') >> char_(U'!'));
 
     function_call = identifier >> '(' >> -(expression % ',') > ')';
 
@@ -2532,7 +2535,7 @@ Expression<Symbolic<Complex>>::Expression(LogicalId id, std::u32string& expr, So
 
     loop = "loop(" > variable > ',' > compare > ',' > variable > ',' > variable > ',' > variable > ')';
 
-    array = '[' >> -(expression % ',') > ']';
+    array = hold['(' >> -(expression % ',') >> ')'];
 
     variable = identifier >> ('=' > expression);
 

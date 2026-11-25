@@ -74,7 +74,7 @@ std::string Symbolic<Real>::ToStdString(int exp, Language language) const
     {
         //matrix results bypass the format pipeline: its expression parser cannot read brackets
         e.subtype = 0;
-        return PrintGen(e, Context());
+        return MatrixToRoundBrackets(PrintGen(e, Context()));
     }
     if (e.is_integer())
     {
@@ -126,7 +126,7 @@ std::string Symbolic<Rational>::ToStdString(int exp, Language language) const
     {
         //matrix results bypass the format pipeline: its expression parser cannot read brackets
         e.subtype = 0;
-        return PrintGen(e, Context());
+        return MatrixToRoundBrackets(PrintGen(e, Context()));
     }
     if (e.is_integer())
         return PrintGen(e, Context());
@@ -155,7 +155,7 @@ std::string Symbolic<Complex>::ToStdString(int exp, Language language) const
     {
         //matrix results bypass the format pipeline: its expression parser cannot read brackets
         e.subtype = 0;
-        return PrintGen(e, Context());
+        return MatrixToRoundBrackets(PrintGen(e, Context()));
     }
     if (!e.is_integer() && e.type != giac::_REAL && e.type != giac::_DOUBLE_ && e.type != giac::_CPLX && !HasUnknownSymbol(e))
         e = giac::evalf(e, 1, Context());

@@ -497,35 +497,31 @@ public:
 public:
     std::u32string ToString() const
     {
-        std::u32string res = U"[";
+        std::u32string res = U"(";
         for (size_t i = 0; i < numbers.size(); ++i)
         {
-            res += U"[";
-            res += numbers[i].ToString();
-            res += U"]";
-            if (i < numbers.size() - 1)
+            if (i > 0)
                 res += U",";
+            res += numbers[i].ToString();
         }
-        res += U"]";
+        res += U")";
         return res;
     }
 
     std::string ToStdString(int exp, int accuracy) const
     {
-        std::string res = "[";
+        std::string res = "(";
         for (size_t i = 0; i < numbers.size(); ++i)
         {
-            res += "[";
+            if (i > 0)
+                res += ",";
             const Number& element = numbers[i];
             if constexpr (std::is_same_v<Number, Rational>)
                 res += element.ToStdString();
             else
                 res += element.ToStdString(exp, accuracy);
-            res += "]";
-            if (i < numbers.size() - 1)
-                res += ",";
         }
-        res += "]";
+        res += ")";
         return res;
     }
 
