@@ -2363,24 +2363,26 @@ struct Solver : public boost::static_visitor<Number>
             if (op.array.empty())
                 throw MathException(op.id, IncorrectOperation, op.pos, 1, op.line);
 
-            //a literal whose operands are all plain scalars (no nested [..] groups) is a single row [a,b,c];
-            //a literal with nested groups stacks the evaluated blocks vertically ([[r1],[r2]]), all blocks must share the column count
+            //a literal whose operands are all plain scalars (no nested groups) is a single row (a,b,c);
+            //a literal with nested groups stacks the evaluated blocks vertically (((a),(b))), all blocks must share the column count
             bool has_array_group = false;
             for (auto& operand : op.array)
             {
-                //the elements of the literal are expressions, so a nested [..] group sits inside an ExpressionNode wrapper;
-                //parenthesized groups add more wrappers, they are skipped here
-                const typename ExpressionNode<Number>::Operand* current = &operand.first;
+                //a nested group may sit inside ExpressionNode wrappers, they are skipped;
+                //an operation chain that starts with a parenthesized operand is not a group
+                const ExpressionNode<Number>* current = &operand;
                 while (true)
                 {
-                    if (current->type() == typeid(ArrayNode<Number>))
+                    if (!current->rest.empty())
+                        break;
+                    if (current->first.type() == typeid(ArrayNode<Number>))
                     {
                         has_array_group = true;
                         break;
                     }
-                    if (current->type() == typeid(ExpressionNode<Number>))
+                    if (current->first.type() == typeid(ExpressionNode<Number>))
                     {
-                        current = &boost::get<ExpressionNode<Number>>(*current).first;
+                        current = &boost::get<ExpressionNode<Number>>(current->first);
                         continue;
                     }
                     break;
@@ -2457,17 +2459,21 @@ struct Solver : public boost::static_visitor<Number>
             bool h = false;
             for (auto& operand : op.array)
             {
-                const typename ExpressionNode<Number>::Operand* current = &operand.first;
+                //a nested group may sit inside ExpressionNode wrappers, they are skipped;
+                //an operation chain that starts with a parenthesized operand is not a group
+                const ExpressionNode<Number>* current = &operand;
                 while (true)
                 {
-                    if (current->type() == typeid(ArrayNode<Number>))
+                    if (!current->rest.empty())
+                        break;
+                    if (current->first.type() == typeid(ArrayNode<Number>))
                     {
                         h = true;
                         break;
                     }
-                    if (current->type() == typeid(ExpressionNode<Number>))
+                    if (current->first.type() == typeid(ExpressionNode<Number>))
                     {
-                        current = &boost::get<ExpressionNode<Number>>(*current).first;
+                        current = &boost::get<ExpressionNode<Number>>(current->first);
                         continue;
                     }
                     break;
@@ -2483,8 +2489,9 @@ struct Solver : public boost::static_visitor<Number>
                 values.push_back((*this)(operand));
             }
 
-            //a single plain operand is a parenthesized expression like (x), not a one-element matrix
-            if (!h && values.size() == 1)
+            //a single operand is a parenthesized expression, not a one-element matrix:
+            //a plain operand like (x) and a group whose value is a scalar like ((x)) or ((2)*3) both return that scalar
+            if (values.size() == 1 && (!h || values[0].expr->type != giac::_VECT))
                 return values[0];
 
             bool all_scalars = true;

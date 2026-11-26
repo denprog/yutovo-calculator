@@ -86,6 +86,30 @@ TEST_F(CalcTestSymbolicReal, matrix10)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"det();"), yutovo_calculator::SyntaxException);
 }
 
+//Extra parentheses around a scalar expression do not build a matrix: a single operand that evaluates to a scalar
+//is returned directly, and an operation chain that starts with a parenthesized operand is not a row group
+TEST_F(CalcTestSymbolicReal, matrix_parenthesized1)
+{
+    parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"g=9.8;");
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"((g));");
+    ASSERT_TRUE(res.ToStdString(10) == "9.8") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"((g)/(2));");
+    ASSERT_TRUE(res.ToStdString(10) == "4.9") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"((2)*3);");
+    ASSERT_TRUE(res.ToStdString(10) == "6.") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 5}, U"((pow(t,2)));");
+    ASSERT_TRUE(res.ToStdString(10) == "pow(t,2.)") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 6}, U"((g)/(2)*pow(t,2));");
+    ASSERT_TRUE(res.ToStdString(10) == "4.9*pow(t,2.)") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 7}, U"((2)*3,5);");
+    ASSERT_TRUE(res.ToStdString(10) == "(6,5)") << res.ToStdString(10);
+    //rows and columns built from groups are unaffected
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 8}, U"((1,2));");
+    ASSERT_TRUE(res.ToStdString(10) == "(1,2)") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 9}, U"((1),(2));");
+    ASSERT_TRUE(res.ToStdString(10) == "((1),(2))") << res.ToStdString(10);
+}
+
 TEST_F(CalcTestSymbolicReal, matrix11)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"((x,y),(z,w));");
