@@ -373,7 +373,9 @@ public:
         if (var.expr->type != giac::_IDNT)
             throw ParserException({}, ParserExceptionCode::IncorrectOperation);
         Symbolic<Number> res(num.precision);
-        *res.expr = giac::derive(*num.expr, *var.expr, res.Context());
+        //giac does not know the inert functions, without the rewrite it returns an unevaluated diff
+        giac::gen native = RewriteInertFunctions(*num.expr, res.Context());
+        *res.expr = giac::derive(native, *var.expr, res.Context());
         *res.expr = giac::eval(*res.expr, 1, res.Context());
         return res;
     }

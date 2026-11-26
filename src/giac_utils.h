@@ -725,6 +725,7 @@ bool IsGiacComparisonTrue(const giac::gen& comparison);
 std::string ExactInertArg(std::string arg);
 bool IsInverseHyperbolicInertSingularity(const std::string& name, const std::string& arg, int precision);
 std::optional<GiacExpression> InertFunctionSingularity(const std::string& name, const std::string& arg, int precision);
+giac::gen RewriteInertFunctions(const giac::gen& expr, giac::context* contextptr);
 GiacExpression ExprFromGiacResult(std::string str);
 bool ContainsFunctionCall(const GiacExpression& e);
 bool ContainsImaginaryUnit(const GiacExpression& e);

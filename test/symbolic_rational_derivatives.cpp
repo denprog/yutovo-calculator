@@ -150,6 +150,12 @@ TEST_F(CalcTestSymbolicRational, derivative_at_point_multi3)
     ASSERT_TRUE(res.ToStdString(10) == "12") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicRational, derivative_inert1)
+{
+    Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(coth(x),x);");
+    ASSERT_TRUE(res.ToStdString(10) == "(-1+pow(tanh(x),2))/pow(tanh(x),2)") << res.ToStdString(10);
+}
+
 TEST_F(CalcTestSymbolicRational, evaluate1)
 {
     Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"evaluate(x*x, [x=3]);");

@@ -195,6 +195,30 @@ TEST_F(CalcTestSymbolicReal, derivative_mixed_second_order)
     ASSERT_TRUE(res.ToStdString(10) == "4.*x*y") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicReal, derivative_inert_sum)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(cot(x)+sin(x),x);");
+    ASSERT_TRUE(res.ToStdString(10) == "cos(x)+(-1.-pow(tan(x),2.))/pow(tan(x),2.)") << res.ToStdString(10);
+}
+
+TEST_F(CalcTestSymbolicReal, derivative_inert_nested_argument)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(cot(pow(x,2)),x);");
+    ASSERT_TRUE(res.ToStdString(10) == "-2.*x*(1.+pow(tan(pow(x,2.)),2.))/pow(tan(pow(x,2.)),2.)") << res.ToStdString(10);
+}
+
+TEST_F(CalcTestSymbolicReal, derivative_inert_product)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(x*coth(x),x);");
+    ASSERT_TRUE(res.ToStdString(10) == "(tanh(x)-x*(1.-pow(tanh(x),2.)))/pow(tanh(x),2.)") << res.ToStdString(10);
+}
+
+TEST_F(CalcTestSymbolicReal, derivative_inert_at_point)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(cot(x),[x=1]);");
+    ASSERT_TRUE(res.ToString(10) == U"-1.412") << res.ToStdString(10);
+}
+
 TEST_F(CalcTestSymbolicReal, evaluate1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"evaluate(pow(x,2), [x=3]);");

@@ -155,6 +155,12 @@ TEST_F(CalcTestSymbolicComplex, derivative_at_point_multi3)
     ASSERT_TRUE(res.ToStdString(10) == "12") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicComplex, derivative_inert1)
+{
+    Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(cot(i*x),x);");
+    ASSERT_TRUE(res.ToStdString(10) == "(-i)*(1.+pow(tan(i*x),2.))/pow(tan(i*x),2.)") << res.ToStdString(10);
+}
+
 TEST_F(CalcTestSymbolicComplex, evaluate1)
 {
     Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"evaluate(x*x, [x=3]);");

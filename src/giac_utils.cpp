@@ -14,6 +14,7 @@
 #include "export.h"
 #include <giac/input_lexer.h>
 #include <climits>
+#include <map>
 #include <mutex>
 
 namespace yutovo_calculator
@@ -1286,6 +1287,78 @@ std::string InertFunctionExpr(const std::string& name, const std::string& arg)
     if (name == "acsch")
         return "asinh(1/(" + arg + "))";
     return name + "(" + arg + ")";
+}
+
+//The native giac equivalent of an inert call, mirroring the InertFunctionExpr mapping
+giac::gen InertCallToNative(const std::string& name, const giac::gen& arg, giac::context* contextptr)
+{
+    if (name == "cot")
+        return giac::inv(giac::tan(arg, contextptr), contextptr);
+    if (name == "sec")
+        return giac::inv(giac::cos(arg, contextptr), contextptr);
+    if (name == "csc")
+        return giac::inv(giac::sin(arg, contextptr), contextptr);
+    if (name == "coth")
+        return giac::inv(giac::tanh(arg, contextptr), contextptr);
+    if (name == "sech")
+        return giac::inv(giac::cosh(arg, contextptr), contextptr);
+    if (name == "csch")
+        return giac::inv(giac::sinh(arg, contextptr), contextptr);
+    //the asinh/acosh/atanh gen functions expand into logarithms at once, the plain symbolic
+    //nodes keep the function names and let giac::derive use its partial derivative table
+    if (name == "asinh")
+        return giac::gen(giac::symbolic(giac::at_asinh, arg));
+    if (name == "acosh")
+        return giac::gen(giac::symbolic(giac::at_acosh, arg));
+    if (name == "atanh")
+        return giac::gen(giac::symbolic(giac::at_atanh, arg));
+    if (name == "acoth")
+        return giac::gen(giac::symbolic(giac::at_atanh, giac::inv(arg, contextptr)));
+    if (name == "asech")
+        return giac::gen(giac::symbolic(giac::at_acosh, giac::inv(arg, contextptr)));
+    if (name == "acsch")
+        return giac::gen(giac::symbolic(giac::at_asinh, giac::inv(arg, contextptr)));
+    throw MathException(ParserExceptionCode::IncorrectOperation);
+}
+
+giac::gen RewriteInertFunctions(const giac::gen& expr, giac::context* contextptr)
+{
+    if (expr.type == giac::_SYMB)
+    {
+        const giac::symbolic& s = *expr._SYMBptr;
+        giac::gen feuille = RewriteInertFunctions(s.feuille, contextptr);
+        //an inert call is stored as at_of(yut_<name>, argument)
+        if (s.sommet == giac::at_of && feuille.type == giac::_VECT && feuille._VECTptr->size() == 2)
+        {
+            const giac::vecteur& arguments = *feuille._VECTptr;
+            if (arguments[0].type == giac::_IDNT)
+            {
+                std::string name = arguments[0]._IDNTptr->name();
+                if (name.size() > 4 && name.compare(0, 4, "yut_") == 0 && IsInertFunction(name.substr(4)))
+                    return InertCallToNative(name.substr(4), arguments[1], contextptr);
+            }
+        }
+        if (feuille == s.feuille)
+            return expr;
+        return giac::gen(giac::symbolic(s.sommet, feuille));
+    }
+    if (expr.type == giac::_VECT)
+    {
+        const giac::vecteur& elements = *expr._VECTptr;
+        giac::vecteur rewritten;
+        rewritten.reserve(elements.size());
+        bool changed = false;
+        for (const auto& element : elements)
+        {
+            giac::gen value = RewriteInertFunctions(element, contextptr);
+            changed = changed || !(value == element);
+            rewritten.push_back(value);
+        }
+        if (!changed)
+            return expr;
+        return giac::gen(rewritten, expr.subtype);
+    }
+    return expr;
 }
 
 bool IsGiacExpressionZero(const std::string& expr, int precision)
