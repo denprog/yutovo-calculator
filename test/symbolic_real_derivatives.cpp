@@ -217,6 +217,13 @@ TEST_F(CalcTestSymbolicReal, derivative_inert_at_point)
     ASSERT_TRUE(res.ToString(10) == U"-1.412") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicReal, derivative_pow_symbolic_base1)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(pow(a,x),x);");
+    ASSERT_TRUE(res.ToStdString(10) == "log(a)*pow(a,x)") << res.ToStdString(10);
+    ASSERT_TRUE(res.ToStdString(10, Language::Russian) == "ln(a)*pow(a,x)") << res.ToStdString(10, Language::Russian);
+}
+
 TEST_F(CalcTestSymbolicReal, derivative_log_base1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative((log:a,(x)),x);");
