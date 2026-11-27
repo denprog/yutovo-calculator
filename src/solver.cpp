@@ -1301,6 +1301,30 @@ Complex Solver<Complex>::operator()(NoFencesFunctionCallNode<Complex> const& op)
 }
 
 template<>
+Array<Real> Solver<Array<Real>>::operator()(NoFencesFunctionCallNode<Array<Real>> const& op) const
+{
+    return NoFencesFunctionCall(op);
+}
+
+template<>
+Symbolic<Real> Solver<Symbolic<Real>>::operator()(NoFencesFunctionCallNode<Symbolic<Real>> const& op) const
+{
+    return NoFencesFunctionCall(op);
+}
+
+template<>
+Symbolic<Rational> Solver<Symbolic<Rational>>::operator()(NoFencesFunctionCallNode<Symbolic<Rational>> const& op) const
+{
+    return NoFencesFunctionCall(op);
+}
+
+template<>
+Symbolic<Complex> Solver<Symbolic<Complex>>::operator()(NoFencesFunctionCallNode<Symbolic<Complex>> const& op) const
+{
+    return NoFencesFunctionCall(op);
+}
+
+template<>
 Integer Solver<Integer>::operator()(IdentifierNode<Integer> const& op) const
 {
     CheckBreak(parser_context);

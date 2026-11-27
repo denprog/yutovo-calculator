@@ -34,6 +34,14 @@ TEST_F(CalcTestArrayReal, functions3)
     ASSERT_TRUE(r.ToStdString(3, 3) == "[8.E+0,9.E+0,4.E+0]") << r.ToStdString(3, 3);
 }
 
+TEST_F(CalcTestArrayReal, functions_log_base1)
+{
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"log:2,(8);", 3);
+    ASSERT_TRUE(r.ToStdString(3, 3) == "[3.E+0]") << r.ToStdString(3, 3);
+    r = parser.Parse(LogicalId{0, 0, 1}, U"log:[2,2],([8,16]);", 3);
+    ASSERT_TRUE(r.ToStdString(3, 3) == "[3.E+0,4.E+0]") << r.ToStdString(3, 3);
+}
+
 TEST_F(CalcTestArrayReal, functions4)
 {
     auto r = parser.Parse(LogicalId{0, 0, 1}, U"[abs(-2.3),abs(2.3)];", 3);

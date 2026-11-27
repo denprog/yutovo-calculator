@@ -186,4 +186,10 @@ TEST_F(CalcTestSymbolicRational, evaluate_error1)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"evaluate(x, [5=1]);"), yutovo_calculator::ParserException);
 }
 
+TEST_F(CalcTestSymbolicRational, derivative_log_base1)
+{
+    Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative((log:a,(x)),x);");
+    ASSERT_TRUE(res.ToStdString(10) == "pow(x,-1)/log(a)") << res.ToStdString(10);
+}
+
 }

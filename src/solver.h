@@ -4038,6 +4038,10 @@ template<> Integer Solver<Integer>::operator()(NoFencesFunctionCallNode<Integer>
 template<> Real Solver<Real>::operator()(NoFencesFunctionCallNode<Real> const& op) const;
 template<> Rational Solver<Rational>::operator()(NoFencesFunctionCallNode<Rational> const& op) const;
 template<> Complex Solver<Complex>::operator()(NoFencesFunctionCallNode<Complex> const& op) const;
+template<> Array<Real> Solver<Array<Real>>::operator()(NoFencesFunctionCallNode<Array<Real>> const& op) const;
+template<> Symbolic<Real> Solver<Symbolic<Real>>::operator()(NoFencesFunctionCallNode<Symbolic<Real>> const& op) const;
+template<> Symbolic<Rational> Solver<Symbolic<Rational>>::operator()(NoFencesFunctionCallNode<Symbolic<Rational>> const& op) const;
+template<> Symbolic<Complex> Solver<Symbolic<Complex>>::operator()(NoFencesFunctionCallNode<Symbolic<Complex>> const& op) const;
 template<> Integer Solver<Integer>::operator()(IdentifierNode<Integer> const& op) const;
 template<> Real Solver<Real>::operator()(IdentifierNode<Real> const& op) const;
 template<> Rational Solver<Rational>::operator()(IdentifierNode<Rational> const& op) const;

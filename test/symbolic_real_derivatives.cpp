@@ -157,9 +157,7 @@ TEST_F(CalcTestSymbolicReal, derivative_at_point8)
 TEST_F(CalcTestSymbolicReal, derivative_at_point9)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(1/x, [x=0]);");
-    ASSERT_TRUE(res.ToJson(10) ==
-        R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"∞"}]}]})r")
-        << res.ToJson(10);
+    ASSERT_TRUE(res.ToJson(10) == R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"∞"}]}]})r") << res.ToJson(10);
 }
 
 TEST_F(CalcTestSymbolicReal, derivative_at_point_multi1)
@@ -217,6 +215,18 @@ TEST_F(CalcTestSymbolicReal, derivative_inert_at_point)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(cot(x),[x=1]);");
     ASSERT_TRUE(res.ToString(10) == U"-1.412") << res.ToStdString(10);
+}
+
+TEST_F(CalcTestSymbolicReal, derivative_log_base1)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative((log:a,(x)),x);");
+    ASSERT_TRUE(res.ToString(10) == U"pow(x,-1.)/log(a)") << res.ToStdString(10);
+}
+
+TEST_F(CalcTestSymbolicReal, derivative_log_base_at_point1)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative((log:2,(x)),[x=4]);");
+    ASSERT_TRUE(res.ToString(10) == U"0.361") << res.ToStdString(10);
 }
 
 TEST_F(CalcTestSymbolicReal, evaluate1)

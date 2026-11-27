@@ -35,6 +35,14 @@ TEST_F(CalcTestSymbolicReal, log2)
         R"r({"type":45,"elements":[{"type":14,"elements":[{"type":7,"elements":[{"type":8,"elements":"ln"},{"type":19,"symbol":"("},{"type":8,"elements":"y"},{"type":20,"symbol":")"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"ln"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]}]})r" ) << res.ToJson(10, Language::Russian);
 }
 
+TEST_F(CalcTestSymbolicReal, log_base1)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:2,(8);");
+    ASSERT_TRUE(res.ToString(10) == U"3.") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:a,(x);");
+    ASSERT_TRUE(res.ToString(10) == U"log(x)/log(a)") << res.ToStdString(10);
+}
+
 
 TEST_F(CalcTestSymbolicReal, root1)
 {
