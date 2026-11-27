@@ -41,8 +41,19 @@ TEST_F(CalcTestSymbolicReal, log_base1)
     ASSERT_TRUE(res.ToString(10) == U"3.") << res.ToStdString(10);
     res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:a,(x);");
     ASSERT_TRUE(res.ToString(10) == U"log(x)/log(a)") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:2,(x);");
+    ASSERT_TRUE(res.ToString(10) == U"log(x)/log2.") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:a,(2);");
+    ASSERT_TRUE(res.ToString(10) == U"log2./log(a)") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicReal, ln1)
+{
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"ln(x);");
+    ASSERT_TRUE(res.ToString(10) == U"log(x)") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"ln(pow(e,2));");
+    ASSERT_TRUE(res.ToString(10) == U"2.") << res.ToStdString(10);
+}
 
 TEST_F(CalcTestSymbolicReal, root1)
 {
@@ -50,13 +61,11 @@ TEST_F(CalcTestSymbolicReal, root1)
     ASSERT_TRUE(res.ToString(10) == U"2.") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, expand1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"expand(pow(x + 1, 2));");
     ASSERT_TRUE(res.ToString(10) == U"1.+2.*x+pow(x,2.)") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, expand2)
 {
@@ -64,7 +73,6 @@ TEST_F(CalcTestSymbolicReal, expand2)
     std::string s = res.ToStdString(10);
     ASSERT_TRUE(!s.empty());
 }
-
 
 TEST_F(CalcTestSymbolicReal, expand3)
 {
@@ -74,7 +82,6 @@ TEST_F(CalcTestSymbolicReal, expand3)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"1"},{"type":11,"symbol":"+"},{"type":8,"elements":"3"},{"type":13,"symbol":"·"},{"type":8,"elements":"x"},{"type":11,"symbol":"+"},{"type":8,"elements":"3"},{"type":13,"symbol":"·"},{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"x"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"2"}]}]},{"type":11,"symbol":"+"},{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"x"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"3"}]}]}]}]})r" ) << res.ToJson(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, expand4)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"expand((x+y)*(x-y));");
@@ -83,13 +90,11 @@ TEST_F(CalcTestSymbolicReal, expand4)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"x"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"2"}]}]},{"type":12,"symbol":"-"},{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"y"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"2"}]}]}]}]})r" ) << res.ToJson(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, simplify1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"simplify(x + x);");
     ASSERT_TRUE(res.ToString(10) == U"2.*x") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, simplify2)
 {
@@ -97,7 +102,6 @@ TEST_F(CalcTestSymbolicReal, simplify2)
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 2}, U"simplify(f(x));");
     ASSERT_TRUE(res.ToString(10) == U"2.*x") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, simplify3)
 {
@@ -107,7 +111,6 @@ TEST_F(CalcTestSymbolicReal, simplify3)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"cos"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"2"}]}]},{"type":11,"symbol":"+"},{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"sin"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"2"}]}]}]}]})r" ) << res.ToJson(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, simplify4)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"simplify(pow(x+y,2));");
@@ -115,7 +118,6 @@ TEST_F(CalcTestSymbolicReal, simplify4)
     ASSERT_TRUE(json ==
         R"json({"type":45,"elements":[{"type":15,"elements":[{"type":7,"elements":[{"type":19,"symbol":"("},{"type":7,"elements":[{"type":8,"elements":"x"},{"type":11,"symbol":"+"},{"type":8,"elements":"y"}]},{"type":20,"symbol":")"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"2"}]}]}]})json" ) << json;
 }
-
 
 TEST_F(CalcTestSymbolicReal, simplify5)
 {
@@ -126,20 +128,17 @@ TEST_F(CalcTestSymbolicReal, simplify5)
         R"json({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"2"},{"type":13,"symbol":"·"},{"type":15,"elements":[{"type":7,"elements":[{"type":7,"elements":[{"type":19,"symbol":"("},{"type":7,"elements":[{"type":8,"elements":"x"},{"type":11,"symbol":"+"},{"type":8,"elements":"y"}]},{"type":20,"symbol":")"}]}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"2"}]}]}]}]})json" ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, simplify6)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"simplify(pow(x-1,2)/(x-1));");
     ASSERT_TRUE(res.ToString(10) == U"-1.+x") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, simplify7)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"pow(x,2)*pow(x,4);");
     ASSERT_TRUE(res.ToString(10) == U"pow(x,6.)") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, simplify8)
 {
@@ -149,13 +148,11 @@ TEST_F(CalcTestSymbolicReal, simplify8)
     ASSERT_TRUE(res.ToString(10) == U"pow(x,3.)") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, simplify9)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"simplify(1-pow(cos(x),2));");
     ASSERT_TRUE(res.ToStdString(10) == "(-(-1.+cos(x)))*(1.+cos(x))") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, simplify10)
 {
@@ -163,13 +160,11 @@ TEST_F(CalcTestSymbolicReal, simplify10)
     ASSERT_TRUE(res.ToStdString(10) == "pow(y,2.)") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, simplify11)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"simplify(pow((x+y),2)+pow((x+y),2));");
     ASSERT_TRUE(res.ToStdString(10) == "2.*pow(x+y,2.)") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, simplify_wrong_args)
 {
@@ -186,20 +181,17 @@ TEST_F(CalcTestSymbolicReal, simplify_wrong_args)
     ASSERT_FALSE(true);
 }
 
-
 TEST_F(CalcTestSymbolicReal, subs1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"subs(pow(x, 2), x, 5);");
     ASSERT_TRUE(res.ToString(10) == U"25.") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, subs2)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"subs(pow(yy, 3), yy, 5);");
     ASSERT_TRUE(res.ToStdString(10) == "125.") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, subs3)
 {
@@ -211,7 +203,6 @@ TEST_F(CalcTestSymbolicReal, subs3)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, subs4)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"subs(log(x,2),x,1);");
@@ -219,13 +210,11 @@ TEST_F(CalcTestSymbolicReal, subs4)
     ASSERT_TRUE(res.ToJson(10) == "{\"type\":45,\"elements\":[{\"type\":7,\"elements\":[{\"type\":8,\"elements\":\"∞\"}]}]}") << res.ToJson(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, subs5)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"subs(x+y,y,2);");
     ASSERT_TRUE(res.ToStdString(10) == "2.+x") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, subs6)
 {
@@ -233,13 +222,11 @@ TEST_F(CalcTestSymbolicReal, subs6)
     ASSERT_TRUE(res.ToStdString(10) == "0.") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, subs7)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"subs(log(x,2),x,2);");
     ASSERT_TRUE(res.ToStdString(10) == "1.") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, evalf1)
 {
@@ -248,14 +235,12 @@ TEST_F(CalcTestSymbolicReal, evalf1)
     ASSERT_TRUE(s == "3.142") << s;
 }
 
-
 TEST_F(CalcTestSymbolicReal, evalf2)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"evalf(pi);");
     std::string s = res.ToStdString(10);
     ASSERT_TRUE(s == "3.142") << s;
 }
-
 
 TEST_F(CalcTestSymbolicReal, evalf3)
 {
@@ -268,7 +253,6 @@ TEST_F(CalcTestSymbolicReal, evalf3)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, evalf4)
 {
     Parser<Symbolic<Real>> parser10(10, Language::English);
@@ -277,7 +261,6 @@ TEST_F(CalcTestSymbolicReal, evalf4)
     ASSERT_TRUE(json ==
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"2.6881171418"},{"type":13,"symbol":"·"},{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"10"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"43"}]}]}]}]})r" ) << json;
 }
-
 
 TEST_F(CalcTestSymbolicReal, evalf5)
 {
@@ -288,20 +271,17 @@ TEST_F(CalcTestSymbolicReal, evalf5)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"∞"}]}]})r" ) << res.ToJson(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, evalf6)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"evalf(x*sqrt(pow(10,9)+1)-x*sqrt(pow(10,9)));", 10);
     ASSERT_TRUE(res.ToStdString(10) == "0.0000158114*x") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, evalf7)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"evalf(sqrt((y)/(2))+y+3.4*y);", 10);
     ASSERT_TRUE(res.ToStdString(10) == "4.4*y+sqrt(0.5*y)") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, user_functions1)
 {
@@ -310,7 +290,6 @@ TEST_F(CalcTestSymbolicReal, user_functions1)
     ASSERT_TRUE(parser.Parse(LogicalId{0, 0, 3}, U"f(2);") == parser.Parse(LogicalId{0, 0, 3}, U"7;")) <<
         parser.Parse(LogicalId{0, 0, 3}, U"f(2);").ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, user_functions2)
 {
@@ -326,7 +305,6 @@ TEST_F(CalcTestSymbolicReal, user_functions2)
         parser.Parse(LogicalId{0, 0, 4}, U"f(10);").ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, user_functions3)
 {
     std::vector<std::u32string> dependencies;
@@ -334,7 +312,6 @@ TEST_F(CalcTestSymbolicReal, user_functions3)
     parser.Parse(LogicalId{0, 0, 2}, U"f(5);", &dependencies);
     ASSERT_TRUE(std::find(dependencies.begin(), dependencies.end(), U"f") != dependencies.end());
 }
-
 
 TEST_F(CalcTestSymbolicReal, user_functions4)
 {
@@ -347,7 +324,6 @@ TEST_F(CalcTestSymbolicReal, user_functions4)
     ASSERT_TRUE(res.ToStdString(10) == "9.") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, user_functions5)
 {
     parser.Parse(LogicalId{0, 0, 5}, U"p(a)=a+1;");
@@ -357,7 +333,6 @@ TEST_F(CalcTestSymbolicReal, user_functions5)
     res = parser.Parse(LogicalId{0, 0, 2}, U"p(5);");
     ASSERT_TRUE(res.ToStdString(10) == "10.") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, user_functions6)
 {
@@ -379,7 +354,6 @@ TEST_F(CalcTestSymbolicReal, user_functions6)
     ASSERT_TRUE(res.ToStdString(10) == "20.") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, user_functions7)
 {
     parser.Parse(LogicalId{0, 0, 1}, U"f(x,y)=pow(x,y);");
@@ -387,14 +361,12 @@ TEST_F(CalcTestSymbolicReal, user_functions7)
     ASSERT_TRUE(res.ToStdString(10) == "25.") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, user_functions8)
 {
     parser.Parse(LogicalId{0, 0, 1}, U"f(x,y)=(x)/(y);");
     Symbolic res = parser.Parse(LogicalId{0, 0, 2}, U"f(8,2);");
     ASSERT_TRUE(res.ToStdString(10) == "4.") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, user_functions9)
 {
@@ -407,7 +379,6 @@ TEST_F(CalcTestSymbolicReal, user_functions9)
     ASSERT_TRUE(res.ToStdString(10) == "3.+pow(1.+x,2.)") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, sqrt1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"sqrt(4);");
@@ -417,7 +388,6 @@ TEST_F(CalcTestSymbolicReal, sqrt1)
         "{\"type\":45,\"elements\":[{\"type\":7,\"elements\":[{\"type\":8,\"elements\":\"2\"}]}]}"
         ) << json;
 }
-
 
 TEST_F(CalcTestSymbolicReal, sqrt2)
 {
@@ -430,13 +400,11 @@ TEST_F(CalcTestSymbolicReal, sqrt2)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, abs1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"abs(-5.2);");
     ASSERT_TRUE(res.ToStdString(10) == "5.2") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, abs2)
 {
@@ -448,7 +416,6 @@ TEST_F(CalcTestSymbolicReal, abs2)
         "{\"type\":45,\"elements\":[{\"type\":7,\"elements\":[{\"type\":8,\"elements\":\"abs\"},{\"type\":19,\"symbol\":\"(\"},{\"type\":8,\"elements\":\"x\"},{\"type\":20,\"symbol\":\")\"}]}]}"
         ) << json;
 }
-
 
 TEST_F(CalcTestSymbolicReal, abs3)
 {
@@ -477,7 +444,6 @@ TEST_F(CalcTestSymbolicReal, sign2)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, root2)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"root(x, 3);");
@@ -489,7 +455,6 @@ TEST_F(CalcTestSymbolicReal, root2)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, log_x_base)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(x,2);");
@@ -497,7 +462,6 @@ TEST_F(CalcTestSymbolicReal, log_x_base)
     ASSERT_TRUE(res.ToJson(10) ==
         R"r({"type":45,"elements":[{"type":14,"elements":[{"type":7,"elements":[{"type":8,"elements":"log"},{"type":19,"symbol":"("},{"type":8,"elements":"2"},{"type":20,"symbol":")"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"log"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]}]})r" ) << res.ToJson(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, nested_functions_brackets)
 {
@@ -507,7 +471,6 @@ TEST_F(CalcTestSymbolicReal, nested_functions_brackets)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"cot"},{"type":19,"symbol":"("},{"type":8,"elements":"sec"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"},{"type":20,"symbol":")"}]}]})r" ) << res.ToJson(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, ln_russian)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"ln(x);");
@@ -515,7 +478,6 @@ TEST_F(CalcTestSymbolicReal, ln_russian)
     ASSERT_TRUE(res.ToJson(10, Language::Russian) ==
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"ln"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]})r" ) << res.ToJson(10, Language::Russian);
 }
-
 
 TEST_F(CalcTestSymbolicReal, ln_in_expression_russian)
 {
@@ -525,7 +487,6 @@ TEST_F(CalcTestSymbolicReal, ln_in_expression_russian)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"1"},{"type":11,"symbol":"+"},{"type":8,"elements":"ln"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]})r" ) << res.ToJson(10, Language::Russian);
 }
 
-
 TEST_F(CalcTestSymbolicReal, ln_english)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"ln(x);");
@@ -534,7 +495,6 @@ TEST_F(CalcTestSymbolicReal, ln_english)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"log"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]})r" ) << res.ToJson(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, log_change_of_base_russian)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(2,4);");
@@ -542,7 +502,6 @@ TEST_F(CalcTestSymbolicReal, log_change_of_base_russian)
     ASSERT_TRUE(res.ToJson(10, Language::Russian) ==
         R"r({"type":45,"elements":[{"type":14,"elements":[{"type":7,"elements":[{"type":8,"elements":"ln"},{"type":19,"symbol":"("},{"type":8,"elements":"4"},{"type":20,"symbol":")"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"ln"},{"type":19,"symbol":"("},{"type":8,"elements":"2"},{"type":20,"symbol":")"}]}]}]})r" ) << res.ToJson(10, Language::Russian);
 }
-
 
 TEST_F(CalcTestSymbolicReal, exp1)
 {
@@ -554,7 +513,6 @@ TEST_F(CalcTestSymbolicReal, exp1)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, exp2)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"exp(x);");
@@ -564,7 +522,6 @@ TEST_F(CalcTestSymbolicReal, exp2)
         R"r({"type":45,"elements":[{"type":15,"elements":[{"type":7,"elements":[{"type":8,"elements":"e"}]},{"type":10,"elements":[]},{"type":7,"elements":[{"type":8,"elements":"x"}]}]}]})r"
         ) << json;
 }
-
 
 TEST_F(CalcTestSymbolicReal, ln2)
 {
@@ -576,7 +533,6 @@ TEST_F(CalcTestSymbolicReal, ln2)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, ln3)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"ln(x);");
@@ -586,7 +542,6 @@ TEST_F(CalcTestSymbolicReal, ln3)
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"log"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]})r"
         ) << json;
 }
-
 
 TEST_F(CalcTestSymbolicReal, fact1)
 {
@@ -598,7 +553,6 @@ TEST_F(CalcTestSymbolicReal, fact1)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, fact2)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"x!;");
@@ -609,7 +563,6 @@ TEST_F(CalcTestSymbolicReal, fact2)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, fact3)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"0!;");
@@ -619,7 +572,6 @@ TEST_F(CalcTestSymbolicReal, fact3)
     res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"10!;");
     ASSERT_TRUE(res.ToStdString(10) == "3628800") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, fact4)
 {
@@ -633,7 +585,6 @@ TEST_F(CalcTestSymbolicReal, fact4)
         yutovo_calculator::TimeExceedException);
 }
 
-
 TEST_F(CalcTestSymbolicReal, gamma1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"gamma(5);");
@@ -644,14 +595,12 @@ TEST_F(CalcTestSymbolicReal, gamma1)
         ) << json;
 }
 
-
 TEST_F(CalcTestSymbolicReal, gamma_tojson)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"gamma(x);");
     ASSERT_TRUE(res.ToJson(10) ==
         R"r({"type":45,"elements":[{"type":7,"elements":[{"type":8,"elements":"gamma"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]})r" ) << res.ToJson(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, min_max1)
 {
@@ -668,7 +617,6 @@ TEST_F(CalcTestSymbolicReal, min_max1)
     ASSERT_TRUE(res.ToStdString(10) == "3.") << res.ToStdString(10);
 }
 
-
 TEST_F(CalcTestSymbolicReal, min_max2)
 {
     parser.Parse(LogicalId{0, 0, 1}, U"a=5;");
@@ -680,7 +628,6 @@ TEST_F(CalcTestSymbolicReal, min_max2)
     res = parser.Parse(LogicalId{0, 0, 4}, U"max(a,b);");
     ASSERT_TRUE(res.ToStdString(10) == "5.") << res.ToStdString(10);
 }
-
 
 TEST_F(CalcTestSymbolicReal, all_symbolic_functions)
 {
@@ -756,17 +703,14 @@ TEST_F(CalcTestSymbolicReal, all_symbolic_functions)
     }
 }
 
-
 TEST_F(CalcTestSymbolicReal, errors1)
 {
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"sin(x;"), yutovo_calculator::SyntaxException);
 }
 
-
 TEST_F(CalcTestSymbolicReal, errors2)
 {
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"sinx);"), yutovo_calculator::SyntaxException);
 }
-
 
 }

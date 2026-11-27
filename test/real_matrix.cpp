@@ -348,4 +348,15 @@ TEST_F(CalcTestMatrixReal, module1)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"|((1,2,3),(4,5,6))|;"), yutovo_calculator::MathException);
 }
 
+//The matrix parser has no logarithm: the colon form must fail as an unknown function, not return an empty result
+TEST_F(CalcTestMatrixReal, log_base_unknown_function)
+{
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:2,(8);"), yutovo_calculator::SyntaxException);
+}
+
+TEST_F(CalcTestMatrixReal, ln_unknown_function)
+{
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"ln(8);"), yutovo_calculator::SyntaxException);
+}
+
 }

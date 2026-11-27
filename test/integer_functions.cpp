@@ -271,5 +271,15 @@ TEST_F(CalcTestInteger, errors4)
     ASSERT_FALSE(true);
 }
 
+//The integer parser has no logarithm: the colon form must fail as an unknown function, not return a silent zero
+TEST_F(CalcTestInteger, log_base_unknown_function)
+{
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"log:2,(8);"), yutovo_calculator::SyntaxException);
+}
+
+TEST_F(CalcTestInteger, ln_unknown_function)
+{
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"ln(8);"), yutovo_calculator::SyntaxException);
+}
 
 }

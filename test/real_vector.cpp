@@ -261,4 +261,13 @@ TEST_F(CalcTestVectorReal, module1)
     ASSERT_TRUE(res.ToStdString(3, 3) == "(5.E+0)") << res.ToStdString(3, 3);
 }
 
+//The logarithm with a base has no vector meaning: the parser must reject it instead of returning an empty result
+TEST_F(CalcTestVectorReal, log_base_rejected)
+{
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:2,(x);"), yutovo_calculator::SyntaxException);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:a,(x);"), yutovo_calculator::SyntaxException);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log:a,(2);"), yutovo_calculator::SyntaxException);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"ln(x);"), yutovo_calculator::SyntaxException);
+}
+
 }

@@ -1273,10 +1273,7 @@ Array<Real> Solver<Array<Real>>::ArrayElementBySubscript(const Array<Real>& arra
 template<>
 Integer Solver<Integer>::operator()(NoFencesFunctionCallNode<Integer> const& op) const
 {
-    AddDependency(op.name);
-
-    Integer res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>
@@ -1288,10 +1285,7 @@ Real Solver<Real>::operator()(NoFencesFunctionCallNode<Real> const& op) const
 template<>
 Rational Solver<Rational>::operator()(NoFencesFunctionCallNode<Rational> const& op) const
 {
-    AddDependency(op.name);
-
-    Rational res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>
@@ -2490,10 +2484,7 @@ Matrix<Real> Solver<Matrix<Real>>::operator()(FunctionCallStringNode<Matrix<Real
 template<>
 Matrix<Real> Solver<Matrix<Real>>::operator()(NoFencesFunctionCallNode<Matrix<Real>> const& op) const
 {
-    AddDependency(op.name);
-
-    Matrix<Real> res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>
@@ -2549,10 +2540,7 @@ Matrix<Rational> Solver<Matrix<Rational>>::operator()(FunctionCallStringNode<Mat
 template<>
 Matrix<Rational> Solver<Matrix<Rational>>::operator()(NoFencesFunctionCallNode<Matrix<Rational>> const& op) const
 {
-    AddDependency(op.name);
-
-    Matrix<Rational> res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>
@@ -2608,10 +2596,7 @@ Matrix<Complex> Solver<Matrix<Complex>>::operator()(FunctionCallStringNode<Matri
 template<>
 Matrix<Complex> Solver<Matrix<Complex>>::operator()(NoFencesFunctionCallNode<Matrix<Complex>> const& op) const
 {
-    AddDependency(op.name);
-
-    Matrix<Complex> res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>
@@ -2953,10 +2938,7 @@ Vector<Real> Solver<Vector<Real>>::operator()(FunctionCallStringNode<Vector<Real
 template<>
 Vector<Real> Solver<Vector<Real>>::operator()(NoFencesFunctionCallNode<Vector<Real>> const& op) const
 {
-    AddDependency(op.name);
-
-    Vector<Real> res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>
@@ -3012,10 +2994,7 @@ Vector<Rational> Solver<Vector<Rational>>::operator()(FunctionCallStringNode<Vec
 template<>
 Vector<Rational> Solver<Vector<Rational>>::operator()(NoFencesFunctionCallNode<Vector<Rational>> const& op) const
 {
-    AddDependency(op.name);
-
-    Vector<Rational> res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>
@@ -3071,10 +3050,7 @@ Vector<Complex> Solver<Vector<Complex>>::operator()(FunctionCallStringNode<Vecto
 template<>
 Vector<Complex> Solver<Vector<Complex>>::operator()(NoFencesFunctionCallNode<Vector<Complex>> const& op) const
 {
-    AddDependency(op.name);
-
-    Vector<Complex> res;
-    return res;
+    return NoFencesFunctionCall(op);
 }
 
 template<>

@@ -49,14 +49,15 @@ Expression<Integer>::Expression(LogicalId id, std::u32string& expr, Solver<Integ
 
     if (solver->default_notation == 16)
     {
-        unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | postfix_operation | implicit_mul | function_call | function_call_string |
-            no_fences_function_call | number | identifier | implicit_string_mul | unary_operation | module | '(' > expression > ')');
+        unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | postfix_operation | implicit_mul | function_call | 
+            function_call_string | no_fences_function_call | number | identifier | implicit_string_mul | unary_operation | module | 
+            '(' > expression > ')');
     }
     else
     {
-        unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul | postfix_operation |
-            implicit_string_mul | implicit_mul | number | function_call | function_call_string | identifier |
-            no_fences_function_call | unary_operation | module | '(' > expression > ')');
+        unary = recursion_guard >> (loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul | 
+            postfix_operation | implicit_string_mul | implicit_mul | number | function_call | function_call_string | no_fences_function_call |
+            identifier | unary_operation | module | '(' > expression > ')');
     }
     
     if (solver->default_notation == 16)	
@@ -471,8 +472,8 @@ Expression<yutovo_calculator::Rational>::Expression(LogicalId id, std::u32string
 
     unary = recursion_guard >> (hold[derivative_at_point] | hold[evaluate_at_point] | hold[limit_at_point] | definite_integral | 
         loop | for_loop | if_expression | array | compare | implicit_function_mul | implicit_post_function_mul | implicit_div_mul | 
-        implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number | function_call | identifier | 
-        no_fences_function_call | unary_operation | module | '(' > expression > ')');
+        implicit_string_mul | implicit_fraction_mul | mixed_division | implicit_mul | number | function_call | no_fences_function_call | 
+        identifier | unary_operation | module | '(' > expression > ')');
 
     on_success(unary, bind(&LeaveRecursionDepth, ref(recursion_depth)));
     
