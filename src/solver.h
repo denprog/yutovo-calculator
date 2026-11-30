@@ -2436,6 +2436,14 @@ struct Solver : public boost::static_visitor<Number>
             if (op.array.empty())
                 throw MathException(op.id, IncorrectOperation, op.pos, 1, op.line);
 
+            //a single operand is a parenthesized vector, not a wrapping group: ((a,b)) is the same vector as (a,b)
+            if (op.array.size() == 1)
+            {
+                Number value = (*this)(op.array.front());
+                if (!value.IsEmpty())
+                    return value;
+            }
+
             //a literal builds a column vector: every operand contributes exactly one element
             Number res;
             for (auto& operand : op.array)

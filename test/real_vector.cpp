@@ -70,6 +70,19 @@ TEST_F(CalcTestVectorReal, arithmetic2)
     ASSERT_TRUE(res.ToStdString(3, 3) == "(0.5E+0,1.E+0,1.5E+0)") << res.ToStdString(3, 3);
 }
 
+//A division typed in the editor serializes with extra brackets around the operands: ((a,b))/(c)
+TEST_F(CalcTestVectorReal, division_by_number1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"((6,8))/(2);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(3.E+0,4.E+0)") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"((6),(8))/(2);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(3.E+0,4.E+0)") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"((6,8))/((2));");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(3.E+0,4.E+0)") << res.ToStdString(3, 3);
+    //a vector divided by a multi-element vector has no meaning
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"((6,8))/(2,4);"), yutovo_calculator::MathException);
+}
+
 TEST_F(CalcTestVectorReal, arithmetic3)
 {
     //the product of two multi-element vectors is the dot product
@@ -136,6 +149,17 @@ TEST_F(CalcTestVectorReal, normalize1)
     res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"norm(normalize((3,4)));");
     ASSERT_TRUE(res.ToStdString(3, 3) == "(1.E+0)") << res.ToStdString(3, 3);
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"normalize((0,0));"), yutovo_calculator::MathException);
+}
+
+//The normalization of a vector with fractional elements typed as divisions
+TEST_F(CalcTestVectorReal, normalize_fractional)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"normalize(((3)/(4),(4)/(5)));");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(0.684E+0,0.73E+0)") << res.ToStdString(3, 3);
+    //the elements divided by a variable vector keep the exact spelling of the definition
+    parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"a=((3)/(4),(4)/(5));");
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"normalize(a);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(0.684E+0,0.73E+0)") << res.ToStdString(3, 3);
 }
 
 TEST_F(CalcTestVectorReal, sign1)

@@ -37,6 +37,15 @@ TEST_F(CalcTestVectorComplex, arithmetic1)
     ASSERT_TRUE(res.ToStdString(3, 3) == "(2.E+0+i*2.E+0,2.E+0)") << res.ToStdString(3, 3);
 }
 
+//A division typed in the editor serializes with extra brackets around the operands: ((a,b))/(c)
+TEST_F(CalcTestVectorComplex, division_by_number_complex)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"((6,8*i))/(2);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(3.E+0,i*4.E+0)") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"((1+i,1-i))/(2);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(0.5E+0+i*0.5E+0,0.5E+0+i*-0.5E+0)") << res.ToStdString(3, 3);
+}
+
 TEST_F(CalcTestVectorComplex, dot_complex)
 {
     auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"dot((1+i,1-i),(1-i,1+i));");
@@ -66,6 +75,13 @@ TEST_F(CalcTestVectorComplex, normalize_complex)
 {
     auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"normalize((3,4*i));");
     ASSERT_TRUE(res.ToStdString(3, 3) == "(0.6E+0,i*0.8E+0)") << res.ToStdString(3, 3);
+}
+
+//The normalization of a vector with fractional elements: the length goes through the real square root
+TEST_F(CalcTestVectorComplex, normalize_fractional_complex)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"normalize(((3)/(4),(4)/(5)));");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "(0.684E+0,0.73E+0)") << res.ToStdString(3, 3);
 }
 
 TEST_F(CalcTestVectorComplex, sign_complex)
