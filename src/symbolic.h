@@ -481,9 +481,8 @@ public:
         //a bounded non-convergent result (e.g. sin(x) at infinity) has no limit value
         if (res.expr->type == giac::_SYMB && res.expr->_SYMBptr->sommet == giac::at_bounded_function)
             return Symbolic<Number>(expr.precision, std::string("nan"));
-        //unsigned infinity means the two-sided limit does not exist — the same value the numeric parsers return
         if (*res.expr == giac::unsigned_inf)
-            return Symbolic<Number>(expr.precision, std::string("nan"));
+            return Symbolic<Number>(expr.precision, std::u32string(U"∞"));
         return res;
     }
 

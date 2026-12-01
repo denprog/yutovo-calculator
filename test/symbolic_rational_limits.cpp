@@ -296,11 +296,18 @@ TEST_F(CalcTestSymbolicRational, limit_negative1)
     ASSERT_TRUE(res.ToStdString(10) == "-1/2") << res.ToStdString(10);
 }
 
-TEST_F(CalcTestSymbolicRational, limit_nan1)
+TEST_F(CalcTestSymbolicRational, limit_unsigned1)
 {
-    //the two-sided limit of 1/x at 0 does not exist: unsigned infinity prints as nan
-    Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(1/x, [x=0]);");
-    ASSERT_TRUE(res.ToStdString(10) == "nan") << res.ToStdString(10);
+    //the two-sided limit of 1/x at 0 runs to +infinity from the right and to -infinity from the left:
+    //unsigned infinity prints as infinity
+    Symbolic<Rational> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(1/x, [x=0], 1);");
+    ASSERT_TRUE(res.ToStdString(10) == "∞") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"limit(1/x, [x=0], -1);");
+    ASSERT_TRUE(res.ToStdString(10) == "-∞") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"limit(1/x, [x=0]);");
+    ASSERT_TRUE(res.ToStdString(10) == "∞") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"limit((x+1)/(x), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(10) == "∞") << res.ToStdString(10);
 }
 
 TEST_F(CalcTestSymbolicRational, limit_parameter1)
