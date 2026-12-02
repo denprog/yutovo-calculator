@@ -103,6 +103,108 @@ giac::gen ParseGen(const std::string& str, const giac::context* ctx)
     return ParseGen(str.c_str(), ctx);
 }
 
+//Translates calculator function names giac does not know
+std::string TranslateGiacFunctionNames(const std::string& expression)
+{
+    //names with a direct giac counterpart
+    static const std::map<std::string, std::string> renames =
+        {
+            {"tg", "tan"},
+            {"arcsin", "asin"},
+            {"arccos", "acos"},
+            {"arctg", "atan"},
+            {"arctan", "atan"},
+            {"sh", "sinh"},
+            {"ch", "cosh"},
+            {"th", "tanh"},
+            {"arsh", "asinh"},
+            {"arsinh", "asinh"},
+            {"arch", "acosh"},
+            {"arcosh", "acosh"},
+            {"arth", "atanh"},
+            {"artanh", "atanh"},
+            {"lg", "log10"}
+        };
+    //names rewritten through the same identities the numeric functions use
+    static const std::map<std::string, std::string> rewrites = 
+        {
+            {"ctg", "(1/tan("},
+            {"cot", "(1/tan("},
+            {"sec", "(1/cos("},
+            {"cosec", "(1/sin("},
+            {"csc", "(1/sin("},
+            {"arcctg", "(pi/2-atan("},
+            {"arccot", "(pi/2-atan("},
+            {"arcsec", "acos(1/("},
+            {"arccosec", "asin(1/("},
+            {"arccsc", "asin(1/("},
+            {"cth", "(1/tanh("},
+            {"coth", "(1/tanh("},
+            {"sch", "(1/cosh("},
+            {"sech", "(1/cosh("},
+            {"csch", "(1/sinh("},
+            {"cosech", "(1/sinh("},
+            {"arcth", "atanh(1/("},
+            {"arcoth", "atanh(1/("},
+            {"arsch", "acosh(1/("},
+            {"arsech", "acosh(1/("},
+            {"arcsch", "asinh(1/("},
+            {"arcosech", "asinh(1/("}
+        };
+    std::string result;
+    result.reserve(expression.size());
+    //one flag per open bracket: whether its close bracket must close the inserted wrapper
+    std::vector<bool> wrapped;
+    size_t index = 0;
+    while (index < expression.size())
+    {
+        unsigned char symbol = static_cast<unsigned char>(expression[index]);
+        if (!(std::isalpha(symbol) || symbol == '_' || symbol >= 0x80))
+        {
+            if (expression[index] == '(')
+            {
+                wrapped.push_back(false);
+            }
+            else if (expression[index] == ')' && !wrapped.empty())
+            {
+                if (wrapped.back())
+                    result += ')';
+                wrapped.pop_back();
+            }
+            result += expression[index];
+            ++index;
+            continue;
+        }
+        size_t start = index;
+        while (index < expression.size())
+        {
+            unsigned char part = static_cast<unsigned char>(expression[index]);
+            if (std::isalnum(part) || part == '_' || part >= 0x80)
+                ++index;
+            else
+                break;
+        }
+        std::string name = expression.substr(start, index - start);
+        size_t next = index;
+        while (next < expression.size() && expression[next] == ' ')
+            ++next;
+        auto rewrite = rewrites.find(name);
+        if (next < expression.size() && expression[next] == '(' && rewrite != rewrites.end())
+        {
+            result += rewrite->second;
+            wrapped.push_back(true);
+            index = next + 1;
+            continue;
+        }
+        auto rename = renames.find(name);
+        if (next < expression.size() && expression[next] == '(' && rename != renames.end())
+            result += rename->second;
+        else
+            result += name;
+    }
+    return result;
+}
+
 giac::gen NumberToGiac(const Real& value)
 {
     mpfr_t r;
@@ -893,7 +995,8 @@ int FunctionSortRank(const std::string& text)
             "sin", "cos", "tan", "tg", "cot", "ctg", "sec", "csc", "cosec",
             "sinh", "sh", "cosh", "ch", "tanh", "th", "coth", "cth", "sech", "sch", "csch", "cosech",
             "asin", "acos", "atan", "arctg", "arctan", "acot", "arcctg", "arccot", "asec", "arcsec", "acsc", "arccsc", "arccosec",
-            "asinh", "arsinh", "arcsinh", "acosh", "arcosh", "arccosh", "atanh", "artanh", "arctanh", "acoth", "arcoth", "arccoth", "asech", "arsech", "arcsech", "acsch", "arcsch", "arcosech"
+            "asinh", "arsinh", "arcsinh", "acosh", "arcosh", "arccosh", "atanh", "artanh", "arctanh", "acoth", "arcoth", "arccoth", 
+            "asech", "arsech", "arcsech", "acsch", "arcsch", "arcosech"
         };
     std::string name = text;
     size_t paren = name.find('(');

@@ -52,6 +52,13 @@ TEST_F(CalcTestReal, definite_integral4)
     ASSERT_TRUE(res.ToStdString(10, 10) == "0.6931471806E+0") << res.ToStdString(10, 10);
 }
 
+TEST_F(CalcTestReal, definite_integral_tg)
+{
+    //the integral of the tangent: -ln(cos(x)) from 0 to 1 = 0.6156264704 (the name tg is translated for giac)
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"definite_integral(0,1,tg(x),x);", 10);
+    ASSERT_TRUE(res.ToStdString(10, 10) == "0.6156264704E+0") << res.ToStdString(10, 10);
+}
+
 TEST_F(CalcTestReal, definite_integral5)
 {
     auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"definite_integral(0,100,x,x);", 10);

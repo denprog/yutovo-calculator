@@ -72,6 +72,13 @@ TEST_F(CalcTestComplex, limit_classic1)
     ASSERT_TRUE(res == parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"3;")) << res.ToStdString(3, 3);
 }
 
+TEST_F(CalcTestComplex, limit_classic1_tg_ratio)
+{
+    //the ratio of the sine and the tangent: sin(5x)/tg(2x) -> 5/2 (the name tg is translated for giac)
+    Complex res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit((sin(5*x))/(tg(2*x)), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "2.5E+0") << res.ToStdString(3, 3);
+}
+
 TEST_F(CalcTestComplex, limit_classic2)
 {
     //the difference quotient of x^3 at 2

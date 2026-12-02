@@ -718,6 +718,7 @@ struct Solver : public boost::static_visitor<Number>
                 //giac knows only i as the imaginary unit
                 if (im == U"j")
                     expression_str = ReplaceImaginaryUnit(expression_str, 'j', 'i');
+                expression_str = TranslateGiacFunctionNames(expression_str);
 
                 giac::gen lower_gen = ParseGen(ToBasicString(lower_str), &ctx);
                 giac::gen upper_gen = ParseGen(ToBasicString(upper_str), &ctx);
@@ -1017,7 +1018,7 @@ struct Solver : public boost::static_visitor<Number>
         giac::context ctx;
         if constexpr (!std::is_same_v<Number, Rational>)
             giac::decimal_digits(std::max(1, precision + 1), &ctx);
-        giac::gen expr_gen = ParseGen(ToBasicString(expression_str), &ctx);
+        giac::gen expr_gen = ParseGen(TranslateGiacFunctionNames(ToBasicString(expression_str)), &ctx);
 
         //iterated limits: the variables are applied from the last one to the first one, so the first variable
         //is the outermost limit and owns the requested direction
@@ -1899,7 +1900,7 @@ struct Solver : public boost::static_visitor<Number>
         giac::context ctx;
         if constexpr (!std::is_same_v<Number, Rational>)
             giac::decimal_digits(std::max(1, precision + 1), &ctx);
-        giac::gen expr_gen = ParseGen(ToBasicString(expression_str), &ctx);
+        giac::gen expr_gen = ParseGen(TranslateGiacFunctionNames(ToBasicString(expression_str)), &ctx);
         giac::identificateur var_id(ToBasicString(variable));
         giac::gen var_gen(var_id);
         giac::gen value_gen = NumberToGiac(value);
@@ -1920,7 +1921,7 @@ struct Solver : public boost::static_visitor<Number>
         giac::context ctx;
         if constexpr (!std::is_same_v<Number, Rational>)
             giac::decimal_digits(std::max(1, precision + 1), &ctx);
-        giac::gen expr_gen = ParseGen(ToBasicString(expression_str), &ctx);
+        giac::gen expr_gen = ParseGen(TranslateGiacFunctionNames(ToBasicString(expression_str)), &ctx);
 
         auto var_iter = variables.begin();
         giac::identificateur first_var_id(ToBasicString(var_iter->name));

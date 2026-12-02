@@ -230,7 +230,7 @@ TEST_F(CalcTestReal, limit_classic4)
 
 TEST_F(CalcTestReal, limit_classic5)
 {
-    //the first remarkable limit for the tangent (computed through the numerical fallback: giac does not know tg)
+    //the first remarkable limit for the tangent (the name tg is translated for giac)
     Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(tg(x)/x, [x=0]);");
     ASSERT_TRUE(res.ToStdString(3, 3) == "1.E+0") << res.ToStdString(3, 3);
 }
@@ -277,6 +277,36 @@ TEST_F(CalcTestReal, limit_classic11)
     //the second remarkable limit at zero: (1+x)^(1/x) -> e = 2.718281828459045
     Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(pow(1+x, 1/x), [x=0]);");
     ASSERT_TRUE(res.ToStdString(3, 3) == "2.718E+0") << res.ToStdString(3, 3);
+}
+
+TEST_F(CalcTestReal, limit_classic12_tg_ratio)
+{
+    //the ratio of the sine and the tangent: sin(5x)/tg(2x) -> 5/2 (giac does not know tg - the name must be translated)
+    Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit((sin(5*x))/(tg(2*x)), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "2.5E+0") << res.ToStdString(3, 3);
+}
+
+TEST_F(CalcTestReal, limit_classic12_tg_product)
+{
+    //the product x*cth(x) -> 1 (cth ~ 1/x); an unknown-to-giac name must not silently kill the vanishing factor
+    Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(x*cth(x), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "1.E+0") << res.ToStdString(3, 3);
+}
+
+TEST_F(CalcTestReal, limit_classic12_ctg_cosec)
+{
+    //the cotangent and the cosec equivalents: x*ctg(x) -> 1, x*cosec(x) -> 1
+    Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(x*ctg(x), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "1.E+0") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"limit(x*cosec(x), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "1.E+0") << res.ToStdString(3, 3);
+}
+
+TEST_F(CalcTestReal, limit_classic12_sh_arcsin)
+{
+    //the hyperbolic sine and arcsin names: sh(2*x)/arcsin(x) -> 2
+    Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(sh(2*x)/arcsin(x), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "2.E+0") << res.ToStdString(3, 3);
 }
 
 TEST_F(CalcTestReal, limit_classic12)

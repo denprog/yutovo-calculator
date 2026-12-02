@@ -40,6 +40,13 @@ TEST_F(CalcTestReal, derivative_at_point3)
     ASSERT_TRUE(res == parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"1;")) << res.ToStdString(3, 3);
 }
 
+TEST_F(CalcTestReal, derivative_at_point_tg)
+{
+    //the derivative of the tangent at 1: 1/cos^2(1) = 3.425518820814762 (the name tg is translated for giac)
+    Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(tg(x), [x=1]);");
+    ASSERT_TRUE(res.ToStdString(3, 3) == "3.426E+0") << res.ToStdString(3, 3);
+}
+
 TEST_F(CalcTestReal, derivative_at_point4)
 {
     Real res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"derivative(pow(x,2), [y=3]);");

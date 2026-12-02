@@ -631,6 +631,8 @@ std::string MatrixToRoundBrackets(const std::string& matrix_text);
 giac::gen ParseGen(const char* str, const giac::context* ctx);
 giac::gen ParseGen(const std::string& str, const giac::context* ctx);
 
+std::string TranslateGiacFunctionNames(const std::string& expression);
+
 //Replaces a standalone imaginary unit character (not part of a longer identifier) with another one
 inline std::string ReplaceImaginaryUnit(const std::string& str, char from_unit, char to_unit)
 {

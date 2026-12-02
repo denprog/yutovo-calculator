@@ -62,6 +62,24 @@ ExpressionNode(const DerivativeAtPointNode<Number>& node)
 }
 ```
 
+### Brace-initialized maps and sets
+When a `std::map`, `std::set`, or a similar associative container is initialized with a brace list, put **each element on its own line** — do not pack several elements per line:
+```cpp
+// CORRECT
+static const std::map<std::string, std::string> renames =
+    {
+        {"tg", "tan"},
+        {"arcsin", "asin"},
+        {"arccos", "acos"}
+    };
+
+// WRONG
+static const std::map<std::string, std::string> renames =
+    {
+        {"tg", "tan"}, {"arcsin", "asin"}, {"arccos", "acos"}
+    };
+```
+
 ### Naming
 Avoid abbreviations in identifiers; use full words. For example, prefer `Context` over `Ctx`, `Symbols` over `Syms`, etc.
 
@@ -165,3 +183,37 @@ Use the number of **physical** cores for `-j` (`lscpu -p=Core,Socket | grep -v '
 
 ### Test runtime
 Running the full `yutovo-editor_tests` suite takes approximately **25 minutes** (symbolic tests are particularly slow due to WebSocket solver round-trips).
+
+## Editor Test Patterns
+
+### Entering expressions in code blocks
+Do **not** put operators inside `InsertString`:
+```cpp
+// WRONG
+ document.InsertString("x+1", true);
+
+// CORRECT
+ document.InsertString("x", true);
+ document.InsertPlus(true);
+ document.InsertString("1", true);
+```
+
+Use dedicated insert methods for operators:
+- `InsertPlus(true)` / `InsertMinus(true)`
+- `InsertMultiply(true)` / `InsertDivision(true)`
+- `InsertPower(true)` — wraps the preceding string element into the base automatically; caret moves to exponent.
+- `InsertOpenRoundBracket(true)` / `InsertCloseRoundBracket(true)`
+- `InsertComma(true)`
+- `InsertAssignment(true)` — the `:=` element; this is also the `=` of a for/if head and block statement (`for(i=1,...)`, `(u=u+i)`), its parser string is the plain `=`.
+- `InsertEqual(true)` / `InsertGreater(true)` / `InsertLess(true)` / `InsertGreaterEqual(true)` / `InsertLessEqual(true)` / `InsertNotEqual(true)` — the comparison elements; never type `"="`, `"<"`, `">"`, `"<="`, `">="`, `"<>"` as strings: the elements display the single signs `= > < ⩾ ⩽ ≠` (the equal comparison draws its `=` bold - `Equal::Rescale`; U+2A7E/U+2A7D/U+2260) and emit the parenthesized calculator form `(a==b)`, `(a<=b)` in `ToParserString`, so string-typed signs produce a different `ToText`/`ToHtml` and a different document structure.
+- A comma or a closing bracket typed in the right part of an assignment or a comparison automatically goes into the containing row (the argument separator of the enclosing `if`/`for`/call), so tests type `for`/`if` heads left-to-right without extra caret moves; the same applies to the wrap of a new statement element: it never crosses an unclosed bracket or a comma of the same argument list.
+
+### Power behavior
+`InsertPower(true)` after a string moves that string into the base and places the caret in the exponent.
+Example:
+```cpp
+document.InsertString("x", true);
+document.InsertPower(true);
+document.InsertString("2", true);
+// Parser text: pow(x,2)
+```
