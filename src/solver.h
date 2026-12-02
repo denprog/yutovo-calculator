@@ -1256,7 +1256,24 @@ struct Solver : public boost::static_visitor<Number>
                 unicode::space_type space;
                 if (!phrase_parse(iter, end, expression, space, function_expr))
                     throw MathException(IncorrectOperation);
-                Number result = (*this)(function_expr);
+                //the limit variables shadow same-named user variables inside the limited expression:
+                //each of them is bound to its own identifier, not to the user's value
+                for (const auto& variable : op.variables)
+                {
+                    Number v = Number(precision, variable.name);
+                    PushTempVariable(variable.name, v);
+                }
+                Number result;
+                try
+                {
+                    result = (*this)(function_expr);
+                }
+                catch (...)
+                {
+                    PopTempVariables(op.variables.size());
+                    throw;
+                }
+                PopTempVariables(op.variables.size());
 
                 Number direction_value = (*this)(op.direction);
                 Number zero_direction(precision, U"0");
@@ -2964,9 +2981,8 @@ struct Solver : public boost::static_visitor<Number>
                 symbols->functions.insert(symbols->functions.begin() + j, func);
         }
 
-        //parse for adding dependencies
-        Number arg;
-        arg = 1;
+        //parse for adding dependencies; the arguments are bound to the value 1: an int assignment on Array would call the precision constructor of the element and bind them to 0, killing every division by an argument already at the declaration
+        Number arg(precision, 1);
         for (IdentifierNodesIter iter = func.arguments.begin(); iter != func.arguments.end(); ++iter)
             PushTempVariable(iter->name, arg);
         (*this)(func.return_expression);

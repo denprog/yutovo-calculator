@@ -202,6 +202,13 @@ TEST_F(CalcTestSymbolicReal, limit_classic1)
     ASSERT_TRUE(res.ToStdString(10) == "5.") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicReal, limit_classic1_tg_ratio)
+{
+    //the ratio of the sine and the tangent: sin(5x)/tg(2x) -> 5/2
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(sin(5*x)/tg(2*x), [x=0]);");
+    ASSERT_TRUE(res.ToStdString(10) == "2.5") << res.ToStdString(10);
+}
+
 TEST_F(CalcTestSymbolicReal, limit_classic2)
 {
     //the equivalence 1-cos(x) ~ x^2/2 (exact constants are printed in the decimal Real style)
@@ -382,6 +389,33 @@ TEST_F(CalcTestSymbolicReal, limit_negative1)
     //a negative finite result
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"limit(-sin(x)/x, [x=0]);");
     ASSERT_TRUE(res.ToStdString(10) == "-1.") << res.ToStdString(10);
+}
+
+TEST_F(CalcTestSymbolicReal, limit_variable_shadows_user1)
+{
+    //the limit variable shadows a user variable of the same name
+    parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"n=100000000;");
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"limit(pow(n,2), [n=∞]);");
+    ASSERT_TRUE(res.ToStdString(10) == "∞") << res.ToStdString(10);
+
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"limit(-pow(n,2), [n=∞]);");
+    ASSERT_TRUE(res.ToStdString(10) == "-∞") << res.ToStdString(10);
+
+    //a finite point of the same kind: the limit is taken along the variable, not substituted
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"limit((pow(n,2)-1)/(n-1), [n=1]);");
+    ASSERT_TRUE(res.ToStdString(10) == "2.") << res.ToStdString(10);
+}
+
+TEST_F(CalcTestSymbolicReal, limit_variable_shadows_user2)
+{
+    //other user variables stay visible in the limited expression
+    parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"a=2;");
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"limit(a*sin(x)/x, [x=0]);");
+    ASSERT_TRUE(res.ToStdString(10) == "2.") << res.ToStdString(10);
+
+    //the shadowing dies with the limit: the user variable keeps its value afterwards
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"a;");
+    ASSERT_TRUE(res.ToStdString(10) == "2.") << res.ToStdString(10);
 }
 
 }

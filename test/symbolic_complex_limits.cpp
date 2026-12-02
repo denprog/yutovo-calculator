@@ -264,4 +264,15 @@ TEST_F(CalcTestSymbolicComplex, limit_parameter1)
     ASSERT_TRUE(res.ToStdString(10) == "a") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicComplex, limit_variable_shadows_user1)
+{
+    //the limit variable shadows a user variable of the same name
+    parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"n=100000000;");
+    Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"limit(pow(n,2), [n=∞]);");
+    ASSERT_TRUE(res.ToStdString(10) == "∞") << res.ToStdString(10);
+
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"limit(-pow(n,2), [n=∞]);");
+    ASSERT_TRUE(res.ToStdString(10) == "-∞") << res.ToStdString(10);
+}
+
 }
