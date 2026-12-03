@@ -26,7 +26,7 @@ public:
     {
     }
 
-    Vector(int precision)
+    explicit Vector(int precision)
     {
         numbers.emplace_back(precision);
     }
@@ -65,13 +65,6 @@ public:
     {
         numbers.clear();
         numbers.push_back(num);
-        return *this;
-    }
-
-    Vector<Number>& operator=(const int num)
-    {
-        numbers.clear();
-        numbers.emplace_back(num);
         return *this;
     }
 

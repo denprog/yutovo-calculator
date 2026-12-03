@@ -268,4 +268,17 @@ TEST_F(CalcTestArrayReal, graph_bar6)
     ASSERT_TRUE(res.ToStdString(3, 3) == "[0.5E+0,2.5E+0,0.E+0,1.E+0,2.E+0,0.E+0,0.E+0]") << res.ToStdString(3, 3);
 }
 
+TEST_F(CalcTestArrayReal, graph16)
+{
+    //a graph through a user function with a pole
+    yutovo_calculator::ParserContext parser_context;
+    parser_context.Init(1000);
+    parser.Parse(LogicalId{0, 0, 1}, U"f(x)=(1)/(pow(x,2));", &parser_context);
+    auto res = parser.Parse(LogicalId{0, 0, 2}, U"graph_line(f(x),x,-1,10,-1,10,400);", &parser_context);
+    std::string str = res.ToStdString(3, 3);
+    ASSERT_TRUE(str.substr(0, 60) == "[-1.E+0,10.E+0,-1.E+0,10.E+0,-1.E+0,1.E+0,-0.973E+0,1.057E+0") << str;
+    //the branches of the pole run off through the gap with a break between them
+    ASSERT_TRUE(str.find("-0.01E+0,1.E+4,-0.01E+0,NAN,0.00375E+0,7.111E+4") != std::string::npos) << str;
+}
+
 }

@@ -80,7 +80,7 @@ public:
     {
     }
 
-    Array(int precision)
+    explicit Array(int precision)
     {
         numbers.emplace_back(precision);
     }
@@ -138,20 +138,6 @@ public:
     {
         numbers.clear();
         numbers.push_back(num);
-        return *this;
-    }
-
-    Array<Number>& operator=(const int num)
-    {
-        numbers.clear();
-        numbers.emplace_back(num);
-        return *this;
-    }
-
-    Array<Number>& operator=(const double num)
-    {
-        numbers.clear();
-        numbers.emplace_back(num);
         return *this;
     }
 

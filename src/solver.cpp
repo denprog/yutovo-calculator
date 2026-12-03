@@ -105,8 +105,8 @@ Array<Real> Solver<Array<Real>>::operator()(LineGraphNode<Array<Real>> const& op
     Array<Real> y, _y;
     Array<Real> x_mid;
     Array<Real> x_quarter, y_quarter;
-    Array<Real> y_zero = 0;
-    Array<Real> y_prev = 0;
+    Array<Real> y_zero(64, 0);
+    Array<Real> y_prev(64, 0);
 
     auto is_increasing = 
         [&]()

@@ -26,7 +26,7 @@ public:
     {
     }
 
-    Matrix(int precision)
+    explicit Matrix(int precision)
     {
         rows = 1;
         columns = 1;
@@ -77,15 +77,6 @@ public:
     {
         numbers.clear();
         numbers.push_back(num);
-        rows = 1;
-        columns = 1;
-        return *this;
-    }
-
-    Matrix<Number>& operator=(const int num)
-    {
-        numbers.clear();
-        numbers.emplace_back(num);
         rows = 1;
         columns = 1;
         return *this;
