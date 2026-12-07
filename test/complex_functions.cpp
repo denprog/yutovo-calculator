@@ -24,6 +24,19 @@ TEST_F(CalcTestComplex, functions1)
     ASSERT_TRUE(res == "1.629E+0+i*0.197E+0") << res;
 }
 
+TEST_F(CalcTestComplex, log_natural1)
+{
+    //in the non-Russian locales a single-argument log is the natural logarithm
+    std::string res = parser.Parse(LogicalId{0, 0, 1}, U"log(i);").ToStdString(3, 3);
+    ASSERT_TRUE(res == "i*1.571E+0") << res;
+    res = parser.Parse(LogicalId{0, 0, 1}, U"log(5+i);").ToStdString(3, 3);
+    ASSERT_TRUE(res == "1.629E+0+i*0.197E+0") << res;
+
+    //in the Russian locale log requires a base
+    parser.SetLocale(Language::Russian);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"log(i);"), yutovo_calculator::SyntaxException);
+}
+
 TEST_F(CalcTestComplex, functions2)
 {
     std::string res = parser.Parse(LogicalId{0, 0, 1}, U"pow(i,2);").ToStdString(3, 3);

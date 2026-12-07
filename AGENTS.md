@@ -26,6 +26,8 @@ Never leave two blank lines in a row — use at most one blank line between defi
 
 Comments that precede a function, method, or class (header/descriptive comments above the definition) start with a capital letter, e.g. `//The shared body of the identifier resolution for the vector parsers`. Comments inside a function body start with a lowercase letter, e.g. `//a zero column makes the determinant zero`.
 
+Function definitions in a .cpp file must follow exactly the same order as their declarations in the corresponding header.
+
 For constructors, place the colon of the initializer list on the same line as the constructor signature. Put each initializer/base on its own line with a normal 4-space indent, and place the opening brace on its own line:
 ```cpp
 // CORRECT

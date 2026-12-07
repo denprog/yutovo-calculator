@@ -45,6 +45,24 @@ TEST_F(CalcTestReal, functions1)
     ASSERT_TRUE(r.ToStdString(3, 3) == parser.Parse(LogicalId{0, 0, 1}, U"2.E+0;").ToStdString(3, 3)) << r.ToStdString(3, 3);
 }
 
+TEST_F(CalcTestReal, log_natural1)
+{
+    //in the non-Russian locales a single-argument log is the natural logarithm
+    Real r = parser.Parse(LogicalId{0, 0, 1}, U"log(4);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == parser.Parse(LogicalId{0, 0, 1}, U"1.386E+0;").ToStdString(3, 3)) << r.ToStdString(3, 3);
+
+    r = parser.Parse(LogicalId{0, 0, 1}, U"log(2, 4);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == parser.Parse(LogicalId{0, 0, 1}, U"2.0E+0;").ToStdString(3, 3)) << r.ToStdString(3, 3);
+
+    //in the Russian locale log requires a base, ln stays the natural logarithm
+    parser.SetLocale(Language::Russian);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"log(4);"), yutovo_calculator::SyntaxException);
+    r = parser.Parse(LogicalId{0, 0, 1}, U"ln(4);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == parser.Parse(LogicalId{0, 0, 1}, U"1.386E+0;").ToStdString(3, 3)) << r.ToStdString(3, 3);
+    r = parser.Parse(LogicalId{0, 0, 1}, U"log(2, 4);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == parser.Parse(LogicalId{0, 0, 1}, U"2.0E+0;").ToStdString(3, 3)) << r.ToStdString(3, 3);
+}
+
 TEST_F(CalcTestReal, functions2)
 {
     Real res = parser.Parse(LogicalId{0, 0, 1}, U"rad(pi/2);", AngleMeasure::Radian, AngleMeasure::Degree);

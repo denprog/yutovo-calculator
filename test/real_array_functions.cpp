@@ -42,6 +42,19 @@ TEST_F(CalcTestArrayReal, functions_log_base1)
     ASSERT_TRUE(r.ToStdString(3, 3) == "[3.E+0,4.E+0]") << r.ToStdString(3, 3);
 }
 
+TEST_F(CalcTestArrayReal, log_natural1)
+{
+    //in the non-Russian locales a single-argument log is the natural logarithm
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"log([8,1]);", 3);
+    ASSERT_TRUE(r.ToStdString(3, 3) == parser.Parse(LogicalId{0, 0, 1}, U"[2.079,0];", 3).ToStdString(3, 3)) << r.ToStdString(3, 3);
+
+    //in the Russian locale log requires a base
+    parser.SetLocale(Language::Russian);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 1}, U"log([8,1]);", 3), yutovo_calculator::SyntaxException);
+    r = parser.Parse(LogicalId{0, 0, 1}, U"log:[2,2],([8,16]);", 3);
+    ASSERT_TRUE(r.ToStdString(3, 3) == "[3.E+0,4.E+0]") << r.ToStdString(3, 3);
+}
+
 TEST_F(CalcTestArrayReal, functions4)
 {
     auto r = parser.Parse(LogicalId{0, 0, 1}, U"[abs(-2.3),abs(2.3)];", 3);

@@ -306,6 +306,17 @@ TEST_F(CalcTestSymbolicComplex, ln_english)
         R"r({"type":47,"elements":[{"type":7,"elements":[{"type":8,"elements":"log"},{"type":19,"symbol":"("},{"type":8,"elements":"x"},{"type":20,"symbol":")"}]}]})r" ) << res.ToJson(10);
 }
 
+TEST_F(CalcTestSymbolicComplex, log_natural1)
+{
+    //in the non-Russian locales a single-argument log is the natural logarithm
+    Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(x);");
+    ASSERT_TRUE(res.ToStdString(10) == "log(x)") << res.ToStdString(10);
+
+    //in the Russian locale log requires a base
+    parser.SetLocale(Language::Russian);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(x);"), yutovo_calculator::SyntaxException);
+}
+
 TEST_F(CalcTestSymbolicComplex, log_change_of_base_russian)
 {
     Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(2,4);");

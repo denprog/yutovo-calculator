@@ -507,11 +507,14 @@ struct Solver : public boost::static_visitor<Number>
                 BuiltinFunction* func = FindBuiltinFunction(op.name.name);
                 if (func)
                 {
+                    if (op.name.name == U"log" && op.arguments.size() == 1 && language != Language::Russian)
+                        return NaturalLog(op);
                     try
                     {
                         auto u = std::get<typename SolverSymbols<Number>::UnaryFunction>(*func);
                         if (op.arguments.size() != 1)
-                            throw SyntaxException(op.id, WrongArgumentsCount, U"Wrong arguments count in '" + op.name.name + U"'", op.pos, CallSize(op), op.line);
+                            throw SyntaxException(op.id, WrongArgumentsCount, U"Wrong arguments count in '" + op.name.name + U"'", op.pos, 
+                                CallSize(op), op.line);
                         ExpressionNodesIter iter = op.arguments.begin();
                         Number arg = (*this)(*iter);
                         return (*u)(arg);
@@ -3585,6 +3588,7 @@ public:
     ParserContext* parser_context = nullptr;
 
     mutable std::u32string im;
+    mutable Language language = Language::English;
     mutable int res_pos = 0;
 
 private:
@@ -3785,6 +3789,39 @@ private:
         return false;
     }
 
+    Number NaturalLog(FunctionCallNode<Number> const& op) const
+    {
+        BuiltinFunction* ln_func = FindBuiltinFunction(U"ln");
+        if (ln_func)
+        {
+            try
+            {
+                UnaryFunction u = std::get<UnaryFunction>(*ln_func);
+                ExpressionNodesIter iter = op.arguments.begin();
+                return (*u)((*this)(*iter));
+            }
+            catch (const std::bad_variant_access&)
+            {
+            }
+            if constexpr (!is_symbolic_v<Number>)
+            {
+                try
+                {
+                    ComplexUnaryFunction u = std::get<ComplexUnaryFunction>(*ln_func);
+                    ExpressionNodesIter iter = op.arguments.begin();
+                    Number arg = (*this)(*iter);
+                    if (arg.GetAngleMeasure() == AngleMeasure::None)
+                        arg.SetAngleMeasure(default_angle_measure);
+                    return (*u)(arg, res_pos);
+                }
+                catch (const std::bad_variant_access&)
+                {
+                }
+            }
+        }
+        throw SyntaxException(op.id, WrongArgumentsCount, U"Wrong arguments count in '" + op.name.name + U"'", op.pos, CallSize(op), op.line);
+    }
+
     Number FunctionCall(FunctionCallNode<Number> const& op) const
     {
         CheckBreak(parser_context);
@@ -3847,11 +3884,14 @@ private:
             BuiltinFunction* func = FindBuiltinFunction(op.name.name);
             if (func)
             {
+                if (op.name.name == U"log" && op.arguments.size() == 1 && language != Language::Russian)
+                    return NaturalLog(op);
                 try
                 {
                     UnaryFunction u = std::get<UnaryFunction>(*func);
                     if (op.arguments.size() != 1)
-                        throw SyntaxException(op.id, WrongArgumentsCount, U"Wrong arguments count in '" + op.name.name + U"'", op.pos, CallSize(op), op.line);
+                        throw SyntaxException(op.id, WrongArgumentsCount, U"Wrong arguments count in '" + op.name.name + U"'", op.pos, 
+                            CallSize(op), op.line);
                     
                     ExpressionNodesIter iter = op.arguments.begin();
                     Number arg = (*this)(*iter);

@@ -55,6 +55,21 @@ TEST_F(CalcTestSymbolicReal, ln1)
     ASSERT_TRUE(res.ToString(10) == U"2.") << res.ToStdString(10);
 }
 
+TEST_F(CalcTestSymbolicReal, log_natural1)
+{
+    //in the non-Russian locales a single-argument log is the natural logarithm
+    Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(x);");
+    ASSERT_TRUE(res.ToString(10) == U"log(x)") << res.ToStdString(10);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(pow(e,2));");
+    ASSERT_TRUE(res.ToString(10) == U"2.") << res.ToStdString(10);
+
+    //in the Russian locale log requires a base, ln stays the natural logarithm
+    parser.SetLocale(Language::Russian);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"log(x);"), yutovo_calculator::SyntaxException);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"ln(x);");
+    ASSERT_TRUE(res.ToString(10, Language::Russian) == U"ln(x)") << res.ToStdString(10, Language::Russian);
+}
+
 TEST_F(CalcTestSymbolicReal, root1)
 {
     Symbolic<Real> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"root(8, 3);");

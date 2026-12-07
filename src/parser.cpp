@@ -526,6 +526,8 @@ Parser<yutovo_calculator::Real>::Parser(const int precision, const Language _lan
 {
     InitThreadTime();
     
+    solver.language = language;
+
     RealPrecisionVariable var;
     var = &pi;
     solver.AddBuiltinVariable(U"pi", var);
@@ -694,6 +696,8 @@ Parser<yutovo_calculator::Complex>::Parser(const int precision, const Language _
 {
     InitThreadTime();
     
+    solver.language = language;
+
     ComplexPrecisionVariable var;
     var = &pi_complex;
     solver.AddBuiltinVariable(U"pi", var);
@@ -817,6 +821,8 @@ Parser<yutovo_calculator::Array<yutovo_calculator::Real>>::Parser(const int prec
     language(_language)
 {
     InitThreadTime();
+
+    solver.language = language;
     
     ArrayRealPrecisionVariable var;
     var = &pi_array_real;
@@ -1190,6 +1196,8 @@ Parser<yutovo_calculator::Symbolic<yutovo_calculator::Real>>::Parser(const int p
 {
     InitThreadTime();
 
+    solver.language = language;
+
     giac_context = std::make_unique<giac::context>();
     current_giac_context = giac_context.get();
 
@@ -1366,6 +1374,7 @@ template<>
 void Parser<yutovo_calculator::Real>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     InitUnits();
     InitPhisicalConstants();
     last_language = language;
@@ -1383,6 +1392,7 @@ template<>
 void Parser<yutovo_calculator::Complex>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     switch (language)
     {
     case Language::Russian:
@@ -1399,6 +1409,7 @@ template<>
 void Parser<yutovo_calculator::Array<Real>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     InitUnits();
     InitPhisicalConstants();
     last_language = language;
@@ -1468,6 +1479,7 @@ template<>
 void Parser<yutovo_calculator::Symbolic<yutovo_calculator::Real>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     switch (language)
     {
     case Language::Russian:
@@ -1487,6 +1499,8 @@ Parser<yutovo_calculator::Symbolic<yutovo_calculator::Rational>>::Parser(const i
     last_language(_language)
 {
     InitThreadTime();
+
+    solver.language = language;
 
     giac_context = std::make_unique<giac::context>();
     current_giac_context = giac_context.get();
@@ -1655,6 +1669,7 @@ template<>
 void Parser<yutovo_calculator::Symbolic<yutovo_calculator::Rational>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     switch (language)
     {
     case Language::Russian:
@@ -1674,6 +1689,8 @@ Parser<yutovo_calculator::Symbolic<yutovo_calculator::Complex>>::Parser(const in
     last_language(_language)
 {
     InitThreadTime();
+
+    solver.language = language;
 
     giac_context = std::make_unique<giac::context>();
     current_giac_context = giac_context.get();
@@ -1844,6 +1861,7 @@ template<>
 void Parser<yutovo_calculator::Symbolic<yutovo_calculator::Complex>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     switch (language)
     {
     case Language::Russian:
