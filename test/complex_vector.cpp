@@ -98,6 +98,8 @@ TEST_F(CalcTestVectorComplex, angle1)
 {
     auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"angle((1,0),(0,1));");
     ASSERT_TRUE(res.ToStdString(3, 3) == "(1.571E+0)") << res.ToStdString(3, 3);
+    //the angle between vectors carries the radian measure
+    ASSERT_TRUE(res.GetAngleMeasure() == yutovo_calculator::AngleMeasure::Radian);
     //the complex arccos of an exact 1 carries the engine's numeric noise, like arccos(1) itself
     res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"angle((1,0),(1,0));");
     ASSERT_TRUE(abs(res.GetScalar().GetRe()) <= Real(3, 1e-15f)) << res.ToStdString(3, 3);

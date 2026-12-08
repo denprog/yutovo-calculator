@@ -178,8 +178,11 @@ TEST_F(CalcTestVectorReal, angle1)
 {
     auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"angle((1,0),(0,1));");
     ASSERT_TRUE(res.ToStdString(3, 3) == "(1.571E+0)") << res.ToStdString(3, 3);
+    //the angle between vectors carries the radian measure
+    ASSERT_TRUE(res.GetAngleMeasure() == yutovo_calculator::AngleMeasure::Radian);
     res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"angle((1,0),(1,0));");
     ASSERT_TRUE(res.ToStdString(3, 3) == "(0.E+0)") << res.ToStdString(3, 3);
+    ASSERT_TRUE(res.GetAngleMeasure() == yutovo_calculator::AngleMeasure::Radian);
     res = parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"angle((1,1),(1,0));");
     ASSERT_TRUE(res.ToStdString(3, 3) == "(0.785E+0)") << res.ToStdString(3, 3);
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 4}, U"angle((1,0),(0,0));"), yutovo_calculator::MathException);
