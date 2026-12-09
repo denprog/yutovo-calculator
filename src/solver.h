@@ -59,17 +59,27 @@ typedef Array<Real> (*ArrayRealPrecisionVariable)(const int precision);
 
 typedef Matrix<Real> (*MatrixRealUnaryFunc)(const Matrix<Real>& num);
 typedef Matrix<Real> (*MatrixRealBinaryFunc)(const Matrix<Real>& num1, const Matrix<Real>& num2);
+typedef Matrix<Real> (*MatrixRealTrigonometricFunc)(const Matrix<Real>& num);
+typedef Matrix<Real> (*MatrixRealPrecisionVariable)(const int precision);
 typedef Matrix<Rational> (*MatrixRationalUnaryFunc)(const Matrix<Rational>& num);
 typedef Matrix<Rational> (*MatrixRationalBinaryFunc)(const Matrix<Rational>& num1, const Matrix<Rational>& num2);
 typedef Matrix<Complex> (*MatrixComplexUnaryFunc)(const Matrix<Complex>& num);
 typedef Matrix<Complex> (*MatrixComplexBinaryFunc)(const Matrix<Complex>& num1, const Matrix<Complex>& num2);
+typedef Matrix<Complex> (*MatrixComplexPrecisionVariable)(const int precision, AngleMeasure angle_measure);
+typedef Matrix<Complex> (*MatrixComplexResPosUnaryFunc)(const Matrix<Complex>& num, int& res_pos);
+typedef Matrix<Complex> (*MatrixComplexResPosBinaryFunc)(const Matrix<Complex>& num1, const Matrix<Complex>& num2, int& res_pos);
 
 typedef Vector<Real> (*VectorRealUnaryFunc)(const Vector<Real>& num);
 typedef Vector<Real> (*VectorRealBinaryFunc)(const Vector<Real>& num1, const Vector<Real>& num2);
+typedef Vector<Real> (*VectorRealTrigonometricFunc)(const Vector<Real>& num);
+typedef Vector<Real> (*VectorRealPrecisionVariable)(const int precision);
 typedef Vector<Rational> (*VectorRationalUnaryFunc)(const Vector<Rational>& num);
 typedef Vector<Rational> (*VectorRationalBinaryFunc)(const Vector<Rational>& num1, const Vector<Rational>& num2);
 typedef Vector<Complex> (*VectorComplexUnaryFunc)(const Vector<Complex>& num);
 typedef Vector<Complex> (*VectorComplexBinaryFunc)(const Vector<Complex>& num1, const Vector<Complex>& num2);
+typedef Vector<Complex> (*VectorComplexPrecisionVariable)(const int precision, AngleMeasure angle_measure);
+typedef Vector<Complex> (*VectorComplexResPosUnaryFunc)(const Vector<Complex>& num, int& res_pos);
+typedef Vector<Complex> (*VectorComplexResPosBinaryFunc)(const Vector<Complex>& num1, const Vector<Complex>& num2, int& res_pos);
 
 typedef Symbolic<Real> (*SymbolicUnaryFunc)(const Symbolic<Real>& num);
 typedef Symbolic<Real> (*SymbolicBinaryFunc)(const Symbolic<Real>& num1, const Symbolic<Real>& num2);
@@ -116,6 +126,7 @@ struct SolverSymbols
     //build-in variables' typedefs
     typedef Number (*Variable)();
     typedef Number (*PrecisionVariable)(const int precision);
+    typedef Number (*ComplexPrecisionVariable)(const int precision, AngleMeasure angle_measure);
     typedef std::variant<Variable, PrecisionVariable, ComplexPrecisionVariable> BuiltinVariable;
 
     mutable std::deque<TempVariable> temp_variables;
@@ -159,6 +170,7 @@ struct Solver : public boost::static_visitor<Number>
     typedef typename SolverSymbols<Number>::ComplexBinaryFunction ComplexBinaryFunction;
     
     typedef typename SolverSymbols<Number>::PrecisionVariable PrecisionVariable;
+    typedef typename SolverSymbols<Number>::ComplexPrecisionVariable ComplexPrecisionVariable;
     typedef typename SolverSymbols<Number>::BuiltinVariable BuiltinVariable;
     typedef typename SolverSymbols<Number>::Variable Variable;
     

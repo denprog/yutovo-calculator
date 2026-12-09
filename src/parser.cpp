@@ -266,6 +266,104 @@ Matrix<Complex> norm(const Matrix<Complex>& matrix);
 Matrix<Complex> normalize(const Matrix<Complex>& matrix);
 Matrix<Complex> angle(const Matrix<Complex>& left, const Matrix<Complex>& right);
 
+Matrix<Real> exp(const Matrix<Real>& matrix);
+Matrix<Real> ln(const Matrix<Real>& matrix);
+Matrix<Real> lg(const Matrix<Real>& matrix);
+Matrix<Real> sqrt(const Matrix<Real>& matrix);
+Matrix<Real> integer(const Matrix<Real>& matrix);
+Matrix<Real> fract(const Matrix<Real>& matrix);
+Matrix<Real> ceil(const Matrix<Real>& matrix);
+Matrix<Real> floor(const Matrix<Real>& matrix);
+Matrix<Real> round(const Matrix<Real>& matrix);
+Matrix<Real> trunc(const Matrix<Real>& matrix);
+Matrix<Real> rad(const Matrix<Real>& matrix);
+Matrix<Real> deg(const Matrix<Real>& matrix);
+Matrix<Real> minute(const Matrix<Real>& matrix);
+Matrix<Real> second(const Matrix<Real>& matrix);
+Matrix<Real> grad(const Matrix<Real>& matrix);
+Matrix<Real> sin(const Matrix<Real>& matrix);
+Matrix<Real> cos(const Matrix<Real>& matrix);
+Matrix<Real> tg(const Matrix<Real>& matrix);
+Matrix<Real> ctg(const Matrix<Real>& matrix);
+Matrix<Real> sec(const Matrix<Real>& matrix);
+Matrix<Real> cosec(const Matrix<Real>& matrix);
+Matrix<Real> arcsin(const Matrix<Real>& matrix);
+Matrix<Real> arccos(const Matrix<Real>& matrix);
+Matrix<Real> arctg(const Matrix<Real>& matrix);
+Matrix<Real> arcctg(const Matrix<Real>& matrix);
+Matrix<Real> arcsec(const Matrix<Real>& matrix);
+Matrix<Real> arccosec(const Matrix<Real>& matrix);
+Matrix<Real> sh(const Matrix<Real>& matrix);
+Matrix<Real> ch(const Matrix<Real>& matrix);
+Matrix<Real> th(const Matrix<Real>& matrix);
+Matrix<Real> cth(const Matrix<Real>& matrix);
+Matrix<Real> sch(const Matrix<Real>& matrix);
+Matrix<Real> csch(const Matrix<Real>& matrix);
+Matrix<Real> arsh(const Matrix<Real>& matrix);
+Matrix<Real> arch(const Matrix<Real>& matrix);
+Matrix<Real> arth(const Matrix<Real>& matrix);
+Matrix<Real> arcth(const Matrix<Real>& matrix);
+Matrix<Real> arsch(const Matrix<Real>& matrix);
+Matrix<Real> arcsch(const Matrix<Real>& matrix);
+Matrix<Real> abs(const Matrix<Real>& matrix);
+Matrix<Real> sign(const Matrix<Real>& matrix);
+Matrix<Real> pow(const Matrix<Real>& num1, const Matrix<Real>& num2);
+Matrix<Real> log(const Matrix<Real>& num1, const Matrix<Real>& num2);
+Matrix<Real> root(const Matrix<Real>& num1, const Matrix<Real>& num2);
+Matrix<Real> min(const Matrix<Real>& matrix);
+Matrix<Real> max(const Matrix<Real>& matrix);
+
+Matrix<Rational> pow(const Matrix<Rational>& num1, const Matrix<Rational>& num2);
+Matrix<Rational> abs(const Matrix<Rational>& matrix);
+Matrix<Rational> sign(const Matrix<Rational>& matrix);
+Matrix<Rational> min(const Matrix<Rational>& matrix);
+Matrix<Rational> max(const Matrix<Rational>& matrix);
+
+Matrix<Complex> exp(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> ln(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> lg(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> sqrt(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> rad(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> deg(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> minute(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> second(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> grad(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> sin(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> cos(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> tg(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> ctg(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> sec(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> cosec(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arcsin(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arccos(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arctg(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arcctg(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arcsec(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arccosec(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> sh(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> ch(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> th(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> cth(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> sch(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> csch(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arsh(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arch(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arth(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arcth(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arsch(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> arcsch(const Matrix<Complex>& matrix, int& res_pos);
+Matrix<Complex> pow(const Matrix<Complex>& num1, const Matrix<Complex>& num2, int& res_pos);
+Matrix<Complex> log(const Matrix<Complex>& num1, const Matrix<Complex>& num2, int& res_pos);
+Matrix<Complex> root(const Matrix<Complex>& num1, const Matrix<Complex>& num2, int& res_pos);
+Matrix<Complex> re(const Matrix<Complex>& matrix);
+Matrix<Complex> im(const Matrix<Complex>& matrix);
+Matrix<Complex> mod(const Matrix<Complex>& matrix);
+Matrix<Complex> arg(const Matrix<Complex>& matrix);
+Matrix<Complex> abs(const Matrix<Complex>& matrix);
+Matrix<Complex> sign(const Matrix<Complex>& matrix);
+Matrix<Complex> min(const Matrix<Complex>& matrix);
+Matrix<Complex> max(const Matrix<Complex>& matrix);
+
 Vector<Real> dot(const Vector<Real>& left, const Vector<Real>& right);
 Vector<Real> cross(const Vector<Real>& left, const Vector<Real>& right);
 Vector<Real> norm(const Vector<Real>& num);
@@ -291,6 +389,98 @@ Vector<Complex> angle(const Vector<Complex>& left, const Vector<Complex>& right)
 Vector<Complex> abs(const Vector<Complex>& num);
 Vector<Complex> sign(const Vector<Complex>& num);
 Vector<Complex> size(const Vector<Complex>& num);
+
+Vector<Real> exp(const Vector<Real>& num);
+Vector<Real> ln(const Vector<Real>& num);
+Vector<Real> lg(const Vector<Real>& num);
+Vector<Real> sqrt(const Vector<Real>& num);
+Vector<Real> integer(const Vector<Real>& num);
+Vector<Real> fract(const Vector<Real>& num);
+Vector<Real> ceil(const Vector<Real>& num);
+Vector<Real> floor(const Vector<Real>& num);
+Vector<Real> round(const Vector<Real>& num);
+Vector<Real> trunc(const Vector<Real>& num);
+Vector<Real> rad(const Vector<Real>& num);
+Vector<Real> deg(const Vector<Real>& num);
+Vector<Real> minute(const Vector<Real>& num);
+Vector<Real> second(const Vector<Real>& num);
+Vector<Real> grad(const Vector<Real>& num);
+Vector<Real> sin(const Vector<Real>& num);
+Vector<Real> cos(const Vector<Real>& num);
+Vector<Real> tg(const Vector<Real>& num);
+Vector<Real> ctg(const Vector<Real>& num);
+Vector<Real> sec(const Vector<Real>& num);
+Vector<Real> cosec(const Vector<Real>& num);
+Vector<Real> arcsin(const Vector<Real>& num);
+Vector<Real> arccos(const Vector<Real>& num);
+Vector<Real> arctg(const Vector<Real>& num);
+Vector<Real> arcctg(const Vector<Real>& num);
+Vector<Real> arcsec(const Vector<Real>& num);
+Vector<Real> arccosec(const Vector<Real>& num);
+Vector<Real> sh(const Vector<Real>& num);
+Vector<Real> ch(const Vector<Real>& num);
+Vector<Real> th(const Vector<Real>& num);
+Vector<Real> cth(const Vector<Real>& num);
+Vector<Real> sch(const Vector<Real>& num);
+Vector<Real> csch(const Vector<Real>& num);
+Vector<Real> arsh(const Vector<Real>& num);
+Vector<Real> arch(const Vector<Real>& num);
+Vector<Real> arth(const Vector<Real>& num);
+Vector<Real> arcth(const Vector<Real>& num);
+Vector<Real> arsch(const Vector<Real>& num);
+Vector<Real> arcsch(const Vector<Real>& num);
+Vector<Real> pow(const Vector<Real>& num1, const Vector<Real>& num2);
+Vector<Real> log(const Vector<Real>& num1, const Vector<Real>& num2);
+Vector<Real> root(const Vector<Real>& num1, const Vector<Real>& num2);
+Vector<Real> min(const Vector<Real>& num);
+Vector<Real> max(const Vector<Real>& num);
+
+Vector<Rational> pow(const Vector<Rational>& num1, const Vector<Rational>& num2);
+Vector<Rational> min(const Vector<Rational>& num);
+Vector<Rational> max(const Vector<Rational>& num);
+
+Vector<Complex> exp(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> ln(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> lg(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> sqrt(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> rad(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> deg(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> minute(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> second(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> grad(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> sin(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> cos(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> tg(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> ctg(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> sec(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> cosec(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arcsin(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arccos(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arctg(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arcctg(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arcsec(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arccosec(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> sh(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> ch(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> th(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> cth(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> sch(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> csch(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arsh(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arch(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arth(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arcth(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arsch(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> arcsch(const Vector<Complex>& num, int& res_pos);
+Vector<Complex> pow(const Vector<Complex>& num1, const Vector<Complex>& num2, int& res_pos);
+Vector<Complex> log(const Vector<Complex>& num1, const Vector<Complex>& num2, int& res_pos);
+Vector<Complex> root(const Vector<Complex>& num1, const Vector<Complex>& num2, int& res_pos);
+Vector<Complex> re(const Vector<Complex>& num);
+Vector<Complex> im(const Vector<Complex>& num);
+Vector<Complex> mod(const Vector<Complex>& num);
+Vector<Complex> arg(const Vector<Complex>& num);
+Vector<Complex> min(const Vector<Complex>& num);
+Vector<Complex> max(const Vector<Complex>& num);
 
 Real definite_integral_real(const Real& a, const Real& b, const Real& c, const Real& d);
 Complex definite_integral_complex(const Complex& a, const Complex& b, const Complex& c, const Complex& d);
@@ -969,6 +1159,19 @@ Parser<yutovo_calculator::Matrix<yutovo_calculator::Real>>::Parser(const int pre
 {
     InitThreadTime();
 
+    solver.language = language;
+
+    MatrixRealPrecisionVariable var;
+    var = &Matrix<Real>::PiMatrixReal;
+    solver.AddBuiltinVariable(U"pi", var);
+    solver.AddBuiltinVariable(std::u32string(1, 0x03C0).c_str(), var); //π
+    var = &Matrix<Real>::ExpMatrixReal;
+    solver.AddBuiltinVariable(U"e", var);
+    var = &Matrix<Real>::ArcMinuteMatrixReal;
+    solver.AddBuiltinVariable(U"'", var); //' - arc minute (angle)
+    var = &Matrix<Real>::ArcSecondMatrixReal;
+    solver.AddBuiltinVariable(U"''", var); //'' - arc second (angle)
+
     MatrixRealUnaryFunc unary_func = &det;
     solver.AddBuiltinFunction(U"det", unary_func);
     unary_func = &inverse;
@@ -994,6 +1197,114 @@ Parser<yutovo_calculator::Matrix<yutovo_calculator::Real>>::Parser(const int pre
     unary_func = &normalize;
     solver.AddBuiltinFunction(U"normalize", unary_func);
 
+    //the scalar functions of the element type applied to every element
+    unary_func = &exp;
+    solver.AddBuiltinFunction(U"exp", unary_func);
+    unary_func = &ln;
+    solver.AddBuiltinFunction(U"ln", unary_func);
+    unary_func = &lg;
+    solver.AddBuiltinFunction(U"lg", unary_func);
+    unary_func = &sqrt;
+    solver.AddBuiltinFunction(U"sqrt", unary_func);
+    unary_func = &integer;
+    solver.AddBuiltinFunction(U"integer", unary_func);
+    unary_func = &fract;
+    solver.AddBuiltinFunction(U"fract", unary_func);
+    unary_func = &ceil;
+    solver.AddBuiltinFunction(U"ceil", unary_func);
+    unary_func = &floor;
+    solver.AddBuiltinFunction(U"floor", unary_func);
+    unary_func = &round;
+    solver.AddBuiltinFunction(U"round", unary_func);
+    unary_func = &trunc;
+    solver.AddBuiltinFunction(U"trunc", unary_func);
+    unary_func = &rad;
+    solver.AddBuiltinFunction(U"rad", unary_func);
+    unary_func = &deg;
+    solver.AddBuiltinFunction(U"deg", unary_func);
+    unary_func = &minute;
+    solver.AddBuiltinFunction(U"minute", unary_func);
+    unary_func = &second;
+    solver.AddBuiltinFunction(U"second", unary_func);
+    unary_func = &grad;
+    solver.AddBuiltinFunction(U"grad", unary_func);
+    unary_func = &abs;
+    solver.AddBuiltinFunction(U"abs", unary_func);
+    unary_func = &sign;
+    solver.AddBuiltinFunction(U"sign", unary_func);
+    unary_func = &min;
+    solver.AddBuiltinFunction(U"min", unary_func);
+    unary_func = &max;
+    solver.AddBuiltinFunction(U"max", unary_func);
+
+    MatrixRealTrigonometricFunc trigonometric_func;
+    trigonometric_func = &sin;
+    solver.AddTrigonometricFunction(U"sin", trigonometric_func);
+    trigonometric_func = &cos;
+    solver.AddTrigonometricFunction(U"cos", trigonometric_func);
+    trigonometric_func = &tg;
+    solver.AddTrigonometricFunction(U"tg", trigonometric_func);
+    solver.AddTrigonometricFunction(U"tan", trigonometric_func);
+    trigonometric_func = &ctg;
+    solver.AddTrigonometricFunction(U"ctg", trigonometric_func);
+    solver.AddTrigonometricFunction(U"cot", trigonometric_func);
+    trigonometric_func = &sec;
+    solver.AddTrigonometricFunction(U"sec", trigonometric_func);
+    trigonometric_func = &cosec;
+    solver.AddTrigonometricFunction(U"cosec", trigonometric_func);
+    solver.AddTrigonometricFunction(U"csc", trigonometric_func);
+    trigonometric_func = &arcsin;
+    solver.AddBuiltinFunction(U"arcsin", trigonometric_func);
+    trigonometric_func = &arccos;
+    solver.AddBuiltinFunction(U"arccos", trigonometric_func);
+    trigonometric_func = &arctg;
+    solver.AddBuiltinFunction(U"arctg", trigonometric_func);
+    solver.AddBuiltinFunction(U"arctan", trigonometric_func);
+    trigonometric_func = &arcctg;
+    solver.AddBuiltinFunction(U"arcctg", trigonometric_func);
+    solver.AddBuiltinFunction(U"arccot", trigonometric_func);
+    trigonometric_func = &arcsec;
+    solver.AddBuiltinFunction(U"arcsec", trigonometric_func);
+    trigonometric_func = &arccosec;
+    solver.AddBuiltinFunction(U"arccosec", trigonometric_func);
+    solver.AddBuiltinFunction(U"arccsc", trigonometric_func);
+    trigonometric_func = &sh;
+    solver.AddTrigonometricFunction(U"sh", trigonometric_func);
+    solver.AddTrigonometricFunction(U"sinh", trigonometric_func);
+    trigonometric_func = &ch;
+    solver.AddTrigonometricFunction(U"ch", trigonometric_func);
+    solver.AddTrigonometricFunction(U"cosh", trigonometric_func);
+    trigonometric_func = &th;
+    solver.AddTrigonometricFunction(U"th", trigonometric_func);
+    solver.AddTrigonometricFunction(U"tanh", trigonometric_func);
+    trigonometric_func = &cth;
+    solver.AddTrigonometricFunction(U"cth", trigonometric_func);
+    solver.AddTrigonometricFunction(U"coth", trigonometric_func);
+    trigonometric_func = &sch;
+    solver.AddTrigonometricFunction(U"sch", trigonometric_func);
+    solver.AddTrigonometricFunction(U"sech", trigonometric_func);
+    trigonometric_func = &csch;
+    solver.AddTrigonometricFunction(U"csch", trigonometric_func);
+    solver.AddTrigonometricFunction(U"cosech", trigonometric_func);
+    trigonometric_func = &arsh;
+    solver.AddBuiltinFunction(U"arsh", trigonometric_func);
+    solver.AddBuiltinFunction(U"arsinh", trigonometric_func);
+    trigonometric_func = &arch;
+    solver.AddBuiltinFunction(U"arch", trigonometric_func);
+    solver.AddBuiltinFunction(U"arcosh", trigonometric_func);
+    trigonometric_func = &arth;
+    solver.AddBuiltinFunction(U"arth", trigonometric_func);
+    solver.AddBuiltinFunction(U"artanh", trigonometric_func);
+    trigonometric_func = &arcth;
+    solver.AddBuiltinFunction(U"arcth", trigonometric_func);
+    solver.AddBuiltinFunction(U"arcoth", trigonometric_func);
+    trigonometric_func = &arsch;
+    solver.AddBuiltinFunction(U"arsch", trigonometric_func);
+    solver.AddBuiltinFunction(U"arsech", trigonometric_func);
+    trigonometric_func = &arcsch;
+    solver.AddBuiltinFunction(U"arcsch", trigonometric_func);
+    solver.AddBuiltinFunction(U"arcosech", trigonometric_func);
+
     MatrixRealBinaryFunc binary_func = &linsolve;
     solver.AddBuiltinFunction(U"linsolve", binary_func);
     binary_func = &dot;
@@ -1002,6 +1313,12 @@ Parser<yutovo_calculator::Matrix<yutovo_calculator::Real>>::Parser(const int pre
     solver.AddBuiltinFunction(U"cross", binary_func);
     binary_func = &angle;
     solver.AddBuiltinFunction(U"angle", binary_func);
+    binary_func = &pow;
+    solver.AddBuiltinFunction(U"pow", binary_func);
+    binary_func = &log;
+    solver.AddBuiltinFunction(U"log", binary_func);
+    binary_func = &root;
+    solver.AddBuiltinFunction(U"root", binary_func);
 }
 
 template<>
@@ -1037,12 +1354,25 @@ Parser<yutovo_calculator::Matrix<yutovo_calculator::Rational>>::Parser(const int
     unary_func = &normalize;
     solver.AddBuiltinFunction(U"normalize", unary_func);
 
+    //the scalar functions of the element type applied to every element; sqrt is not registered, like in the scalar
+    //rational parser: the square root of a rational value is generally not rational
+    unary_func = &abs;
+    solver.AddBuiltinFunction(U"abs", unary_func);
+    unary_func = &sign;
+    solver.AddBuiltinFunction(U"sign", unary_func);
+    unary_func = &min;
+    solver.AddBuiltinFunction(U"min", unary_func);
+    unary_func = &max;
+    solver.AddBuiltinFunction(U"max", unary_func);
+
     MatrixRationalBinaryFunc binary_func = &linsolve;
     solver.AddBuiltinFunction(U"linsolve", binary_func);
     binary_func = &dot;
     solver.AddBuiltinFunction(U"dot", binary_func);
     binary_func = &cross;
     solver.AddBuiltinFunction(U"cross", binary_func);
+    binary_func = &pow;
+    solver.AddBuiltinFunction(U"pow", binary_func);
 }
 
 template<>
@@ -1052,6 +1382,14 @@ Parser<yutovo_calculator::Matrix<yutovo_calculator::Complex>>::Parser(const int 
     last_language(_language)
 {
     InitThreadTime();
+
+    solver.language = language;
+
+    MatrixComplexPrecisionVariable var;
+    var = &Matrix<Complex>::PiMatrixComplex;
+    solver.AddBuiltinVariable(U"pi", var);
+    var = &Matrix<Complex>::ExpMatrixComplex;
+    solver.AddBuiltinVariable(U"e", var);
 
     MatrixComplexUnaryFunc unary_func = &det;
     solver.AddBuiltinFunction(U"det", unary_func);
@@ -1078,6 +1416,94 @@ Parser<yutovo_calculator::Matrix<yutovo_calculator::Complex>>::Parser(const int 
     unary_func = &normalize;
     solver.AddBuiltinFunction(U"normalize", unary_func);
 
+    //the scalar functions of the element type applied to every element; norm and normalize keep their matrix meaning,
+    //so their scalar twins are not registered
+    unary_func = &abs;
+    solver.AddBuiltinFunction(U"abs", unary_func);
+    unary_func = &sign;
+    solver.AddBuiltinFunction(U"sign", unary_func);
+    unary_func = &min;
+    solver.AddBuiltinFunction(U"min", unary_func);
+    unary_func = &max;
+    solver.AddBuiltinFunction(U"max", unary_func);
+
+    unary_func = &re;
+    solver.AddBuiltinFunction(U"re", unary_func);
+    unary_func = &im;
+    solver.AddBuiltinFunction(U"im", unary_func);
+    unary_func = &mod;
+    solver.AddBuiltinFunction(U"mod", unary_func);
+    unary_func = &arg;
+    solver.AddBuiltinFunction(U"arg", unary_func);
+
+    MatrixComplexResPosUnaryFunc res_pos_func;
+    res_pos_func = &exp;
+    solver.AddBuiltinFunction(U"exp", res_pos_func);
+    res_pos_func = &ln;
+    solver.AddBuiltinFunction(U"ln", res_pos_func);
+    res_pos_func = &lg;
+    solver.AddBuiltinFunction(U"lg", res_pos_func);
+    res_pos_func = &sqrt;
+    solver.AddBuiltinFunction(U"sqrt", res_pos_func);
+    res_pos_func = &rad;
+    solver.AddBuiltinFunction(U"rad", res_pos_func);
+    res_pos_func = &deg;
+    solver.AddBuiltinFunction(U"deg", res_pos_func);
+    res_pos_func = &minute;
+    solver.AddBuiltinFunction(U"minute", res_pos_func);
+    res_pos_func = &second;
+    solver.AddBuiltinFunction(U"second", res_pos_func);
+    res_pos_func = &grad;
+    solver.AddBuiltinFunction(U"grad", res_pos_func);
+    res_pos_func = &sin;
+    solver.AddBuiltinFunction(U"sin", res_pos_func);
+    res_pos_func = &cos;
+    solver.AddBuiltinFunction(U"cos", res_pos_func);
+    res_pos_func = &tg;
+    solver.AddBuiltinFunction(U"tg", res_pos_func);
+    res_pos_func = &ctg;
+    solver.AddBuiltinFunction(U"ctg", res_pos_func);
+    res_pos_func = &sec;
+    solver.AddBuiltinFunction(U"sec", res_pos_func);
+    res_pos_func = &cosec;
+    solver.AddBuiltinFunction(U"cosec", res_pos_func);
+    res_pos_func = &arcsin;
+    solver.AddBuiltinFunction(U"arcsin", res_pos_func);
+    res_pos_func = &arccos;
+    solver.AddBuiltinFunction(U"arccos", res_pos_func);
+    res_pos_func = &arctg;
+    solver.AddBuiltinFunction(U"arctg", res_pos_func);
+    res_pos_func = &arcctg;
+    solver.AddBuiltinFunction(U"arcctg", res_pos_func);
+    res_pos_func = &arcsec;
+    solver.AddBuiltinFunction(U"arcsec", res_pos_func);
+    res_pos_func = &arccosec;
+    solver.AddBuiltinFunction(U"arccosec", res_pos_func);
+    res_pos_func = &sh;
+    solver.AddBuiltinFunction(U"sh", res_pos_func);
+    res_pos_func = &ch;
+    solver.AddBuiltinFunction(U"ch", res_pos_func);
+    res_pos_func = &th;
+    solver.AddBuiltinFunction(U"th", res_pos_func);
+    res_pos_func = &cth;
+    solver.AddBuiltinFunction(U"cth", res_pos_func);
+    res_pos_func = &sch;
+    solver.AddBuiltinFunction(U"sch", res_pos_func);
+    res_pos_func = &csch;
+    solver.AddBuiltinFunction(U"csch", res_pos_func);
+    res_pos_func = &arsh;
+    solver.AddBuiltinFunction(U"arsh", res_pos_func);
+    res_pos_func = &arch;
+    solver.AddBuiltinFunction(U"arch", res_pos_func);
+    res_pos_func = &arth;
+    solver.AddBuiltinFunction(U"arth", res_pos_func);
+    res_pos_func = &arcth;
+    solver.AddBuiltinFunction(U"arcth", res_pos_func);
+    res_pos_func = &arsch;
+    solver.AddBuiltinFunction(U"arsch", res_pos_func);
+    res_pos_func = &arcsch;
+    solver.AddBuiltinFunction(U"arcsch", res_pos_func);
+
     MatrixComplexBinaryFunc binary_func = &linsolve;
     solver.AddBuiltinFunction(U"linsolve", binary_func);
     binary_func = &dot;
@@ -1086,6 +1512,14 @@ Parser<yutovo_calculator::Matrix<yutovo_calculator::Complex>>::Parser(const int 
     solver.AddBuiltinFunction(U"cross", binary_func);
     binary_func = &angle;
     solver.AddBuiltinFunction(U"angle", binary_func);
+
+    MatrixComplexResPosBinaryFunc res_pos_binary_func;
+    res_pos_binary_func = &pow;
+    solver.AddBuiltinFunction(U"pow", res_pos_binary_func);
+    res_pos_binary_func = &log;
+    solver.AddBuiltinFunction(U"log", res_pos_binary_func);
+    res_pos_binary_func = &root;
+    solver.AddBuiltinFunction(U"root", res_pos_binary_func);
 
     switch (language)
     {
@@ -1106,6 +1540,19 @@ Parser<yutovo_calculator::Vector<yutovo_calculator::Real>>::Parser(const int pre
 {
     InitThreadTime();
 
+    solver.language = language;
+
+    VectorRealPrecisionVariable var;
+    var = &Vector<Real>::PiVectorReal;
+    solver.AddBuiltinVariable(U"pi", var);
+    solver.AddBuiltinVariable(std::u32string(1, 0x03C0).c_str(), var); //π
+    var = &Vector<Real>::ExpVectorReal;
+    solver.AddBuiltinVariable(U"e", var);
+    var = &Vector<Real>::ArcMinuteVectorReal;
+    solver.AddBuiltinVariable(U"'", var); //' - arc minute (angle)
+    var = &Vector<Real>::ArcSecondVectorReal;
+    solver.AddBuiltinVariable(U"''", var); //'' - arc second (angle)
+
     VectorRealUnaryFunc unary_func = &norm;
     solver.AddBuiltinFunction(U"norm", unary_func);
     unary_func = &normalize;
@@ -1117,12 +1564,122 @@ Parser<yutovo_calculator::Vector<yutovo_calculator::Real>>::Parser(const int pre
     unary_func = &sign;
     solver.AddBuiltinFunction(U"sign", unary_func);
 
+    //the scalar functions of the element type applied to every element
+    unary_func = &exp;
+    solver.AddBuiltinFunction(U"exp", unary_func);
+    unary_func = &ln;
+    solver.AddBuiltinFunction(U"ln", unary_func);
+    unary_func = &lg;
+    solver.AddBuiltinFunction(U"lg", unary_func);
+    unary_func = &sqrt;
+    solver.AddBuiltinFunction(U"sqrt", unary_func);
+    unary_func = &integer;
+    solver.AddBuiltinFunction(U"integer", unary_func);
+    unary_func = &fract;
+    solver.AddBuiltinFunction(U"fract", unary_func);
+    unary_func = &ceil;
+    solver.AddBuiltinFunction(U"ceil", unary_func);
+    unary_func = &floor;
+    solver.AddBuiltinFunction(U"floor", unary_func);
+    unary_func = &round;
+    solver.AddBuiltinFunction(U"round", unary_func);
+    unary_func = &trunc;
+    solver.AddBuiltinFunction(U"trunc", unary_func);
+    unary_func = &rad;
+    solver.AddBuiltinFunction(U"rad", unary_func);
+    unary_func = &deg;
+    solver.AddBuiltinFunction(U"deg", unary_func);
+    unary_func = &minute;
+    solver.AddBuiltinFunction(U"minute", unary_func);
+    unary_func = &second;
+    solver.AddBuiltinFunction(U"second", unary_func);
+    unary_func = &grad;
+    solver.AddBuiltinFunction(U"grad", unary_func);
+    unary_func = &min;
+    solver.AddBuiltinFunction(U"min", unary_func);
+    unary_func = &max;
+    solver.AddBuiltinFunction(U"max", unary_func);
+
+    VectorRealTrigonometricFunc trigonometric_func;
+    trigonometric_func = &sin;
+    solver.AddTrigonometricFunction(U"sin", trigonometric_func);
+    trigonometric_func = &cos;
+    solver.AddTrigonometricFunction(U"cos", trigonometric_func);
+    trigonometric_func = &tg;
+    solver.AddTrigonometricFunction(U"tg", trigonometric_func);
+    solver.AddTrigonometricFunction(U"tan", trigonometric_func);
+    trigonometric_func = &ctg;
+    solver.AddTrigonometricFunction(U"ctg", trigonometric_func);
+    solver.AddTrigonometricFunction(U"cot", trigonometric_func);
+    trigonometric_func = &sec;
+    solver.AddTrigonometricFunction(U"sec", trigonometric_func);
+    trigonometric_func = &cosec;
+    solver.AddTrigonometricFunction(U"cosec", trigonometric_func);
+    solver.AddTrigonometricFunction(U"csc", trigonometric_func);
+    trigonometric_func = &arcsin;
+    solver.AddBuiltinFunction(U"arcsin", trigonometric_func);
+    trigonometric_func = &arccos;
+    solver.AddBuiltinFunction(U"arccos", trigonometric_func);
+    trigonometric_func = &arctg;
+    solver.AddBuiltinFunction(U"arctg", trigonometric_func);
+    solver.AddBuiltinFunction(U"arctan", trigonometric_func);
+    trigonometric_func = &arcctg;
+    solver.AddBuiltinFunction(U"arcctg", trigonometric_func);
+    solver.AddBuiltinFunction(U"arccot", trigonometric_func);
+    trigonometric_func = &arcsec;
+    solver.AddBuiltinFunction(U"arcsec", trigonometric_func);
+    trigonometric_func = &arccosec;
+    solver.AddBuiltinFunction(U"arccosec", trigonometric_func);
+    solver.AddBuiltinFunction(U"arccsc", trigonometric_func);
+    trigonometric_func = &sh;
+    solver.AddTrigonometricFunction(U"sh", trigonometric_func);
+    solver.AddTrigonometricFunction(U"sinh", trigonometric_func);
+    trigonometric_func = &ch;
+    solver.AddTrigonometricFunction(U"ch", trigonometric_func);
+    solver.AddTrigonometricFunction(U"cosh", trigonometric_func);
+    trigonometric_func = &th;
+    solver.AddTrigonometricFunction(U"th", trigonometric_func);
+    solver.AddTrigonometricFunction(U"tanh", trigonometric_func);
+    trigonometric_func = &cth;
+    solver.AddTrigonometricFunction(U"cth", trigonometric_func);
+    solver.AddTrigonometricFunction(U"coth", trigonometric_func);
+    trigonometric_func = &sch;
+    solver.AddTrigonometricFunction(U"sch", trigonometric_func);
+    solver.AddTrigonometricFunction(U"sech", trigonometric_func);
+    trigonometric_func = &csch;
+    solver.AddTrigonometricFunction(U"csch", trigonometric_func);
+    solver.AddTrigonometricFunction(U"cosech", trigonometric_func);
+    trigonometric_func = &arsh;
+    solver.AddBuiltinFunction(U"arsh", trigonometric_func);
+    solver.AddBuiltinFunction(U"arsinh", trigonometric_func);
+    trigonometric_func = &arch;
+    solver.AddBuiltinFunction(U"arch", trigonometric_func);
+    solver.AddBuiltinFunction(U"arcosh", trigonometric_func);
+    trigonometric_func = &arth;
+    solver.AddBuiltinFunction(U"arth", trigonometric_func);
+    solver.AddBuiltinFunction(U"artanh", trigonometric_func);
+    trigonometric_func = &arcth;
+    solver.AddBuiltinFunction(U"arcth", trigonometric_func);
+    solver.AddBuiltinFunction(U"arcoth", trigonometric_func);
+    trigonometric_func = &arsch;
+    solver.AddBuiltinFunction(U"arsch", trigonometric_func);
+    solver.AddBuiltinFunction(U"arsech", trigonometric_func);
+    trigonometric_func = &arcsch;
+    solver.AddBuiltinFunction(U"arcsch", trigonometric_func);
+    solver.AddBuiltinFunction(U"arcosech", trigonometric_func);
+
     VectorRealBinaryFunc binary_func = &dot;
     solver.AddBuiltinFunction(U"dot", binary_func);
     binary_func = &cross;
     solver.AddBuiltinFunction(U"cross", binary_func);
     binary_func = &angle;
     solver.AddBuiltinFunction(U"angle", binary_func);
+    binary_func = &pow;
+    solver.AddBuiltinFunction(U"pow", binary_func);
+    binary_func = &log;
+    solver.AddBuiltinFunction(U"log", binary_func);
+    binary_func = &root;
+    solver.AddBuiltinFunction(U"root", binary_func);
 }
 
 template<>
@@ -1145,10 +1702,19 @@ Parser<yutovo_calculator::Vector<yutovo_calculator::Rational>>::Parser(const int
     unary_func = &sign;
     solver.AddBuiltinFunction(U"sign", unary_func);
 
+    //the scalar functions of the element type applied to every element; sqrt stays unregistered: the square root of a rational
+    //value is generally not rational, like in the scalar rational parser
+    unary_func = &min;
+    solver.AddBuiltinFunction(U"min", unary_func);
+    unary_func = &max;
+    solver.AddBuiltinFunction(U"max", unary_func);
+
     VectorRationalBinaryFunc binary_func = &dot;
     solver.AddBuiltinFunction(U"dot", binary_func);
     binary_func = &cross;
     solver.AddBuiltinFunction(U"cross", binary_func);
+    binary_func = &pow;
+    solver.AddBuiltinFunction(U"pow", binary_func);
 }
 
 template<>
@@ -1158,6 +1724,14 @@ Parser<yutovo_calculator::Vector<yutovo_calculator::Complex>>::Parser(const int 
     last_language(_language)
 {
     InitThreadTime();
+
+    solver.language = language;
+
+    VectorComplexPrecisionVariable var;
+    var = &Vector<Complex>::PiVectorComplex;
+    solver.AddBuiltinVariable(U"pi", var);
+    var = &Vector<Complex>::ExpVectorComplex;
+    solver.AddBuiltinVariable(U"e", var);
 
     VectorComplexUnaryFunc unary_func = &norm;
     solver.AddBuiltinFunction(U"norm", unary_func);
@@ -1170,12 +1744,104 @@ Parser<yutovo_calculator::Vector<yutovo_calculator::Complex>>::Parser(const int 
     unary_func = &sign;
     solver.AddBuiltinFunction(U"sign", unary_func);
 
+    //the scalar functions of the element type applied to every element; abs and sign keep their vector meaning (the norm and
+    //the direction vector), so their scalar twins are not registered
+    unary_func = &min;
+    solver.AddBuiltinFunction(U"min", unary_func);
+    unary_func = &max;
+    solver.AddBuiltinFunction(U"max", unary_func);
+
+    unary_func = &re;
+    solver.AddBuiltinFunction(U"re", unary_func);
+    unary_func = &im;
+    solver.AddBuiltinFunction(U"im", unary_func);
+    unary_func = &mod;
+    solver.AddBuiltinFunction(U"mod", unary_func);
+    unary_func = &arg;
+    solver.AddBuiltinFunction(U"arg", unary_func);
+
+    VectorComplexResPosUnaryFunc res_pos_func;
+    res_pos_func = &exp;
+    solver.AddBuiltinFunction(U"exp", res_pos_func);
+    res_pos_func = &ln;
+    solver.AddBuiltinFunction(U"ln", res_pos_func);
+    res_pos_func = &lg;
+    solver.AddBuiltinFunction(U"lg", res_pos_func);
+    res_pos_func = &sqrt;
+    solver.AddBuiltinFunction(U"sqrt", res_pos_func);
+    res_pos_func = &rad;
+    solver.AddBuiltinFunction(U"rad", res_pos_func);
+    res_pos_func = &deg;
+    solver.AddBuiltinFunction(U"deg", res_pos_func);
+    res_pos_func = &minute;
+    solver.AddBuiltinFunction(U"minute", res_pos_func);
+    res_pos_func = &second;
+    solver.AddBuiltinFunction(U"second", res_pos_func);
+    res_pos_func = &grad;
+    solver.AddBuiltinFunction(U"grad", res_pos_func);
+    res_pos_func = &sin;
+    solver.AddBuiltinFunction(U"sin", res_pos_func);
+    res_pos_func = &cos;
+    solver.AddBuiltinFunction(U"cos", res_pos_func);
+    res_pos_func = &tg;
+    solver.AddBuiltinFunction(U"tg", res_pos_func);
+    res_pos_func = &ctg;
+    solver.AddBuiltinFunction(U"ctg", res_pos_func);
+    res_pos_func = &sec;
+    solver.AddBuiltinFunction(U"sec", res_pos_func);
+    res_pos_func = &cosec;
+    solver.AddBuiltinFunction(U"cosec", res_pos_func);
+    res_pos_func = &arcsin;
+    solver.AddBuiltinFunction(U"arcsin", res_pos_func);
+    res_pos_func = &arccos;
+    solver.AddBuiltinFunction(U"arccos", res_pos_func);
+    res_pos_func = &arctg;
+    solver.AddBuiltinFunction(U"arctg", res_pos_func);
+    res_pos_func = &arcctg;
+    solver.AddBuiltinFunction(U"arcctg", res_pos_func);
+    res_pos_func = &arcsec;
+    solver.AddBuiltinFunction(U"arcsec", res_pos_func);
+    res_pos_func = &arccosec;
+    solver.AddBuiltinFunction(U"arccosec", res_pos_func);
+    res_pos_func = &sh;
+    solver.AddBuiltinFunction(U"sh", res_pos_func);
+    res_pos_func = &ch;
+    solver.AddBuiltinFunction(U"ch", res_pos_func);
+    res_pos_func = &th;
+    solver.AddBuiltinFunction(U"th", res_pos_func);
+    res_pos_func = &cth;
+    solver.AddBuiltinFunction(U"cth", res_pos_func);
+    res_pos_func = &sch;
+    solver.AddBuiltinFunction(U"sch", res_pos_func);
+    res_pos_func = &csch;
+    solver.AddBuiltinFunction(U"csch", res_pos_func);
+    res_pos_func = &arsh;
+    solver.AddBuiltinFunction(U"arsh", res_pos_func);
+    res_pos_func = &arch;
+    solver.AddBuiltinFunction(U"arch", res_pos_func);
+    res_pos_func = &arth;
+    solver.AddBuiltinFunction(U"arth", res_pos_func);
+    res_pos_func = &arcth;
+    solver.AddBuiltinFunction(U"arcth", res_pos_func);
+    res_pos_func = &arsch;
+    solver.AddBuiltinFunction(U"arsch", res_pos_func);
+    res_pos_func = &arcsch;
+    solver.AddBuiltinFunction(U"arcsch", res_pos_func);
+
     VectorComplexBinaryFunc binary_func = &dot;
     solver.AddBuiltinFunction(U"dot", binary_func);
     binary_func = &cross;
     solver.AddBuiltinFunction(U"cross", binary_func);
     binary_func = &angle;
     solver.AddBuiltinFunction(U"angle", binary_func);
+
+    VectorComplexResPosBinaryFunc res_pos_binary_func;
+    res_pos_binary_func = &pow;
+    solver.AddBuiltinFunction(U"pow", res_pos_binary_func);
+    res_pos_binary_func = &log;
+    solver.AddBuiltinFunction(U"log", res_pos_binary_func);
+    res_pos_binary_func = &root;
+    solver.AddBuiltinFunction(U"root", res_pos_binary_func);
 
     switch (language)
     {
@@ -1419,6 +2085,7 @@ template<>
 void Parser<yutovo_calculator::Matrix<yutovo_calculator::Real>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     last_language = language;
 }
 
@@ -1433,6 +2100,7 @@ template<>
 void Parser<yutovo_calculator::Matrix<yutovo_calculator::Complex>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     switch (language)
     {
     case Language::Russian:
@@ -1449,6 +2117,7 @@ template<>
 void Parser<yutovo_calculator::Vector<yutovo_calculator::Real>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     last_language = language;
 }
 
@@ -1463,6 +2132,7 @@ template<>
 void Parser<yutovo_calculator::Vector<yutovo_calculator::Complex>>::SetLocale(Language _language)
 {
     language = _language;
+    solver.language = language;
     switch (language)
     {
     case Language::Russian:

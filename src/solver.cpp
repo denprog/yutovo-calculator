@@ -2232,6 +2232,15 @@ Number Solver<Number>::MatrixIdentifier(const Solver<Number>& solver, Identifier
         catch (const std::bad_variant_access&)
         {
         }
+        try
+        {
+            typename Solver<Number>::ComplexPrecisionVariable variable_function =
+                std::get<typename Solver<Number>::ComplexPrecisionVariable>(*builtin_variable);
+            return (*variable_function)(solver.precision, solver.default_angle_measure);
+        }
+        catch (const std::bad_variant_access&)
+        {
+        }
     }
 
     if constexpr (std::is_same_v<Number, Matrix<Complex>>)
@@ -2293,6 +2302,15 @@ Number Solver<Number>::MatrixImplicitStringMul(const Solver<Number>& solver, Imp
         {
             typename Solver<Number>::PrecisionVariable variable_function = std::get<typename Solver<Number>::PrecisionVariable>(*builtin_variable);
             return solver(op.left) * (*variable_function)(solver.precision);
+        }
+        catch (const std::bad_variant_access&)
+        {
+        }
+        try
+        {
+            typename Solver<Number>::ComplexPrecisionVariable variable_function =
+                std::get<typename Solver<Number>::ComplexPrecisionVariable>(*builtin_variable);
+            return solver(op.left) * (*variable_function)(solver.precision, solver.default_angle_measure);
         }
         catch (const std::bad_variant_access&)
         {
@@ -2359,6 +2377,15 @@ Number Solver<Number>::MatrixImplicitDivMul(const Solver<Number>& solver, Implic
         {
             typename Solver<Number>::PrecisionVariable variable_function = std::get<typename Solver<Number>::PrecisionVariable>(*builtin_variable);
             return solver(op.upper) / solver(op.lower) * (*variable_function)(solver.precision);
+        }
+        catch (const std::bad_variant_access&)
+        {
+        }
+        try
+        {
+            typename Solver<Number>::ComplexPrecisionVariable variable_function =
+                std::get<typename Solver<Number>::ComplexPrecisionVariable>(*builtin_variable);
+            return solver(op.upper) / solver(op.lower) * (*variable_function)(solver.precision, solver.default_angle_measure);
         }
         catch (const std::bad_variant_access&)
         {
@@ -2684,6 +2711,15 @@ Number Solver<Number>::VectorIdentifier(const Solver<Number>& solver, Identifier
         catch (const std::bad_variant_access&)
         {
         }
+        try
+        {
+            typename Solver<Number>::ComplexPrecisionVariable variable_function =
+                std::get<typename Solver<Number>::ComplexPrecisionVariable>(*builtin_variable);
+            return (*variable_function)(solver.precision, solver.default_angle_measure);
+        }
+        catch (const std::bad_variant_access&)
+        {
+        }
     }
 
     if constexpr (std::is_same_v<Number, Vector<Complex>>)
@@ -2745,6 +2781,15 @@ Number Solver<Number>::VectorImplicitStringMul(const Solver<Number>& solver, Imp
         {
             typename Solver<Number>::PrecisionVariable variable_function = std::get<typename Solver<Number>::PrecisionVariable>(*builtin_variable);
             return solver(op.left) * (*variable_function)(solver.precision);
+        }
+        catch (const std::bad_variant_access&)
+        {
+        }
+        try
+        {
+            typename Solver<Number>::ComplexPrecisionVariable variable_function =
+                std::get<typename Solver<Number>::ComplexPrecisionVariable>(*builtin_variable);
+            return solver(op.left) * (*variable_function)(solver.precision, solver.default_angle_measure);
         }
         catch (const std::bad_variant_access&)
         {
@@ -2811,6 +2856,15 @@ Number Solver<Number>::VectorImplicitDivMul(const Solver<Number>& solver, Implic
         {
             typename Solver<Number>::PrecisionVariable variable_function = std::get<typename Solver<Number>::PrecisionVariable>(*builtin_variable);
             return solver(op.upper) / solver(op.lower) * (*variable_function)(solver.precision);
+        }
+        catch (const std::bad_variant_access&)
+        {
+        }
+        try
+        {
+            typename Solver<Number>::ComplexPrecisionVariable variable_function =
+                std::get<typename Solver<Number>::ComplexPrecisionVariable>(*builtin_variable);
+            return solver(op.upper) / solver(op.lower) * (*variable_function)(solver.precision, solver.default_angle_measure);
         }
         catch (const std::bad_variant_access&)
         {

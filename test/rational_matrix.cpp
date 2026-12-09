@@ -151,4 +151,41 @@ TEST_F(CalcTestMatrixRational, module1)
     ASSERT_TRUE(res.ToString() == U"(1/60)") << res.ToStdString(3, 3);
 }
 
+//The power computes element-wise and stays exact; a fractional exponent has no exact rational power, like in the
+//scalar rational parser
+TEST_F(CalcTestMatrixRational, functions_pow1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"pow(((1/2,3/4)),2);");
+    ASSERT_TRUE(res.ToString() == U"(1/4,9/16)") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"pow(2,((3,4)));");
+    ASSERT_TRUE(res.ToString() == U"(8,16)") << res.ToStdString(3, 3);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 3}, U"pow(4,((1/2,2)));"), yutovo_calculator::MathException);
+}
+
+//The absolute value and the sign compute element-wise and stay exact
+TEST_F(CalcTestMatrixRational, functions_abs_sign1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"abs((((-1/2,3/4))));");
+    ASSERT_TRUE(res.ToString() == U"(1/2,3/4)") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"sign(((-1/2,3/4)));");
+    ASSERT_TRUE(res.ToString() == U"(-1,1)") << res.ToStdString(3, 3);
+}
+
+//The minimum and the maximum are the extremal elements of the whole matrix
+TEST_F(CalcTestMatrixRational, functions_min_max1)
+{
+    auto res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"min(((3/2,1/2),(2,5)));");
+    ASSERT_TRUE(res.ToString() == U"(1/2)") << res.ToStdString(3, 3);
+    res = parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"max(((3/2,1/2),(2,5)));");
+    ASSERT_TRUE(res.ToString() == U"(5)") << res.ToStdString(3, 3);
+}
+
+//sqrt is not registered, like in the scalar rational parser: the square root of a rational value is generally not
+//rational; exp is transcendent for the same reason
+TEST_F(CalcTestMatrixRational, functions_not_registered1)
+{
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"sqrt(((4,9)));"), yutovo_calculator::SyntaxException);
+    EXPECT_THROW(parser.Parse(LogicalId{0, 0, 0, 0, 2}, U"exp(((1,2)));"), yutovo_calculator::SyntaxException);
+}
+
 }

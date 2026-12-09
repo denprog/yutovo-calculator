@@ -186,6 +186,13 @@ Use the number of **physical** cores for `-j` (`lscpu -p=Core,Socket | grep -v '
 ### Test runtime
 Running the full `yutovo-editor_tests` suite takes approximately **25 minutes** (symbolic tests are particularly slow due to WebSocket solver round-trips).
 
+## Test Structure
+
+Write a separate test for each function under test. Combine several assertions in one test only when the functions are
+closely related by meaning (min/max, re/im, an international alias of the same function such as tg/tan) or when they
+are parts of one scenario (a user's document flow). Do not write data-table tests that loop over arrays of
+{input, expected} rows.
+
 ## Editor Test Patterns
 
 ### Entering expressions in code blocks

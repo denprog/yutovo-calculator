@@ -17,6 +17,104 @@
 namespace yutovo_calculator
 {
 
+Real exp(const Real& num);
+Real ln(const Real& num);
+Real lg(const Real& num);
+Real sqrt(const Real& num);
+Real integer(const Real& num);
+Real fract(const Real& num);
+Real ceil(const Real& num);
+Real floor(const Real& num);
+Real round(const Real& num);
+Real trunc(const Real& num);
+Real rad(const Real& num);
+Real deg(const Real& num);
+Real minute(const Real& num);
+Real second(const Real& num);
+Real grad(const Real& num);
+Real sin(const Real& num);
+Real cos(const Real& num);
+Real tg(const Real& num);
+Real ctg(const Real& num);
+Real sec(const Real& num);
+Real cosec(const Real& num);
+Real arcsin(const Real& num);
+Real arccos(const Real& num);
+Real arctg(const Real& num);
+Real arcctg(const Real& num);
+Real arcsec(const Real& num);
+Real arccosec(const Real& num);
+Real sh(const Real& num);
+Real ch(const Real& num);
+Real th(const Real& num);
+Real cth(const Real& num);
+Real sch(const Real& num);
+Real csch(const Real& num);
+Real arsh(const Real& num);
+Real arch(const Real& num);
+Real arth(const Real& num);
+Real arcth(const Real& num);
+Real arsch(const Real& num);
+Real arcsch(const Real& num);
+Real abs(const Real& num);
+Real sign(const Real& num);
+Real pow(const Real& num1, const Real& num2);
+Real log(const Real& num1, const Real& num2);
+Real root(const Real& num1, const Real& num2);
+Real pi(const int precision);
+Real exp(const int precision);
+Real arc_minute(const int precision);
+Real arc_second(const int precision);
+
+Complex exp(const Complex& num, int& res_pos);
+Complex ln(const Complex& num, int& res_pos);
+Complex lg(const Complex& num, int& res_pos);
+Complex sqrt(const Complex& num, int& res_pos);
+Complex rad(const Complex& num, int& res_pos);
+Complex deg(const Complex& num, int& res_pos);
+Complex minute(const Complex& num, int& res_pos);
+Complex second(const Complex& num, int& res_pos);
+Complex grad(const Complex& num, int& res_pos);
+Complex sin(const Complex& num, int& res_pos);
+Complex cos(const Complex& num, int& res_pos);
+Complex tg(const Complex& num, int& res_pos);
+Complex ctg(const Complex& num, int& res_pos);
+Complex sec(const Complex& num, int& res_pos);
+Complex cosec(const Complex& num, int& res_pos);
+Complex arcsin(const Complex& num, int& res_pos);
+Complex arccos(const Complex& num, int& res_pos);
+Complex arctg(const Complex& num, int& res_pos);
+Complex arcctg(const Complex& num, int& res_pos);
+Complex arcsec(const Complex& num, int& res_pos);
+Complex arccosec(const Complex& num, int& res_pos);
+Complex sh(const Complex& num, int& res_pos);
+Complex ch(const Complex& num, int& res_pos);
+Complex th(const Complex& num, int& res_pos);
+Complex cth(const Complex& num, int& res_pos);
+Complex sch(const Complex& num, int& res_pos);
+Complex csch(const Complex& num, int& res_pos);
+Complex arsh(const Complex& num, int& res_pos);
+Complex arch(const Complex& num, int& res_pos);
+Complex arth(const Complex& num, int& res_pos);
+Complex arcth(const Complex& num, int& res_pos);
+Complex arsch(const Complex& num, int& res_pos);
+Complex arcsch(const Complex& num, int& res_pos);
+Complex pow(const Complex& num1, const Complex& num2, int& res_pos);
+Complex log(const Complex& num1, const Complex& num2, int& res_pos);
+Complex root(const Complex& num1, const Complex& num2, int& res_pos);
+Complex re(const Complex& num);
+Complex im(const Complex& num);
+Complex mod(const Complex& num);
+Complex arg(const Complex& num);
+Complex abs(const Complex& num);
+Complex sign(const Complex& num);
+Complex pi_complex(const int precision, AngleMeasure angle_measure);
+Complex exp_complex(const int precision, AngleMeasure angle_measure);
+
+Rational pow(const Rational& num1, const Rational& num2);
+Rational abs(const Rational& num);
+Rational sign(const Rational& num);
+
 //A rectangular matrix over one of the number types; the elements are stored row-major.
 template<class Number>
 class Matrix
@@ -288,6 +386,76 @@ private:
             }
         }
         return res;
+    }
+
+    friend Matrix<Number> ForEach(Number (*func)(const Number&), const Matrix<Number>& matrix)
+    {
+        Matrix<Number> res(matrix);
+        for (auto& element : res.numbers)
+            element = func(element);
+        return res;
+    }
+
+    friend Matrix<Number> ForEach(Number (*func)(const Number&, int&), const Matrix<Number>& matrix, int& res_pos)
+    {
+        Matrix<Number> res(matrix);
+        for (auto& element : res.numbers)
+            element = func(element, res_pos);
+        return res;
+    }
+
+    friend Matrix<Number> ForEach(Number (*func)(const Number&, const Number&), const Matrix<Number>& num1, const Matrix<Number>& num2)
+    {
+        if (num1.rows == num2.rows && num1.columns == num2.columns)
+        {
+            Matrix<Number> res(num1);
+            for (size_t i = 0; i < num1.numbers.size(); ++i)
+                res.numbers[i] = func(num1.numbers[i], num2.numbers[i]);
+            return res;
+        }
+        //a single-value argument is broadcast to every element, like the scalar shortcuts of the arithmetic operators
+        if (num1.IsSingleValue())
+        {
+            Matrix<Number> res(num2);
+            for (auto& element : res.numbers)
+                element = func(num1.numbers[0], element);
+            return res;
+        }
+        if (num2.IsSingleValue())
+        {
+            Matrix<Number> res(num1);
+            for (auto& element : res.numbers)
+                element = func(element, num2.numbers[0]);
+            return res;
+        }
+        throw MathException(IncorrectOperation);
+    }
+
+    friend Matrix<Number> ForEach(Number (*func)(const Number&, const Number&, int&), const Matrix<Number>& num1,
+        const Matrix<Number>& num2, int& res_pos)
+    {
+        if (num1.rows == num2.rows && num1.columns == num2.columns)
+        {
+            Matrix<Number> res(num1);
+            for (size_t i = 0; i < num1.numbers.size(); ++i)
+                res.numbers[i] = func(num1.numbers[i], num2.numbers[i], res_pos);
+            return res;
+        }
+        if (num1.IsSingleValue())
+        {
+            Matrix<Number> res(num2);
+            for (auto& element : res.numbers)
+                element = func(num1.numbers[0], element, res_pos);
+            return res;
+        }
+        if (num2.IsSingleValue())
+        {
+            Matrix<Number> res(num1);
+            for (auto& element : res.numbers)
+                element = func(element, num2.numbers[0], res_pos);
+            return res;
+        }
+        throw MathException(IncorrectOperation);
     }
 
 public:
@@ -672,6 +840,487 @@ public:
         }
         else
             return MatrixFromScalar(arccos(cosine));
+    }
+
+public:
+    friend Matrix<Number> exp(const Matrix<Number>& matrix)
+    {
+        return ForEach(exp, matrix);
+    }
+
+    friend Matrix<Number> ln(const Matrix<Number>& matrix)
+    {
+        return ForEach(ln, matrix);
+    }
+
+    friend Matrix<Number> lg(const Matrix<Number>& matrix)
+    {
+        return ForEach(lg, matrix);
+    }
+
+    friend Matrix<Number> sqrt(const Matrix<Number>& matrix)
+    {
+        return ForEach(sqrt, matrix);
+    }
+
+    friend Matrix<Number> integer(const Matrix<Number>& matrix)
+    {
+        return ForEach(integer, matrix);
+    }
+
+    friend Matrix<Number> fract(const Matrix<Number>& matrix)
+    {
+        return ForEach(fract, matrix);
+    }
+
+    friend Matrix<Number> ceil(const Matrix<Number>& matrix)
+    {
+        return ForEach(ceil, matrix);
+    }
+
+    friend Matrix<Number> floor(const Matrix<Number>& matrix)
+    {
+        return ForEach(floor, matrix);
+    }
+
+    friend Matrix<Number> round(const Matrix<Number>& matrix)
+    {
+        return ForEach(round, matrix);
+    }
+
+    friend Matrix<Number> trunc(const Matrix<Number>& matrix)
+    {
+        return ForEach(trunc, matrix);
+    }
+
+    friend Matrix<Number> rad(const Matrix<Number>& matrix)
+    {
+        return ForEach(rad, matrix);
+    }
+
+    friend Matrix<Number> deg(const Matrix<Number>& matrix)
+    {
+        return ForEach(deg, matrix);
+    }
+
+    friend Matrix<Number> minute(const Matrix<Number>& matrix)
+    {
+        return ForEach(minute, matrix);
+    }
+
+    friend Matrix<Number> second(const Matrix<Number>& matrix)
+    {
+        return ForEach(second, matrix);
+    }
+
+    friend Matrix<Number> grad(const Matrix<Number>& matrix)
+    {
+        return ForEach(grad, matrix);
+    }
+
+    friend Matrix<Number> sin(const Matrix<Number>& matrix)
+    {
+        return ForEach(sin, matrix);
+    }
+
+    friend Matrix<Number> cos(const Matrix<Number>& matrix)
+    {
+        return ForEach(cos, matrix);
+    }
+
+    friend Matrix<Number> tg(const Matrix<Number>& matrix)
+    {
+        return ForEach(tg, matrix);
+    }
+
+    friend Matrix<Number> ctg(const Matrix<Number>& matrix)
+    {
+        return ForEach(ctg, matrix);
+    }
+
+    friend Matrix<Number> sec(const Matrix<Number>& matrix)
+    {
+        return ForEach(sec, matrix);
+    }
+
+    friend Matrix<Number> cosec(const Matrix<Number>& matrix)
+    {
+        return ForEach(cosec, matrix);
+    }
+
+    friend Matrix<Number> arcsin(const Matrix<Number>& matrix)
+    {
+        return ForEach(arcsin, matrix);
+    }
+
+    friend Matrix<Number> arccos(const Matrix<Number>& matrix)
+    {
+        return ForEach(arccos, matrix);
+    }
+
+    friend Matrix<Number> arctg(const Matrix<Number>& matrix)
+    {
+        return ForEach(arctg, matrix);
+    }
+
+    friend Matrix<Number> arcctg(const Matrix<Number>& matrix)
+    {
+        return ForEach(arcctg, matrix);
+    }
+
+    friend Matrix<Number> arcsec(const Matrix<Number>& matrix)
+    {
+        return ForEach(arcsec, matrix);
+    }
+
+    friend Matrix<Number> arccosec(const Matrix<Number>& matrix)
+    {
+        return ForEach(arccosec, matrix);
+    }
+
+    friend Matrix<Number> sh(const Matrix<Number>& matrix)
+    {
+        return ForEach(sh, matrix);
+    }
+
+    friend Matrix<Number> ch(const Matrix<Number>& matrix)
+    {
+        return ForEach(ch, matrix);
+    }
+
+    friend Matrix<Number> th(const Matrix<Number>& matrix)
+    {
+        return ForEach(th, matrix);
+    }
+
+    friend Matrix<Number> cth(const Matrix<Number>& matrix)
+    {
+        return ForEach(cth, matrix);
+    }
+
+    friend Matrix<Number> sch(const Matrix<Number>& matrix)
+    {
+        return ForEach(sch, matrix);
+    }
+
+    friend Matrix<Number> csch(const Matrix<Number>& matrix)
+    {
+        return ForEach(csch, matrix);
+    }
+
+    friend Matrix<Number> arsh(const Matrix<Number>& matrix)
+    {
+        return ForEach(arsh, matrix);
+    }
+
+    friend Matrix<Number> arch(const Matrix<Number>& matrix)
+    {
+        return ForEach(arch, matrix);
+    }
+
+    friend Matrix<Number> arth(const Matrix<Number>& matrix)
+    {
+        return ForEach(arth, matrix);
+    }
+
+    friend Matrix<Number> arcth(const Matrix<Number>& matrix)
+    {
+        return ForEach(arcth, matrix);
+    }
+
+    friend Matrix<Number> arsch(const Matrix<Number>& matrix)
+    {
+        return ForEach(arsch, matrix);
+    }
+
+    friend Matrix<Number> arcsch(const Matrix<Number>& matrix)
+    {
+        return ForEach(arcsch, matrix);
+    }
+
+    friend Matrix<Number> abs(const Matrix<Number>& matrix)
+    {
+        return ForEach(abs, matrix);
+    }
+
+    friend Matrix<Number> sign(const Matrix<Number>& matrix)
+    {
+        return ForEach(sign, matrix);
+    }
+
+    friend Matrix<Number> pow(const Matrix<Number>& num1, const Matrix<Number>& num2)
+    {
+        return ForEach(pow, num1, num2);
+    }
+
+    friend Matrix<Number> log(const Matrix<Number>& num1, const Matrix<Number>& num2)
+    {
+        return ForEach(log, num1, num2);
+    }
+
+    friend Matrix<Number> root(const Matrix<Number>& num1, const Matrix<Number>& num2)
+    {
+        return ForEach(root, num1, num2);
+    }
+
+    //The smallest (the largest) element of the matrix; complex elements compare with the canonical ordering, the real part first
+    friend Matrix<Number> min(const Matrix<Number>& matrix)
+    {
+        if (matrix.numbers.empty())
+            throw MathException(IncorrectOperation);
+        Number res = matrix.numbers[0];
+        for (size_t i = 1; i < matrix.numbers.size(); ++i)
+        {
+            if (matrix.numbers[i] < res)
+                res = matrix.numbers[i];
+        }
+        return MatrixFromScalar(res);
+    }
+
+    friend Matrix<Number> max(const Matrix<Number>& matrix)
+    {
+        if (matrix.numbers.empty())
+            throw MathException(IncorrectOperation);
+        Number res = matrix.numbers[0];
+        for (size_t i = 1; i < matrix.numbers.size(); ++i)
+        {
+            if (res < matrix.numbers[i])
+                res = matrix.numbers[i];
+        }
+        return MatrixFromScalar(res);
+    }
+
+public:
+    friend Matrix<Number> exp(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(exp, matrix, res_pos);
+    }
+
+    friend Matrix<Number> ln(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(ln, matrix, res_pos);
+    }
+
+    friend Matrix<Number> lg(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(lg, matrix, res_pos);
+    }
+
+    friend Matrix<Number> sqrt(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(sqrt, matrix, res_pos);
+    }
+
+    friend Matrix<Number> rad(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(rad, matrix, res_pos);
+    }
+
+    friend Matrix<Number> deg(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(deg, matrix, res_pos);
+    }
+
+    friend Matrix<Number> minute(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(minute, matrix, res_pos);
+    }
+
+    friend Matrix<Number> second(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(second, matrix, res_pos);
+    }
+
+    friend Matrix<Number> grad(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(grad, matrix, res_pos);
+    }
+
+    friend Matrix<Number> sin(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(sin, matrix, res_pos);
+    }
+
+    friend Matrix<Number> cos(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(cos, matrix, res_pos);
+    }
+
+    friend Matrix<Number> tg(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(tg, matrix, res_pos);
+    }
+
+    friend Matrix<Number> ctg(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(ctg, matrix, res_pos);
+    }
+
+    friend Matrix<Number> sec(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(sec, matrix, res_pos);
+    }
+
+    friend Matrix<Number> cosec(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(cosec, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arcsin(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arcsin, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arccos(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arccos, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arctg(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arctg, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arcctg(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arcctg, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arcsec(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arcsec, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arccosec(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arccosec, matrix, res_pos);
+    }
+
+    friend Matrix<Number> sh(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(sh, matrix, res_pos);
+    }
+
+    friend Matrix<Number> ch(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(ch, matrix, res_pos);
+    }
+
+    friend Matrix<Number> th(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(th, matrix, res_pos);
+    }
+
+    friend Matrix<Number> cth(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(cth, matrix, res_pos);
+    }
+
+    friend Matrix<Number> sch(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(sch, matrix, res_pos);
+    }
+
+    friend Matrix<Number> csch(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(csch, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arsh(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arsh, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arch(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arch, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arth(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arth, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arcth(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arcth, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arsch(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arsch, matrix, res_pos);
+    }
+
+    friend Matrix<Number> arcsch(const Matrix<Number>& matrix, int& res_pos)
+    {
+        return ForEach(arcsch, matrix, res_pos);
+    }
+
+    friend Matrix<Number> pow(const Matrix<Number>& num1, const Matrix<Number>& num2, int& res_pos)
+    {
+        return ForEach(pow, num1, num2, res_pos);
+    }
+
+    friend Matrix<Number> log(const Matrix<Number>& num1, const Matrix<Number>& num2, int& res_pos)
+    {
+        return ForEach(log, num1, num2, res_pos);
+    }
+
+    friend Matrix<Number> root(const Matrix<Number>& num1, const Matrix<Number>& num2, int& res_pos)
+    {
+        return ForEach(root, num1, num2, res_pos);
+    }
+
+    friend Matrix<Number> re(const Matrix<Number>& matrix)
+    {
+        return ForEach(re, matrix);
+    }
+
+    friend Matrix<Number> im(const Matrix<Number>& matrix)
+    {
+        return ForEach(im, matrix);
+    }
+
+    friend Matrix<Number> mod(const Matrix<Number>& matrix)
+    {
+        return ForEach(mod, matrix);
+    }
+
+    friend Matrix<Number> arg(const Matrix<Number>& matrix)
+    {
+        return ForEach(arg, matrix);
+    }
+
+    //The built-in variable factories; the element type constants differ per instantiation, so the same signature would
+    //clash between the instantiations as a namespace-scope friend, hence static members instantiated on use
+    static Matrix<Number> PiMatrixReal(const int precision)
+    {
+        return MatrixFromScalar(Number(pi(precision)));
+    }
+
+    static Matrix<Number> ExpMatrixReal(const int precision)
+    {
+        return MatrixFromScalar(Number(exp(precision)));
+    }
+
+    static Matrix<Number> ArcMinuteMatrixReal(const int precision)
+    {
+        return MatrixFromScalar(Number(arc_minute(precision)));
+    }
+
+    static Matrix<Number> ArcSecondMatrixReal(const int precision)
+    {
+        return MatrixFromScalar(Number(arc_second(precision)));
+    }
+
+    static Matrix<Number> PiMatrixComplex(const int precision, AngleMeasure angle_measure)
+    {
+        return MatrixFromScalar(Number(pi_complex(precision, angle_measure)));
+    }
+
+    static Matrix<Number> ExpMatrixComplex(const int precision, AngleMeasure angle_measure)
+    {
+        return MatrixFromScalar(Number(exp_complex(precision, angle_measure)));
     }
 
 public:
