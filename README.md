@@ -1,5 +1,5 @@
 # Yutovo project
-Yutovo is a powerful calculator with graphical representation of mathematics operations inside a text editor.
+Yutovo is a visual math notebook.
 
 Yutovo calculator is a library for calculations using its own simple syntax.
 
