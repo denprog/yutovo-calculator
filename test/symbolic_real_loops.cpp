@@ -88,7 +88,7 @@ TEST_F(CalcTestSymbolicReal, for_threads)
     for (int t = 0; t < threads_count; ++t)
     {
         threads.emplace_back(
-            [&failures, t]()
+            [&failures, t, iterations]()
             {
                 Parser<Symbolic<Real>> p(3, Language::English);
                 for (int iter = 0; iter < iterations; ++iter)
@@ -177,7 +177,7 @@ TEST_F(CalcTestSymbolicReal, if_threads)
     for (int t = 0; t < threads_count; ++t)
     {
         threads.emplace_back(
-            [&failures, t]()
+            [&failures, t, iterations]()
             {
                 Parser<Symbolic<Real>> p(3, Language::English);
                 for (int iter = 0; iter < iterations; ++iter)
