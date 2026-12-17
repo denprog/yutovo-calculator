@@ -2507,7 +2507,13 @@ std::string MatrixToJson(const giac::gen& matrix, int result_type, const FormatC
             cells.push_back(Symbolic<Real>::JsonCodeRow(EmitJson(ast, ctx)));
         }
     }
-    std::string el = std::string(R"({"type":60,"rows":)") + std::to_string(rows.size()) + R"(,"columns":)" + 
+    if (columns == 0)
+    {
+        std::string empty = std::string(R"({"type":60,"rows":1,"columns":1,"elements":[)") + Symbolic<Real>::JsonShape() + "," +
+            R"({"type":7,"elements":[]})" + "," + Symbolic<Real>::JsonShape() + "]}";
+        return Symbolic<Real>::JsonResultWrapper(result_type, empty);
+    }
+    std::string el = std::string(R"({"type":60,"rows":)") + std::to_string(rows.size()) + R"(,"columns":)" +
         std::to_string(columns) + R"(,"elements":[)" + Symbolic<Real>::JsonShape();
     for (size_t i = 0; i < cells.size(); ++i)
     {

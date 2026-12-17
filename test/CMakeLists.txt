@@ -63,6 +63,7 @@ add_executable(${PROJECT_NAME}_tests
 	symbolic_real_numbers.cpp
 	symbolic_real_arithmetic.cpp
 	symbolic_real_variables.cpp
+	symbolic_real_equations.cpp
 	symbolic_real_functions.cpp
 	symbolic_real_trigonometric.cpp
 	symbolic_real_integrals.cpp
@@ -74,6 +75,7 @@ add_executable(${PROJECT_NAME}_tests
 	symbolic_rational_numbers.cpp
 	symbolic_rational_arithmetic.cpp
 	symbolic_rational_variables.cpp
+	symbolic_rational_equations.cpp
 	symbolic_rational_functions.cpp
 	symbolic_rational_trigonometric.cpp
 	symbolic_rational_integrals.cpp
@@ -85,6 +87,7 @@ add_executable(${PROJECT_NAME}_tests
 	symbolic_complex_numbers.cpp
 	symbolic_complex_arithmetic.cpp
 	symbolic_complex_variables.cpp
+	symbolic_complex_equations.cpp
 	symbolic_complex_functions.cpp
 	symbolic_complex_trigonometric.cpp
 	symbolic_complex_integrals.cpp

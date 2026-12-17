@@ -136,6 +136,7 @@ struct SolverSymbols
     mutable std::map<std::pair<std::u32string, std::u32string>, UndeclaredName> undeclared_functions;
     mutable std::map<std::u32string, std::vector<std::u32string>> lists; //user lists
     mutable std::map<std::u32string, std::u32string> strings; //user strings
+    mutable std::deque<std::pair<LogicalId, Number>> equations; //remembered equations of the document to solve their variables later
 
     std::map<std::u32string, BuiltinFunction> buildin_functions;
     std::map<std::u32string, BuiltinTrigonometricFunction> trigonometric_functions;
@@ -2619,6 +2620,54 @@ struct Solver : public boost::static_visitor<Number>
                 BOOST_FOREACH(typename ScriptNode<Number>::Operand const& op, script.list)
                 {
                     CheckBreak(parser_context);
+                    //an equation statement or a system of them at the top level of the script is remembered to solve
+                    //its variables later, a bare identifier statement asks the remembered equations for the variable's value
+                    if (op.type() == typeid(ExpressionNode<Number>))
+                    {
+                        const ExpressionNode<Number>& root = RootOperand(boost::get<ExpressionNode<Number>>(op));
+                        if (root.rest.empty())
+                        {
+                            if (root.first.type() == typeid(CompareNode<Number>))
+                            {
+                                const CompareNode<Number>& compare = boost::get<CompareNode<Number>>(root.first);
+                                if (compare.sign == U"==")
+                                {
+                                    res = RememberEquation(compare);
+                                    continue;
+                                }
+                            }
+                            else if (root.first.type() == typeid(ArrayNode<Number>))
+                            {
+                                const ArrayNode<Number>& array = boost::get<ArrayNode<Number>>(root.first);
+                                //a system is a literal whose every element is an equation
+                                bool equations = !array.array.empty();
+                                BOOST_FOREACH(const ExpressionNode<Number>& element, array.array)
+                                {
+                                    const ExpressionNode<Number>& element_root = RootOperand(element);
+                                    if (!element_root.rest.empty() || element_root.first.type() != typeid(CompareNode<Number>) ||
+                                        boost::get<CompareNode<Number>>(element_root.first).sign != U"==")
+                                    {
+                                        equations = false;
+                                        break;
+                                    }
+                                }
+                                if (equations)
+                                {
+                                    res = RememberEquations(array);
+                                    continue;
+                                }
+                            }
+                            else if (root.first.type() == typeid(IdentifierNode<Number>))
+                            {
+                                Number value;
+                                if (SolveEquationsForIdentifier(boost::get<IdentifierNode<Number>>(root.first), value))
+                                {
+                                    res = value;
+                                    continue;
+                                }
+                            }
+                        }
+                    }
                     res = boost::apply_visitor(*this, op);
                 }
             }
@@ -2670,6 +2719,148 @@ struct Solver : public boost::static_visitor<Number>
     void PushTempVariable(const std::u32string& name, Number& value) const
     {
         symbols->temp_variables.push_back(TempVariable(name, value));
+    }
+
+    //Builds the giac equation of the comparison's sides
+    giac::gen EquationValue(const ExpressionNode<Number>& left, const ExpressionNode<Number>& right) const
+    {
+        Number first = (*this)(left);
+        Number second = (*this)(right);
+        return giac::symb_equal(*first.expr, *second.expr);
+    }
+
+    //The grammar wraps a statement's operand in an extra ExpressionNode, the root operand stands after unwrapping it
+    static const ExpressionNode<Number>& RootOperand(const ExpressionNode<Number>& statement)
+    {
+        const ExpressionNode<Number>* root = &statement;
+        while (root->rest.empty() && root->first.type() == typeid(ExpressionNode<Number>))
+            root = &boost::get<ExpressionNode<Number>>(root->first);
+        return *root;
+    }
+
+    //The equations are remembered per the statement's position: re-parsing the same row replaces its equations
+    void RememberEquationValue(const LogicalId& position, const Number& value) const
+    {
+        for (auto& equation : symbols->equations)
+        {
+            if (equation.first == position)
+            {
+                equation.second = value;
+                return;
+            }
+        }
+        symbols->equations.push_back(std::make_pair(position, value));
+    }
+
+    //The equation statement is remembered to solve its variables later, the result prints the equation like a vector literal
+    Number RememberEquation(const CompareNode<Number>& compare) const
+    {
+        giac::vecteur equations;
+        equations.push_back(EquationValue(compare.left, compare.right));
+        AddEquationDependencies(equations);
+        Number res(precision);
+        *res.expr = giac::gen(equations);
+        RememberEquationValue(compare.id, res);
+        Number echo(precision);
+        //the single-row matrix form prints the equation bypassing the format pipeline, which cannot parse the equal sign
+        *echo.expr = Number::SymbolicVectorResult(equations);
+        return echo;
+    }
+
+    //The system statement is remembered as one entry holding all its equations, the result prints them like a vector literal
+    Number RememberEquations(const ArrayNode<Number>& system) const
+    {
+        giac::vecteur equations;
+        BOOST_FOREACH(const ExpressionNode<Number>& element, system.array)
+        {
+            const ExpressionNode<Number>& element_root = RootOperand(element);
+            const CompareNode<Number>& compare = boost::get<CompareNode<Number>>(element_root.first);
+            equations.push_back(EquationValue(compare.left, compare.right));
+        }
+        AddEquationDependencies(equations);
+        Number res(precision);
+        *res.expr = giac::gen(equations);
+        RememberEquationValue(system.id, res);
+        Number echo(precision);
+        *echo.expr = Number::SymbolicVectorResult(equations);
+        return echo;
+    }
+
+    //The unknowns of the equations become dependencies of the statement, so the rows using them re-solve when the equations change
+    void AddEquationDependencies(const giac::vecteur& equations) const
+    {
+        if (!dependencies)
+            return;
+        for (const auto& equation : equations)
+        {
+            for (auto& name : giac::lidnt(equation))
+            {
+                std::u32string unknown = ToUtfString(name._IDNTptr->name());
+                if (std::find(dependencies->begin(), dependencies->end(), unknown) == dependencies->end())
+                    dependencies->push_back(unknown);
+            }
+        }
+    }
+
+    //Tells whether the equations of a remembered statement mention the unknown
+    static bool MentionsUnknown(const Number& equations, const std::u32string& name)
+    {
+        const giac::gen& value = *equations.expr;
+        if (value.type == giac::_VECT)
+        {
+            for (const auto& equation : *value._VECTptr)
+                for (const auto& unknown : giac::lidnt(equation))
+                    if (ToUtfString(unknown._IDNTptr->name()) == name)
+                        return true;
+            return false;
+        }
+        for (const auto& unknown : giac::lidnt(value))
+            if (ToUtfString(unknown._IDNTptr->name()) == name)
+                return true;
+        return false;
+    }
+
+    //A bare identifier statement asks the remembered equations for the value of the variable,
+    //a name that is a variable of any kind keeps its normal meaning
+    bool SolveEquationsForIdentifier(const IdentifierNode<Number>& identifier, Number& res) const
+    {
+        Number builtin_value;
+        if (!identifier.subscript.empty() || FindTempVariable(identifier.name) || FindVariable(identifier.name, identifier.subscript) ||
+            FindBuiltinVariable(identifier.name) || FindBuiltinIdentifier(identifier.name, builtin_value))
+            return false;
+        AddDependency(identifier);
+        //the latest statement defining the variable supersedes the earlier ones, like an assignment redefines it
+        bool found = false;
+        LogicalId statement_id;
+        for (const auto& remembered : symbols->equations)
+        {
+            if (!IsLess(remembered.first, id) || !MentionsUnknown(remembered.second, identifier.name))
+                continue;
+            if (!found || IsLess(statement_id, remembered.first))
+            {
+                found = true;
+                statement_id = remembered.first;
+            }
+        }
+        if (!found)
+            return false;
+        giac::vecteur equations;
+        for (const auto& remembered : symbols->equations)
+        {
+            if (remembered.first != statement_id)
+                continue;
+            const giac::gen& value = *remembered.second.expr;
+            if (value.type == giac::_VECT)
+            {
+                for (const auto& equation : *value._VECTptr)
+                    equations.push_back(equation);
+            }
+            else
+                equations.push_back(value);
+        }
+        if (equations.empty())
+            return false;
+        return Number::SolveEquations(precision, equations, identifier.name, res);
     }
 
     void SetTempVariable(const std::u32string& name, Number& value) const
@@ -3108,6 +3299,12 @@ struct Solver : public boost::static_visitor<Number>
         //declarations that failed at this position are not actual anymore
         EraseUndeclaredNames(symbols->undeclared_variables, id);
         EraseUndeclaredNames(symbols->undeclared_functions, id);
+        symbols->equations.erase(std::remove_if(symbols->equations.begin(), symbols->equations.end(),
+            [id](auto const& equation)
+            {
+                return equation.first == id;
+            }),
+            symbols->equations.end());
 
         auto var_it = symbols->variables.erase(std::remove_if(symbols->variables.begin(), symbols->variables.end(), 
             [id, name](auto& var)
@@ -3146,7 +3343,13 @@ struct Solver : public boost::static_visitor<Number>
 
     bool RemoveIdentifier(LogicalId id) const
     {
-        auto var_it = symbols->variables.erase(std::remove_if(symbols->variables.begin(), symbols->variables.end(), 
+        symbols->equations.erase(std::remove_if(symbols->equations.begin(), symbols->equations.end(),
+            [id](auto const& equation)
+            {
+                return equation.first == id;
+            }),
+            symbols->equations.end());
+        auto var_it = symbols->variables.erase(std::remove_if(symbols->variables.begin(), symbols->variables.end(),
             [id](auto& var)
             {
                 return var.id == id;

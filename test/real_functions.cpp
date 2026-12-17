@@ -642,4 +642,13 @@ TEST_F(CalcTestReal, module1)
     EXPECT_THROW(parser.Parse(LogicalId{0, 0, 5}, U"|-3;"), yutovo_calculator::SyntaxException);
 }
 
+//A comparison is a parenthesized operand whose value is one or zero, equations are solved by the symbolic parsers only
+TEST_F(CalcTestReal, comparison1)
+{
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"(5==5);", 3);
+    ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
+    r = parser.Parse(LogicalId{0, 0, 2}, U"(5==6);", 3);
+    ASSERT_TRUE(r.ToStdString(3, 3) == "0.E+0") << r.ToStdString(3, 3);
+}
+
 }

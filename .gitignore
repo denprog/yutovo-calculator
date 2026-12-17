@@ -5,3 +5,4 @@ build_web
 .mcp.json
 .claude
 .zcode
+.cache

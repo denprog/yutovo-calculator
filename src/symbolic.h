@@ -1820,6 +1820,230 @@ private:
         return giac::gen(rows, giac::_MATRIX__VECT);
     }
 
+    //Solves the equations for the variable
+    static bool SolveEquations(const int _precision, const giac::vecteur& equations, const std::u32string& variable,
+        Symbolic<Number>& result)
+    {
+        GiacMpfrStateGuard mpfr_guard;
+        GiacOutputGuard output_guard;
+        result = Symbolic<Number>(_precision);
+        try
+        {
+            //the literals of the equations evaluate to decimal reals in the real type, the roots must stay
+            //exact fractions and radicals - solve over the exactified equations
+            giac::vecteur exact_equations;
+            exact_equations.reserve(equations.size());
+            for (const auto& equation : equations)
+                exact_equations.push_back(giac::exact(equation, result.Context()));
+            //the equations are split into groups connected by shared unknowns: giac answers self-referential
+            //expressions when one solve mixes equations of independent unknowns, the query is answered by its own group
+            std::vector<giac::vecteur> names(exact_equations.size());
+            for (size_t i = 0; i < exact_equations.size(); ++i)
+                names[i] = giac::lidnt(exact_equations[i]);
+            std::vector<size_t> group(exact_equations.size());
+            for (size_t i = 0; i < group.size(); ++i)
+                group[i] = i;
+            auto root_of_group =
+                [&group](size_t index)
+                {
+                    while (group[index] != index)
+                        index = group[index];
+                    return index;
+                };
+            for (size_t i = 0; i < exact_equations.size(); ++i)
+                for (size_t j = i + 1; j < exact_equations.size(); ++j)
+                {
+                    bool shared = false;
+                    for (const auto& left_name : names[i])
+                    {
+                        for (const auto& right_name : names[j])
+                            if (std::string(left_name._IDNTptr->name()) == std::string(right_name._IDNTptr->name()))
+                                shared = true;
+                        if (shared)
+                            break;
+                    }
+                    if (shared)
+                        group[root_of_group(j)] = root_of_group(i);
+                }
+            //the queried variable must be an unknown of the equations
+            size_t query_equation = exact_equations.size();
+            for (size_t i = 0; i < exact_equations.size(); ++i)
+                for (const auto& name : names[i])
+                    if (ToUtfString(name._IDNTptr->name()) == variable)
+                        query_equation = i;
+            if (query_equation == exact_equations.size())
+                return false;
+            giac::vecteur group_equations;
+            for (size_t i = 0; i < exact_equations.size(); ++i)
+                if (root_of_group(i) == root_of_group(query_equation))
+                    group_equations.push_back(exact_equations[i]);
+            //the unknowns of the group give the columns of the solution tuples, sorted for a deterministic order
+            giac::vecteur unknowns;
+            for (const auto& equation : group_equations)
+                for (const auto& name : giac::lidnt(equation))
+                    if (std::find(unknowns.begin(), unknowns.end(), name) == unknowns.end())
+                        unknowns.push_back(name);
+            std::sort(unknowns.begin(), unknowns.end(),
+                [](const giac::gen& left, const giac::gen& right)
+                {
+                    return std::string(left._IDNTptr->name()) < std::string(right._IDNTptr->name());
+                });
+            size_t column = unknowns.size();
+            for (size_t i = 0; i < unknowns.size(); ++i)
+                if (ToUtfString(unknowns[i]._IDNTptr->name()) == variable)
+                {
+                    column = i;
+                    break;
+                }
+            //the complex type solves for complex roots, the calculator's contexts never set the complex mode themselves
+            int isolate_mode = int(giac::complex_mode(result.Context())) | (int(giac::all_trig_sol(result.Context())) << 1);
+            if constexpr (std::is_same_v<Number, Complex>)
+                isolate_mode |= 1;
+            giac::vecteur solutions;
+            if (group_equations.size() <= unknowns.size())
+                solutions = giac::solve(giac::gen(group_equations), giac::gen(unknowns), isolate_mode, result.Context());
+            else
+            {
+                //giac returns nothing for an over-determined system: solve a subset of the equations first,
+                //then check every remaining one by substituting the solution tuples into it
+                std::vector<size_t> order(group_equations.size());
+                for (size_t i = 0; i < order.size(); ++i)
+                    order[i] = i;
+                std::stable_sort(order.begin(), order.end(),
+                    [&group_equations](size_t left, size_t right)
+                    {
+                        return giac::lidnt(group_equations[left]).size() < giac::lidnt(group_equations[right]).size();
+                    });
+                giac::vecteur subset;
+                std::vector<bool> taken(group_equations.size(), false);
+                giac::vecteur covered;
+                for (size_t index : order)
+                {
+                    if (subset.size() == unknowns.size())
+                        break;
+                    bool adds_unknown = false;
+                    for (const auto& name : giac::lidnt(group_equations[index]))
+                        if (std::find(covered.begin(), covered.end(), name) == covered.end())
+                            adds_unknown = true;
+                    if (!adds_unknown)
+                        continue;
+                    subset.push_back(group_equations[index]);
+                    taken[index] = true;
+                    for (const auto& name : giac::lidnt(group_equations[index]))
+                        if (std::find(covered.begin(), covered.end(), name) == covered.end())
+                            covered.push_back(name);
+                }
+                for (size_t index : order)
+                {
+                    if (subset.size() == unknowns.size())
+                        break;
+                    if (!taken[index])
+                    {
+                        subset.push_back(group_equations[index]);
+                        taken[index] = true;
+                    }
+                }
+                solutions = giac::solve(giac::gen(subset), giac::gen(unknowns), isolate_mode, result.Context());
+                //a failure report comes as a solution holding a string
+                for (const auto& solution : solutions)
+                    if (solution.type == giac::_STRNG)
+                        throw MathException(IncorrectOperation);
+                giac::vecteur filtered;
+                for (const auto& solution : solutions)
+                {
+                    //the values of the whole tuple in the order of the unknowns
+                    giac::vecteur tuple;
+                    for (size_t i = 0; i < unknowns.size(); ++i)
+                    {
+                        giac::gen value = solution;
+                        if (value.type == giac::_VECT)
+                        {
+                            if (i >= value._VECTptr->size())
+                                throw MathException(IncorrectOperation);
+                            value = (*value._VECTptr)[i];
+                        }
+                        //a solution component may come as the equation variable=value
+                        if (value.is_symb_of_sommet(giac::at_equal))
+                            value = value._SYMBptr->feuille[1];
+                        tuple.push_back(value);
+                    }
+                    bool satisfies = true;
+                    for (size_t index = 0; index < group_equations.size(); ++index)
+                    {
+                        if (taken[index])
+                            continue;
+                        //the equation checks as the difference of its sides, an equation node never equals zero itself
+                        giac::gen rest_equation = group_equations[index];
+                        if (rest_equation.is_symb_of_sommet(giac::at_equal))
+                            rest_equation = rest_equation._SYMBptr->feuille[0] - rest_equation._SYMBptr->feuille[1];
+                        giac::gen rest = giac::normal(giac::subst(rest_equation, unknowns, tuple, false, result.Context()),
+                            result.Context());
+                        //a check that stays symbolic cannot reject a tuple, a numeric non-zero does
+                        if (!giac::is_zero(rest, result.Context()) && giac::lidnt(rest).empty())
+                            satisfies = false;
+                    }
+                    if (satisfies)
+                        filtered.push_back(solution);
+                }
+                solutions = filtered;
+            }
+            //a failure report comes as a solution holding a string
+            for (const auto& solution : solutions)
+                if (solution.type == giac::_STRNG)
+                    throw MathException(IncorrectOperation);
+            if (solutions.empty())
+            {
+                //an empty solution set fails the solve of a real type, the complex type answers with the empty set
+                if constexpr (std::is_same_v<Number, Complex>)
+                {
+                    //the wrapped form prints and serializes like an empty vector literal ()
+                    *result.expr = SymbolicVectorResult(giac::vecteur{});
+                    return true;
+                }
+                throw MathException(IncorrectOperation);
+            }
+            //extract the component of the queried variable from every solution tuple
+            giac::vecteur values;
+            for (const auto& solution : solutions)
+            {
+                giac::gen value = solution;
+                if (value.type == giac::_VECT)
+                {
+                    if (column >= value._VECTptr->size())
+                        throw MathException(IncorrectOperation);
+                    value = (*value._VECTptr)[column];
+                }
+                //a solution component may come as the equation variable=value
+                if (value.is_symb_of_sommet(giac::at_equal))
+                    value = value._SYMBptr->feuille[1];
+                values.push_back(value);
+            }
+            //the real type answers with the numeric values of the roots, like every real result;
+            //an integer root stays exact, a parametric root keeps its symbols - evalf cannot remove them
+            if constexpr (std::is_same_v<Number, Real>)
+                for (auto& value : values)
+                    if (value.type != giac::_INT_)
+                        value = giac::evalf(value, 1, result.Context());
+            if (values.size() == 1)
+                *result.expr = values.front();
+            else
+                *result.expr = SymbolicVectorResult(values);
+            return true;
+        }
+        catch (const MathException&)
+        {
+            throw;
+        }
+        catch (const ParserException&)
+        {
+            throw;
+        }
+        catch (...)
+        {
+            throw MathException(IncorrectOperation);
+        }
+    }
+
     int precision = 0;
     mutable giac::context context;
     std::unique_ptr<giac::gen> expr;
