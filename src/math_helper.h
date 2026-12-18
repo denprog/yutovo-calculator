@@ -63,7 +63,8 @@ enum class Language
 	BrazilianPortuguese,
 	German,
 	French,
-	Italian
+	Italian,
+	Dutch
 };
 
 class Real;

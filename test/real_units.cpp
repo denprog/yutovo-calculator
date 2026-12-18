@@ -1582,6 +1582,234 @@ TEST_F(CalcTestReal, italian_locale_switch)
     ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
 }
 
+TEST_F(CalcTestReal, dutch_language_to_string)
+{
+    ASSERT_TRUE(LanguageToString(Language::Dutch) == "Dutch");
+}
+
+TEST_F(CalcTestReal, dutch_units_and_currencies)
+{
+    parser.SetLocale(Language::Dutch);
+
+    //SI units are available under the Dutch locale with the international identifiers
+    std::string s = parser.GetSuitableUnit(LogicalId{0, 0, 2}, parser.Parse(LogicalId{0, 0, 2}, U"1km;")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "1.E+0(km)") << s;
+
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 3}, parser.Parse(LogicalId{0, 0, 3}, U"0.2m;")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "2.E+0(dm)") << s;
+
+    //angle identifiers
+    auto r = parser.Parse(LogicalId{0, 0, 4}, U"sin(90deg);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
+
+    r = parser.Parse(LogicalId{0, 0, 5}, U"2rad;");
+    ASSERT_TRUE(r.GetAngleMeasure() == AngleMeasure::Radian) << r.ToStdString(3, 3);
+
+    //currencies
+    r = parser.Parse(LogicalId{0, 0, 6}, U"1₽*2;");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "2.E+0(₽)") << r.ToStdString(3, 3);
+
+    //physical constants: speed of light is available under the Dutch locale
+    r = parser.Parse(LogicalId{0, 0, 7}, U"c;");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "2.998E+8((m)/(s))") << r.ToStdString(3, 3);
+
+    //Russian and American unit systems use Dutch word identifiers
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 8}, parser.Parse(LogicalId{0, 0, 8}, U"1werst{rus};")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "1.E+0(werst){rus}") << s;
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 9}, parser.Parse(LogicalId{0, 0, 9}, U"1duim{us};")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "1.E+0(duim){us}") << s;
+}
+
+TEST_F(CalcTestReal, dutch_builtin_unit_names)
+{
+    parser.SetLocale(Language::Dutch);
+
+    //base units and currencies: ListBuiltinUnits
+    std::vector<std::pair<std::u32string, std::u32string>> builtin_units;
+    parser.ListBuiltinUnits(builtin_units);
+    auto has = 
+        [&builtin_units](const std::u32string& id, const std::u32string& name)
+        {
+            return std::find_if(builtin_units.begin(), builtin_units.end(),
+                [&](auto& p)
+                {
+                    return p.first == id && p.second == name;
+                }) != builtin_units.end();
+        };
+
+    EXPECT_TRUE(has(U"m", U"meter"));
+    EXPECT_TRUE(has(U"kg", U"kilogram"));
+    EXPECT_TRUE(has(U"s", U"seconde"));
+    EXPECT_TRUE(has(U"A", U"ampère"));
+    EXPECT_TRUE(has(U"cd", U"candela"));
+    EXPECT_TRUE(has(U"K", U"kelvin"));
+    EXPECT_TRUE(has(U"mol", U"mol"));
+    EXPECT_TRUE(has(U"sr", U"steradiaal"));
+    EXPECT_TRUE(has(U"₽", U"roebel"));
+    EXPECT_TRUE(has(U"$", U"dollar"));
+    EXPECT_TRUE(has(U"€", U"euro"));
+    EXPECT_TRUE(has(U"¥", U"yuan"));
+    EXPECT_TRUE(has(U"₹", U"roepie"));
+    EXPECT_TRUE(has(U"R$", U"real"));
+
+    //derived units (SI prefixes, time words, unit systems): ListUserUnits
+    std::vector<CustomUnit<Real>> units;
+    parser.ListUserUnits(units);
+    auto has_unit = 
+        [&units](const std::u32string& id, const std::u32string& name)
+        {
+            return std::find_if(units.begin(), units.end(),
+                [&](auto& p)
+                {
+                    return p.name == id && p.description == name;
+                }) != units.end();
+        };
+
+    EXPECT_TRUE(has_unit(U"nm", U"nanometer"));
+    EXPECT_TRUE(has_unit(U"mcm", U"micrometer"));
+    EXPECT_TRUE(has_unit(U"km", U"kilometer"));
+    EXPECT_TRUE(has_unit(U"mg", U"milligram"));
+    EXPECT_TRUE(has_unit(U"kV", U"kilovolt"));
+    EXPECT_TRUE(has_unit(U"mcWb", U"microweber"));
+    EXPECT_TRUE(has_unit(U"mT", U"millitesla"));
+    EXPECT_TRUE(has_unit(U"kOhm", U"kiloohm"));
+    EXPECT_TRUE(has_unit(U"nF", U"nanofarad"));
+    EXPECT_TRUE(has_unit(U"mcGy", U"microgray"));
+    EXPECT_TRUE(has_unit(U"l", U"liter"));
+    EXPECT_TRUE(has_unit(U"ml", U"milliliter"));
+    EXPECT_TRUE(has_unit(U"ha", U"hectare"));
+    EXPECT_TRUE(has_unit(U"ang", U"angstrom"));
+
+    //word identifiers carry no display description (like in the English tree)
+    auto has_unit_id = 
+        [&units](const std::u32string& id)
+        {
+            return std::find_if(units.begin(), units.end(),
+                [&](auto& p)
+                {
+                    return p.name == id;
+                }) != units.end();
+        };
+
+    //Dutch time identifiers
+    EXPECT_TRUE(has_unit_id(U"uur"));
+    EXPECT_TRUE(has_unit_id(U"dag"));
+    EXPECT_TRUE(has_unit_id(U"week"));
+    EXPECT_TRUE(has_unit_id(U"jaar"));
+
+    //Dutch word identifiers of the American and Russian unit systems
+    auto has_sys_unit = 
+        [&units](const std::u32string& id, const std::u32string& system)
+        {
+            return std::find_if(units.begin(), units.end(),
+                [&](auto& p)
+                {
+                    return p.name == id && p.system == system;
+                }) != units.end();
+        };
+
+    EXPECT_TRUE(has_sys_unit(U"duim", U"us"));
+    EXPECT_TRUE(has_sys_unit(U"voet", U"us"));
+    EXPECT_TRUE(has_sys_unit(U"mijl", U"us"));
+    EXPECT_TRUE(has_sys_unit(U"pond", U"us"));
+    EXPECT_TRUE(has_sys_unit(U"gallon", U"us"));
+    EXPECT_TRUE(has_sys_unit(U"theelepel", U"us"));
+    EXPECT_TRUE(has_sys_unit(U"werst", U"rus"));
+    EXPECT_TRUE(has_sys_unit(U"arsjin", U"rus"));
+    EXPECT_TRUE(has_sys_unit(U"pond", U"rus"));
+    EXPECT_TRUE(has_sys_unit(U"zolotnik", U"rus"));
+    EXPECT_TRUE(has_sys_unit(U"glas", U"rus"));
+    EXPECT_TRUE(has_sys_unit(U"uur", U"rus"));
+
+    //physical constants: ListUserVariables
+    std::vector<std::pair<std::u32string, std::u32string>> variables;
+    parser.ListUserVariables(variables);
+    auto has_var = 
+        [&variables](const std::u32string& id, const std::u32string& name)
+        {
+            return std::find_if(variables.begin(), variables.end(),
+                [&](auto& p)
+                {
+                    return p.first == id && p.second == name;
+                }) != variables.end();
+        };
+
+    EXPECT_TRUE(has_var(U"c", U"lichtsnelheid"));
+    EXPECT_TRUE(has_var(U"G", U"gravitatieconstante"));
+    EXPECT_TRUE(has_var(U"h", U"constante van Planck"));
+    EXPECT_TRUE(has_var(U"k", U"constante van Boltzmann"));
+    EXPECT_TRUE(has_var(U"e_c", U"elementaire lading"));
+    EXPECT_TRUE(has_var(U"g_a", U"valversnelling"));
+}
+
+TEST_F(CalcTestReal, dutch_word_units_parse)
+{
+    parser.SetLocale(Language::Dutch);
+
+    //Dutch time identifiers
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"2jaar;");
+    EXPECT_TRUE(r.ToStdString(3, 3) == "6.307E+7(s)") << r.ToStdString(3, 3);
+    r = parser.Parse(LogicalId{0, 0, 2}, U"1week;");
+    EXPECT_TRUE(r.ToStdString(3, 3) == "6.048E+5(s)") << r.ToStdString(3, 3);
+    r = parser.Parse(LogicalId{0, 0, 3}, U"1uur;");
+    EXPECT_TRUE(r.ToStdString(3, 3) == "3.6E+3(s)") << r.ToStdString(3, 3);
+
+    //American system with Dutch identifiers
+    std::string s = parser.GetSuitableUnit(LogicalId{0, 0, 4}, parser.Parse(LogicalId{0, 0, 4}, U"1voet{us};")).ToStdString(3, 3);
+    EXPECT_TRUE(s == "1.E+0(voet){us}") << s;
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 5}, parser.Parse(LogicalId{0, 0, 5}, U"1gallon{us};")).ToStdString(3, 3);
+    EXPECT_TRUE(s == "1.E+0(gallon){us}") << s;
+
+    //Russian system with Dutch identifiers
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 6}, parser.Parse(LogicalId{0, 0, 6}, U"1arsjin{rus};")).ToStdString(3, 3);
+    EXPECT_TRUE(s == "1.E+0(arsjin){rus}") << s;
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 7}, parser.Parse(LogicalId{0, 0, 7}, U"1zolotnik{rus};")).ToStdString(3, 3);
+    EXPECT_TRUE(s == "1.E+0(zolotnik){rus}") << s;
+}
+
+TEST_F(CalcTestReal, dutch_angle_identifiers)
+{
+    parser.SetLocale(Language::Dutch);
+
+    auto r = parser.Parse(LogicalId{0, 0, 1}, U"sin(90°);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
+
+    r = parser.Parse(LogicalId{0, 0, 2}, U"sin(100grad);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
+
+    r = parser.Parse(LogicalId{0, 0, 3}, U"sin(1.5707963rad);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
+}
+
+TEST_F(CalcTestReal, dutch_constructor_locale)
+{
+    //the parser must also work when constructed directly with the Dutch locale
+    Parser<Real> dutch_parser(3, Language::Dutch);
+    std::string s = dutch_parser.GetSuitableUnit(LogicalId{0, 0, 1}, dutch_parser.Parse(LogicalId{0, 0, 1}, U"1km;")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "1.E+0(km)") << s;
+    auto r = dutch_parser.Parse(LogicalId{0, 0, 2}, U"sin(90deg);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
+}
+
+TEST_F(CalcTestReal, dutch_locale_switch)
+{
+    parser.SetLocale(Language::Dutch);
+    std::string s = parser.GetSuitableUnit(LogicalId{0, 0, 1}, parser.Parse(LogicalId{0, 0, 1}, U"1km;")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "1.E+0(km)") << s;
+
+    //switching away and back must re-register the Dutch unit lists
+    parser.SetLocale(Language::Russian);
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 2}, parser.Parse(LogicalId{0, 0, 2}, U"1км;")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "1.E+0(км)") << s;
+
+    parser.SetLocale(Language::Dutch);
+    s = parser.GetSuitableUnit(LogicalId{0, 0, 3}, parser.Parse(LogicalId{0, 0, 3}, U"1km;")).ToStdString(3, 3);
+    ASSERT_TRUE(s == "1.E+0(km)") << s;
+
+    auto r = parser.Parse(LogicalId{0, 0, 4}, U"sin(90deg);");
+    ASSERT_TRUE(r.ToStdString(3, 3) == "1.E+0") << r.ToStdString(3, 3);
+}
+
 TEST_F(CalcTestReal, pt_BR_si_units_distance)
 {
     parser.SetLocale(Language::BrazilianPortuguese);

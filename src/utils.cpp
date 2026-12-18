@@ -180,6 +180,8 @@ std::string LanguageToString(const Language language)
         return "French";
     case Language::Italian:
         return "Italian";
+    case Language::Dutch:
+        return "Dutch";
     case Language::None:
         return "";
     }

@@ -95,4 +95,11 @@ TEST_F(CalcTestSymbolicComplex, definite_integral_i_italian)
     ASSERT_TRUE(res.ToStdString(10, Language::Italian) == "2.*i") << res.ToStdString(10, Language::Italian);
 }
 
+TEST_F(CalcTestSymbolicComplex, definite_integral_i_dutch)
+{
+    parser.SetLocale(Language::Dutch);
+    Symbolic<Complex> res = parser.Parse(LogicalId{0, 0, 0, 0, 1}, U"definite_integral(0,\u03C0,pow(e,i*z),z);", 10);
+    ASSERT_TRUE(res.ToStdString(10, Language::Dutch) == "2.*i") << res.ToStdString(10, Language::Dutch);
+}
+
 }

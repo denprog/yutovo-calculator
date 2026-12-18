@@ -2556,6 +2556,7 @@ void Parser<yutovo_calculator::Real>::InitBuiltinIdentifiers()
     case Language::German:
     case Language::French:
     case Language::Italian:
+    case Language::Dutch:
         {
             Real v;
             v = 1;
@@ -2597,6 +2598,7 @@ void Parser<yutovo_calculator::Array<Real>>::InitBuiltinIdentifiers()
     case Language::German:
     case Language::French:
     case Language::Italian:
+    case Language::Dutch:
         {
             Real v;
             v = 1;
