@@ -3407,6 +3407,72 @@ template void Solver<Symbolic<Complex>>::FillBuiltinOperations();
 template Symbolic<Real> Solver<Symbolic<Real>>::operator()(PostfixOperationNode<Symbolic<Real>> const&) const;
 template Symbolic<Rational> Solver<Symbolic<Rational>>::operator()(PostfixOperationNode<Symbolic<Rational>> const&) const;
 template Symbolic<Complex> Solver<Symbolic<Complex>>::operator()(PostfixOperationNode<Symbolic<Complex>> const&) const;
+
+template Matrix<Real> Solver<Matrix<Real>>::operator()(UnaryOperationNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(OperationNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(PostfixOperationNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(FunctionCallNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(FunctionCallStringNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(NoFencesFunctionCallNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(IdentifierNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(ImplicitStringMulNode<Matrix<Real>> const&) const;
+template Matrix<Real> Solver<Matrix<Real>>::operator()(ImplicitDivMulNode<Matrix<Real>> const&) const;
+template VariableNode<Matrix<Real>>* Solver<Matrix<Real>>::FindVariable(const std::u32string& name, const std::u32string& subscript) const;
+
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(UnaryOperationNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(OperationNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(PostfixOperationNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(FunctionCallNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(FunctionCallStringNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(NoFencesFunctionCallNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(IdentifierNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(ImplicitStringMulNode<Matrix<Rational>> const&) const;
+template Matrix<Rational> Solver<Matrix<Rational>>::operator()(ImplicitDivMulNode<Matrix<Rational>> const&) const;
+template VariableNode<Matrix<Rational>>* Solver<Matrix<Rational>>::FindVariable(const std::u32string& name, const std::u32string& subscript) const;
+
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(UnaryOperationNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(OperationNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(PostfixOperationNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(FunctionCallNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(FunctionCallStringNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(NoFencesFunctionCallNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(IdentifierNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(ImplicitStringMulNode<Matrix<Complex>> const&) const;
+template Matrix<Complex> Solver<Matrix<Complex>>::operator()(ImplicitDivMulNode<Matrix<Complex>> const&) const;
+template VariableNode<Matrix<Complex>>* Solver<Matrix<Complex>>::FindVariable(const std::u32string& name, const std::u32string& subscript) const;
+
+template Vector<Real> Solver<Vector<Real>>::operator()(UnaryOperationNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(OperationNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(PostfixOperationNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(FunctionCallNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(FunctionCallStringNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(NoFencesFunctionCallNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(IdentifierNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(ImplicitStringMulNode<Vector<Real>> const&) const;
+template Vector<Real> Solver<Vector<Real>>::operator()(ImplicitDivMulNode<Vector<Real>> const&) const;
+template VariableNode<Vector<Real>>* Solver<Vector<Real>>::FindVariable(const std::u32string& name, const std::u32string& subscript) const;
+
+template Vector<Rational> Solver<Vector<Rational>>::operator()(UnaryOperationNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(OperationNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(PostfixOperationNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(FunctionCallNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(FunctionCallStringNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(NoFencesFunctionCallNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(IdentifierNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(ImplicitStringMulNode<Vector<Rational>> const&) const;
+template Vector<Rational> Solver<Vector<Rational>>::operator()(ImplicitDivMulNode<Vector<Rational>> const&) const;
+template VariableNode<Vector<Rational>>* Solver<Vector<Rational>>::FindVariable(const std::u32string& name, const std::u32string& subscript) const;
+
+template Vector<Complex> Solver<Vector<Complex>>::operator()(UnaryOperationNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(OperationNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(PostfixOperationNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(FunctionCallNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(FunctionCallStringNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(NoFencesFunctionCallNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(IdentifierNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(ImplicitStringMulNode<Vector<Complex>> const&) const;
+template Vector<Complex> Solver<Vector<Complex>>::operator()(ImplicitDivMulNode<Vector<Complex>> const&) const;
+template VariableNode<Vector<Complex>>* Solver<Vector<Complex>>::FindVariable(const std::u32string& name, const std::u32string& subscript) const;
 #endif
 
 }
