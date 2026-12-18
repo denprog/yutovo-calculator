@@ -15,7 +15,6 @@ endif()
 
 add_executable(${PROJECT_NAME}_tests
 	main.cpp
-	probe_nl_tmp.cpp
 	utils.cpp
 	integer_numbers.cpp
 	integer_notation.cpp
